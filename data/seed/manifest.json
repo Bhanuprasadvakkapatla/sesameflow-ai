@@ -1,0 +1,26 @@
+{
+  "as_of": "2026-12-15",
+  "generator_version": "1.0",
+  "row_counts": {
+    "accounts": 300,
+    "courses": 800,
+    "invoices": 500,
+    "opportunities": 500,
+    "orders": 400,
+    "publishers": 25,
+    "receipts": 550
+  },
+  "scale": 1,
+  "seed": 42,
+  "sha256": {
+    "accounts.csv": "0699cb3f0b8bc923372c44bcae4198216f3b3f3c9ddd86e80611ac343189eafb",
+    "courses.csv": "6df7f9c53800f0887ea57547d9fb3d27a67bb305dbd49a9d102034932e28ea83",
+    "invoices.csv": "3d84238f0cca0eb0081d23189e91b260a6a794b7a69377d51d5c56475ea60fad",
+    "opportunities.csv": "bbc887284ece6cbabee56cac9612d3783545dd4e3788c23c99cf3b111cc3b3cb",
+    "orders.csv": "b7fd190eca53ead4355b797b433555e802e7ce3f40b39fc4dc63aa55922d13f1",
+    "publishers.csv": "5cef2fae48dbd2c12847507879fdfd108da2f30bc44495eed0599cd28dd7a9c7",
+    "receipts.csv": "02b4b5277c84c5bfd90e08b58de90fcab29bff09346df39d9c271d00a212025d",
+    "taxonomy.json": "0677c19bc66ba5db8b021aa25100c8c96a79aa76425ba4e0f1007d208f96c58e"
+  },
+  "truth_sha256": "211cf817f62d9c506283ae5a12bf05c9b9fcddad660ba429c5f00a7169f5e5ca"
+}

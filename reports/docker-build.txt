@@ -1,0 +1,102 @@
+GUEST READY
+Linux (none) 6.12.115-0-virt #1-Alpine SMP PREEMPT_DYNAMIC 2026-11-01 10:34:06 x86_64 GNU/Linux
+nodev	overlay
+Docker Engine 27.5.1
+Loaded image: python:3.12-slim
+DEPRECATED: The legacy builder is deprecated and will be removed in a future release.
+            BuildKit is currently disabled; enable it by removing the DOCKER_BUILDKIT=0
+            environment-variable.
+
+Sending build context to Docker daemon  557.1kB
+Sending build context to Docker daemon  2.228MB
+Sending build context to Docker daemon  3.757MB
+
+
+Step 1/12 : FROM python:3.12-slim
+ ---> 723f5e668f12
+Step 2/12 : WORKDIR /opt/sesameflow
+ ---> Running in f026c6d2ff8b
+ ---> Removed intermediate container f026c6d2ff8b
+ ---> 3a8bd838fad6
+Step 3/12 : ARG PIP_NO_INDEX=0
+ ---> Running in ca23e19f0f76
+ ---> Removed intermediate container ca23e19f0f76
+ ---> b45c4cf9672b
+Step 4/12 : COPY requirements.txt .
+ ---> deee2d0e0924
+Step 5/12 : COPY wheelhouse/ /tmp/wheelhouse/
+ ---> 87ab68286278
+Step 6/12 : RUN python -m pip install --disable-pip-version-check --no-cache-dir --no-compile --find-links=/tmp/wheelhouse -r requirements.txt     && useradd --create-home --uid 10001 appuser     && mkdir -p /opt/sesameflow/runtime     && chown appuser:appuser /opt/sesameflow/runtime
+ ---> Running in 482254e412db
+Looking in links: /tmp/wheelhouse
+Processing /tmp/wheelhouse/fastapi-0.141.1-py3-none-any.whl (from -r requirements.txt (line 1))
+Processing /tmp/wheelhouse/annotated_doc-0.0.5-py3-none-any.whl (from -r requirements.txt (line 2))
+Processing /tmp/wheelhouse/starlette-1.6.0-py3-none-any.whl (from -r requirements.txt (line 3))
+Processing /tmp/wheelhouse/pydantic-2.13.4-py3-none-any.whl (from -r requirements.txt (line 4))
+Processing /tmp/wheelhouse/pydantic_core-2.46.4-cp312-cp312-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (from -r requirements.txt (line 5))
+Processing /tmp/wheelhouse/typing_extensions-4.16.0-py3-none-any.whl (from -r requirements.txt (line 6))
+Processing /tmp/wheelhouse/annotated_types-0.8.0-py3-none-any.whl (from -r requirements.txt (line 7))
+Processing /tmp/wheelhouse/typing_inspection-0.4.3-py3-none-any.whl (from -r requirements.txt (line 8))
+Processing /tmp/wheelhouse/anyio-4.14.2-py3-none-any.whl (from -r requirements.txt (line 9))
+Processing /tmp/wheelhouse/idna-3.18-py3-none-any.whl (from -r requirements.txt (line 10))
+Processing /tmp/wheelhouse/uvicorn-0.52.1-py3-none-any.whl (from -r requirements.txt (line 11))
+Processing /tmp/wheelhouse/click-8.4.2-py3-none-any.whl (from -r requirements.txt (line 12))
+Processing /tmp/wheelhouse/h11-0.16.0-py3-none-any.whl (from -r requirements.txt (line 13))
+Processing /tmp/wheelhouse/httpx-0.28.1-py3-none-any.whl (from -r requirements.txt (line 14))
+Processing /tmp/wheelhouse/httpcore-1.0.9-py3-none-any.whl (from -r requirements.txt (line 15))
+Processing /tmp/wheelhouse/certifi-2026.10.19-py3-none-any.whl (from -r requirements.txt (line 16))
+Processing /tmp/wheelhouse/python_multipart-0.0.32-py3-none-any.whl (from -r requirements.txt (line 17))
+Installing collected packages: typing-extensions, python-multipart, idna, h11, click, certifi, annotated-types, annotated-doc, uvicorn, typing-inspection, pydantic-core, httpcore, anyio, starlette, pydantic, httpx, fastapi
+Successfully installed annotated-doc-0.0.5 annotated-types-0.8.0 anyio-4.14.2 certifi-2026.10.19 click-8.4.2 fastapi-0.141.1 h11-0.16.0 httpcore-1.0.9 httpx-0.28.1 idna-3.18 pydantic-2.13.4 pydantic-core-2.46.4 python-multipart-0.0.32 starlette-1.6.0 typing-extensions-4.16.0 typing-inspection-0.4.3 uvicorn-0.52.1
+WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager, possibly rendering your system unusable. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv. Use the --root-user-action option if you know what you are doing and want to suppress this warning.
+ ---> Removed intermediate container 482254e412db
+ ---> 3d742e058559
+Step 7/12 : COPY app app
+ ---> 79a1b8743379
+Step 8/12 : ENV DATABASE_PATH=/opt/sesameflow/runtime/sesameflow.sqlite PYTHONDONTWRITEBYTECODE=1
+ ---> Running in bcf0aa40cb8d
+ ---> Removed intermediate container bcf0aa40cb8d
+ ---> 719bce8ed772
+Step 9/12 : USER appuser
+ ---> Running in 9a77ef0c8795
+ ---> Removed intermediate container 9a77ef0c8795
+ ---> 22fc9851a1ae
+Step 10/12 : EXPOSE 8000
+ ---> Running in 50761150953c
+ ---> Removed intermediate container 50761150953c
+ ---> 3e121048b4e9
+Step 11/12 : HEALTHCHECK --interval=30s --timeout=5s CMD python -c "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/healthz', timeout=4)"
+ ---> Running in 22f081e6f78c
+ ---> Removed intermediate container 22f081e6f78c
+ ---> 195559500281
+Step 12/12 : CMD ["python","-m","uvicorn","app.main:app","--host","0.0.0.0","--port","8000"]
+ ---> Running in 62711a38a63b
+ ---> Removed intermediate container 62711a38a63b
+ ---> 9e93f35b4928
+Successfully built 9e93f35b4928
+Successfully tagged sesameflow-ai:ci
+IMAGE=sha256:9e93f35b4928eddebd2082a546dbbc930c07c2711ef09cb33047e2bf609b6626 USER=appuser
+adddeccc23b9525afedd613b1346065a687c96b86202fc2845d47c926f4adb5a
+{"status":"ready","storage":"ok","mode":"rules","public_readonly":false}
+{"status":"ok"}
+SesameFlow AI
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://0.0.0.0:8000 (Press CTRL+C to quit)
+INFO:     127.0.0.1:53134 - "GET /readyz HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53138 - "GET /healthz HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53144 - "GET / HTTP/1.1" 200 OK
+demo
+DOCKER VERIFICATION PASSED
+RESULT 0
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://0.0.0.0:8000 (Press CTRL+C to quit)
+INFO:     127.0.0.1:53134 - "GET /readyz HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53138 - "GET /healthz HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53144 - "GET / HTTP/1.1" 200 OK
+INFO:     Shutting down
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Finished server process [1]
+[  156.493997] reboot: Power down

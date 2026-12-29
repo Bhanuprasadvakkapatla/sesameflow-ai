@@ -1,0 +1,5666 @@
+{
+  "as_of": "2026-12-15",
+  "generator_version": "1.0",
+  "injections": [
+    {
+      "pair": [
+        "A-00000",
+        "A-00100"
+      ],
+      "row_id": "A-00000",
+      "rule": "S-01",
+      "table": "accounts"
+    },
+    {
+      "pair": [
+        "A-00001",
+        "A-00101"
+      ],
+      "row_id": "A-00001",
+      "rule": "S-01",
+      "table": "accounts"
+    },
+    {
+      "pair": [
+        "A-00002",
+        "A-00102"
+      ],
+      "row_id": "A-00002",
+      "rule": "S-01",
+      "table": "accounts"
+    },
+    {
+      "pair": [
+        "A-00003",
+        "A-00103"
+      ],
+      "row_id": "A-00003",
+      "rule": "S-01",
+      "table": "accounts"
+    },
+    {
+      "pair": [
+        "A-00004",
+        "A-00104"
+      ],
+      "row_id": "A-00004",
+      "rule": "S-01",
+      "table": "accounts"
+    },
+    {
+      "pair": [
+        "A-00005",
+        "A-00105"
+      ],
+      "row_id": "A-00005",
+      "rule": "S-01",
+      "table": "accounts"
+    },
+    {
+      "pair": [
+        "A-00006",
+        "A-00106"
+      ],
+      "row_id": "A-00006",
+      "rule": "S-01",
+      "table": "accounts"
+    },
+    {
+      "pair": [
+        "A-00007",
+        "A-00107"
+      ],
+      "row_id": "A-00007",
+      "rule": "S-01",
+      "table": "accounts"
+    },
+    {
+      "pair": [
+        "A-00008",
+        "A-00108"
+      ],
+      "row_id": "A-00008",
+      "rule": "S-01",
+      "table": "accounts"
+    },
+    {
+      "pair": [
+        "A-00009",
+        "A-00109"
+      ],
+      "row_id": "A-00009",
+      "rule": "S-01",
+      "table": "accounts"
+    },
+    {
+      "pair": [
+        "A-00010",
+        "A-00110"
+      ],
+      "row_id": "A-00010",
+      "rule": "S-01",
+      "table": "accounts"
+    },
+    {
+      "pair": [
+        "A-00011",
+        "A-00111"
+      ],
+      "row_id": "A-00011",
+      "rule": "S-01",
+      "table": "accounts"
+    },
+    {
+      "pair": [
+        "A-00012",
+        "A-00112"
+      ],
+      "row_id": "A-00012",
+      "rule": "S-01",
+      "table": "accounts"
+    },
+    {
+      "pair": [
+        "A-00013",
+        "A-00113"
+      ],
+      "row_id": "A-00013",
+      "rule": "S-01",
+      "table": "accounts"
+    },
+    {
+      "pair": [
+        "A-00014",
+        "A-00114"
+      ],
+      "row_id": "A-00014",
+      "rule": "S-01",
+      "table": "accounts"
+    },
+    {
+      "pair": [
+        "A-00015",
+        "A-00115"
+      ],
+      "row_id": "A-00015",
+      "rule": "S-01",
+      "table": "accounts"
+    },
+    {
+      "pair": [
+        "A-00016",
+        "A-00116"
+      ],
+      "row_id": "A-00016",
+      "rule": "S-01",
+      "table": "accounts"
+    },
+    {
+      "pair": [
+        "A-00017",
+        "A-00117"
+      ],
+      "row_id": "A-00017",
+      "rule": "S-01",
+      "table": "accounts"
+    },
+    {
+      "row_id": "O-00400",
+      "rule": "S-02",
+      "table": "opportunities"
+    },
+    {
+      "row_id": "O-00401",
+      "rule": "S-02",
+      "table": "opportunities"
+    },
+    {
+      "row_id": "O-00402",
+      "rule": "S-02",
+      "table": "opportunities"
+    },
+    {
+      "row_id": "O-00403",
+      "rule": "S-02",
+      "table": "opportunities"
+    },
+    {
+      "row_id": "O-00404",
+      "rule": "S-02",
+      "table": "opportunities"
+    },
+    {
+      "row_id": "O-00405",
+      "rule": "S-02",
+      "table": "opportunities"
+    },
+    {
+      "row_id": "O-00406",
+      "rule": "S-02",
+      "table": "opportunities"
+    },
+    {
+      "row_id": "O-00407",
+      "rule": "S-02",
+      "table": "opportunities"
+    },
+    {
+      "row_id": "O-00408",
+      "rule": "S-02",
+      "table": "opportunities"
+    },
+    {
+      "row_id": "O-00409",
+      "rule": "S-02",
+      "table": "opportunities"
+    },
+    {
+      "row_id": "O-00410",
+      "rule": "S-02",
+      "table": "opportunities"
+    },
+    {
+      "row_id": "O-00411",
+      "rule": "S-02",
+      "table": "opportunities"
+    },
+    {
+      "row_id": "O-00412",
+      "rule": "S-02",
+      "table": "opportunities"
+    },
+    {
+      "row_id": "O-00413",
+      "rule": "S-02",
+      "table": "opportunities"
+    },
+    {
+      "row_id": "O-00414",
+      "rule": "S-02",
+      "table": "opportunities"
+    },
+    {
+      "row_id": "O-00415",
+      "rule": "S-02",
+      "table": "opportunities"
+    },
+    {
+      "row_id": "O-00416",
+      "rule": "S-02",
+      "table": "opportunities"
+    },
+    {
+      "row_id": "O-00417",
+      "rule": "S-02",
+      "table": "opportunities"
+    },
+    {
+      "row_id": "O-00418",
+      "rule": "S-02",
+      "table": "opportunities"
+    },
+    {
+      "row_id": "O-00419",
+      "rule": "S-02",
+      "table": "opportunities"
+    },
+    {
+      "row_id": "O-00420",
+      "rule": "S-02",
+      "table": "opportunities"
+    },
+    {
+      "row_id": "O-00421",
+      "rule": "S-02",
+      "table": "opportunities"
+    },
+    {
+      "row_id": "O-00422",
+      "rule": "S-02",
+      "table": "opportunities"
+    },
+    {
+      "row_id": "O-00423",
+      "rule": "S-02",
+      "table": "opportunities"
+    },
+    {
+      "row_id": "O-00424",
+      "rule": "S-02",
+      "table": "opportunities"
+    },
+    {
+      "row_id": "O-00400",
+      "rule": "S-03",
+      "table": "opportunities"
+    },
+    {
+      "row_id": "O-00401",
+      "rule": "S-03",
+      "table": "opportunities"
+    },
+    {
+      "row_id": "O-00402",
+      "rule": "S-03",
+      "table": "opportunities"
+    },
+    {
+      "row_id": "O-00403",
+      "rule": "S-03",
+      "table": "opportunities"
+    },
+    {
+      "row_id": "O-00404",
+      "rule": "S-03",
+      "table": "opportunities"
+    },
+    {
+      "row_id": "O-00405",
+      "rule": "S-03",
+      "table": "opportunities"
+    },
+    {
+      "row_id": "O-00406",
+      "rule": "S-03",
+      "table": "opportunities"
+    },
+    {
+      "row_id": "O-00407",
+      "rule": "S-03",
+      "table": "opportunities"
+    },
+    {
+      "row_id": "O-00408",
+      "rule": "S-03",
+      "table": "opportunities"
+    },
+    {
+      "row_id": "O-00409",
+      "rule": "S-03",
+      "table": "opportunities"
+    },
+    {
+      "row_id": "O-00410",
+      "rule": "S-03",
+      "table": "opportunities"
+    },
+    {
+      "row_id": "O-00411",
+      "rule": "S-03",
+      "table": "opportunities"
+    },
+    {
+      "row_id": "O-00412",
+      "rule": "S-03",
+      "table": "opportunities"
+    },
+    {
+      "row_id": "O-00413",
+      "rule": "S-03",
+      "table": "opportunities"
+    },
+    {
+      "row_id": "O-00414",
+      "rule": "S-03",
+      "table": "opportunities"
+    },
+    {
+      "row_id": "O-00415",
+      "rule": "S-03",
+      "table": "opportunities"
+    },
+    {
+      "row_id": "O-00416",
+      "rule": "S-03",
+      "table": "opportunities"
+    },
+    {
+      "row_id": "O-00417",
+      "rule": "S-03",
+      "table": "opportunities"
+    },
+    {
+      "row_id": "O-00418",
+      "rule": "S-03",
+      "table": "opportunities"
+    },
+    {
+      "row_id": "O-00419",
+      "rule": "S-03",
+      "table": "opportunities"
+    },
+    {
+      "row_id": "O-00400",
+      "rule": "S-04",
+      "table": "opportunities"
+    },
+    {
+      "row_id": "O-00401",
+      "rule": "S-04",
+      "table": "opportunities"
+    },
+    {
+      "row_id": "O-00402",
+      "rule": "S-04",
+      "table": "opportunities"
+    },
+    {
+      "row_id": "O-00403",
+      "rule": "S-04",
+      "table": "opportunities"
+    },
+    {
+      "row_id": "O-00404",
+      "rule": "S-04",
+      "table": "opportunities"
+    },
+    {
+      "row_id": "O-00405",
+      "rule": "S-04",
+      "table": "opportunities"
+    },
+    {
+      "row_id": "O-00406",
+      "rule": "S-04",
+      "table": "opportunities"
+    },
+    {
+      "row_id": "O-00407",
+      "rule": "S-04",
+      "table": "opportunities"
+    },
+    {
+      "row_id": "O-00408",
+      "rule": "S-04",
+      "table": "opportunities"
+    },
+    {
+      "row_id": "O-00409",
+      "rule": "S-04",
+      "table": "opportunities"
+    },
+    {
+      "row_id": "O-00410",
+      "rule": "S-04",
+      "table": "opportunities"
+    },
+    {
+      "row_id": "O-00411",
+      "rule": "S-04",
+      "table": "opportunities"
+    },
+    {
+      "row_id": "B-00000",
+      "rule": "S-05",
+      "table": "orders"
+    },
+    {
+      "row_id": "O-00000",
+      "rule": "S-05",
+      "table": "opportunities"
+    },
+    {
+      "row_id": "B-00001",
+      "rule": "S-05",
+      "table": "orders"
+    },
+    {
+      "row_id": "O-00001",
+      "rule": "S-05",
+      "table": "opportunities"
+    },
+    {
+      "row_id": "B-00002",
+      "rule": "S-05",
+      "table": "orders"
+    },
+    {
+      "row_id": "O-00002",
+      "rule": "S-05",
+      "table": "opportunities"
+    },
+    {
+      "row_id": "B-00003",
+      "rule": "S-05",
+      "table": "orders"
+    },
+    {
+      "row_id": "O-00003",
+      "rule": "S-05",
+      "table": "opportunities"
+    },
+    {
+      "row_id": "B-00004",
+      "rule": "S-05",
+      "table": "orders"
+    },
+    {
+      "row_id": "O-00004",
+      "rule": "S-05",
+      "table": "opportunities"
+    },
+    {
+      "row_id": "B-00005",
+      "rule": "S-05",
+      "table": "orders"
+    },
+    {
+      "row_id": "O-00005",
+      "rule": "S-05",
+      "table": "opportunities"
+    },
+    {
+      "row_id": "B-00006",
+      "rule": "S-05",
+      "table": "orders"
+    },
+    {
+      "row_id": "O-00006",
+      "rule": "S-05",
+      "table": "opportunities"
+    },
+    {
+      "row_id": "B-00007",
+      "rule": "S-05",
+      "table": "orders"
+    },
+    {
+      "row_id": "O-00007",
+      "rule": "S-05",
+      "table": "opportunities"
+    },
+    {
+      "row_id": "B-00008",
+      "rule": "S-05",
+      "table": "orders"
+    },
+    {
+      "row_id": "O-00008",
+      "rule": "S-05",
+      "table": "opportunities"
+    },
+    {
+      "row_id": "B-00009",
+      "rule": "S-05",
+      "table": "orders"
+    },
+    {
+      "row_id": "O-00009",
+      "rule": "S-05",
+      "table": "opportunities"
+    },
+    {
+      "row_id": "B-00010",
+      "rule": "S-05",
+      "table": "orders"
+    },
+    {
+      "row_id": "O-00010",
+      "rule": "S-05",
+      "table": "opportunities"
+    },
+    {
+      "row_id": "B-00011",
+      "rule": "S-05",
+      "table": "orders"
+    },
+    {
+      "row_id": "O-00011",
+      "rule": "S-05",
+      "table": "opportunities"
+    },
+    {
+      "row_id": "B-00012",
+      "rule": "S-05",
+      "table": "orders"
+    },
+    {
+      "row_id": "O-00012",
+      "rule": "S-05",
+      "table": "opportunities"
+    },
+    {
+      "row_id": "B-00013",
+      "rule": "S-05",
+      "table": "orders"
+    },
+    {
+      "row_id": "O-00013",
+      "rule": "S-05",
+      "table": "opportunities"
+    },
+    {
+      "row_id": "B-00014",
+      "rule": "S-05",
+      "table": "orders"
+    },
+    {
+      "row_id": "O-00014",
+      "rule": "S-05",
+      "table": "opportunities"
+    },
+    {
+      "row_id": "O-00450",
+      "rule": "S-06",
+      "table": "opportunities"
+    },
+    {
+      "row_id": "O-00451",
+      "rule": "S-06",
+      "table": "opportunities"
+    },
+    {
+      "row_id": "O-00452",
+      "rule": "S-06",
+      "table": "opportunities"
+    },
+    {
+      "row_id": "O-00453",
+      "rule": "S-06",
+      "table": "opportunities"
+    },
+    {
+      "row_id": "O-00454",
+      "rule": "S-06",
+      "table": "opportunities"
+    },
+    {
+      "row_id": "O-00430",
+      "rule": "S-07",
+      "table": "opportunities"
+    },
+    {
+      "row_id": "O-00431",
+      "rule": "S-07",
+      "table": "opportunities"
+    },
+    {
+      "row_id": "O-00432",
+      "rule": "S-07",
+      "table": "opportunities"
+    },
+    {
+      "row_id": "O-00433",
+      "rule": "S-07",
+      "table": "opportunities"
+    },
+    {
+      "row_id": "O-00434",
+      "rule": "S-07",
+      "table": "opportunities"
+    },
+    {
+      "row_id": "O-00435",
+      "rule": "S-07",
+      "table": "opportunities"
+    },
+    {
+      "row_id": "O-00436",
+      "rule": "S-07",
+      "table": "opportunities"
+    },
+    {
+      "row_id": "O-00437",
+      "rule": "S-07",
+      "table": "opportunities"
+    },
+    {
+      "row_id": "I-00050",
+      "rule": "F-PARTIAL",
+      "table": "invoices"
+    },
+    {
+      "row_id": "R-00110",
+      "rule": "F-OVERPAY",
+      "table": "receipts"
+    },
+    {
+      "row_id": "R-00120",
+      "rule": "F-SUGGEST",
+      "table": "receipts"
+    },
+    {
+      "row_id": "R-00130",
+      "rule": "F-REF",
+      "table": "receipts"
+    },
+    {
+      "row_id": "R-00140",
+      "rule": "F-INVALID",
+      "table": "receipts"
+    },
+    {
+      "row_id": "I-00100",
+      "rule": "F-OVERDUE",
+      "table": "invoices"
+    },
+    {
+      "row_id": "R-00160",
+      "rule": "F-AMBIGUOUS",
+      "table": "receipts"
+    },
+    {
+      "row_id": "R-00180",
+      "rule": "F-DUPLICATE",
+      "table": "receipts"
+    },
+    {
+      "row_id": "R-00190",
+      "rule": "F-DUPLICATE",
+      "table": "receipts"
+    },
+    {
+      "row_id": "I-00051",
+      "rule": "F-PARTIAL",
+      "table": "invoices"
+    },
+    {
+      "row_id": "R-00111",
+      "rule": "F-OVERPAY",
+      "table": "receipts"
+    },
+    {
+      "row_id": "R-00121",
+      "rule": "F-SUGGEST",
+      "table": "receipts"
+    },
+    {
+      "row_id": "R-00131",
+      "rule": "F-REF",
+      "table": "receipts"
+    },
+    {
+      "row_id": "R-00141",
+      "rule": "F-INVALID",
+      "table": "receipts"
+    },
+    {
+      "row_id": "I-00101",
+      "rule": "F-OVERDUE",
+      "table": "invoices"
+    },
+    {
+      "row_id": "R-00161",
+      "rule": "F-AMBIGUOUS",
+      "table": "receipts"
+    },
+    {
+      "row_id": "R-00181",
+      "rule": "F-DUPLICATE",
+      "table": "receipts"
+    },
+    {
+      "row_id": "R-00191",
+      "rule": "F-DUPLICATE",
+      "table": "receipts"
+    },
+    {
+      "row_id": "I-00052",
+      "rule": "F-PARTIAL",
+      "table": "invoices"
+    },
+    {
+      "row_id": "R-00112",
+      "rule": "F-OVERPAY",
+      "table": "receipts"
+    },
+    {
+      "row_id": "R-00122",
+      "rule": "F-SUGGEST",
+      "table": "receipts"
+    },
+    {
+      "row_id": "R-00132",
+      "rule": "F-REF",
+      "table": "receipts"
+    },
+    {
+      "row_id": "R-00142",
+      "rule": "F-INVALID",
+      "table": "receipts"
+    },
+    {
+      "row_id": "I-00102",
+      "rule": "F-OVERDUE",
+      "table": "invoices"
+    },
+    {
+      "row_id": "R-00162",
+      "rule": "F-AMBIGUOUS",
+      "table": "receipts"
+    },
+    {
+      "row_id": "R-00182",
+      "rule": "F-DUPLICATE",
+      "table": "receipts"
+    },
+    {
+      "row_id": "R-00192",
+      "rule": "F-DUPLICATE",
+      "table": "receipts"
+    },
+    {
+      "row_id": "I-00053",
+      "rule": "F-PARTIAL",
+      "table": "invoices"
+    },
+    {
+      "row_id": "R-00113",
+      "rule": "F-OVERPAY",
+      "table": "receipts"
+    },
+    {
+      "row_id": "R-00123",
+      "rule": "F-SUGGEST",
+      "table": "receipts"
+    },
+    {
+      "row_id": "R-00133",
+      "rule": "F-REF",
+      "table": "receipts"
+    },
+    {
+      "row_id": "R-00143",
+      "rule": "F-INVALID",
+      "table": "receipts"
+    },
+    {
+      "row_id": "I-00103",
+      "rule": "F-OVERDUE",
+      "table": "invoices"
+    },
+    {
+      "row_id": "R-00163",
+      "rule": "F-AMBIGUOUS",
+      "table": "receipts"
+    },
+    {
+      "row_id": "R-00183",
+      "rule": "F-DUPLICATE",
+      "table": "receipts"
+    },
+    {
+      "row_id": "R-00193",
+      "rule": "F-DUPLICATE",
+      "table": "receipts"
+    },
+    {
+      "row_id": "I-00054",
+      "rule": "F-PARTIAL",
+      "table": "invoices"
+    },
+    {
+      "row_id": "R-00114",
+      "rule": "F-OVERPAY",
+      "table": "receipts"
+    },
+    {
+      "row_id": "R-00124",
+      "rule": "F-SUGGEST",
+      "table": "receipts"
+    },
+    {
+      "row_id": "R-00134",
+      "rule": "F-REF",
+      "table": "receipts"
+    },
+    {
+      "row_id": "R-00144",
+      "rule": "F-INVALID",
+      "table": "receipts"
+    },
+    {
+      "row_id": "I-00104",
+      "rule": "F-OVERDUE",
+      "table": "invoices"
+    },
+    {
+      "row_id": "R-00164",
+      "rule": "F-AMBIGUOUS",
+      "table": "receipts"
+    },
+    {
+      "row_id": "R-00184",
+      "rule": "F-DUPLICATE",
+      "table": "receipts"
+    },
+    {
+      "row_id": "R-00194",
+      "rule": "F-DUPLICATE",
+      "table": "receipts"
+    },
+    {
+      "row_id": "I-00055",
+      "rule": "F-PARTIAL",
+      "table": "invoices"
+    },
+    {
+      "row_id": "R-00115",
+      "rule": "F-OVERPAY",
+      "table": "receipts"
+    },
+    {
+      "row_id": "R-00125",
+      "rule": "F-SUGGEST",
+      "table": "receipts"
+    },
+    {
+      "row_id": "R-00135",
+      "rule": "F-REF",
+      "table": "receipts"
+    },
+    {
+      "row_id": "R-00145",
+      "rule": "F-INVALID",
+      "table": "receipts"
+    },
+    {
+      "row_id": "I-00105",
+      "rule": "F-OVERDUE",
+      "table": "invoices"
+    },
+    {
+      "row_id": "R-00165",
+      "rule": "F-AMBIGUOUS",
+      "table": "receipts"
+    },
+    {
+      "row_id": "R-00185",
+      "rule": "F-DUPLICATE",
+      "table": "receipts"
+    },
+    {
+      "row_id": "R-00195",
+      "rule": "F-DUPLICATE",
+      "table": "receipts"
+    },
+    {
+      "row_id": "I-00056",
+      "rule": "F-PARTIAL",
+      "table": "invoices"
+    },
+    {
+      "row_id": "R-00116",
+      "rule": "F-OVERPAY",
+      "table": "receipts"
+    },
+    {
+      "row_id": "R-00126",
+      "rule": "F-SUGGEST",
+      "table": "receipts"
+    },
+    {
+      "row_id": "R-00136",
+      "rule": "F-REF",
+      "table": "receipts"
+    },
+    {
+      "row_id": "R-00146",
+      "rule": "F-INVALID",
+      "table": "receipts"
+    },
+    {
+      "row_id": "I-00106",
+      "rule": "F-OVERDUE",
+      "table": "invoices"
+    },
+    {
+      "row_id": "R-00166",
+      "rule": "F-AMBIGUOUS",
+      "table": "receipts"
+    },
+    {
+      "row_id": "R-00186",
+      "rule": "F-DUPLICATE",
+      "table": "receipts"
+    },
+    {
+      "row_id": "R-00196",
+      "rule": "F-DUPLICATE",
+      "table": "receipts"
+    },
+    {
+      "row_id": "I-00057",
+      "rule": "F-PARTIAL",
+      "table": "invoices"
+    },
+    {
+      "row_id": "R-00117",
+      "rule": "F-OVERPAY",
+      "table": "receipts"
+    },
+    {
+      "row_id": "R-00127",
+      "rule": "F-SUGGEST",
+      "table": "receipts"
+    },
+    {
+      "row_id": "R-00137",
+      "rule": "F-REF",
+      "table": "receipts"
+    },
+    {
+      "row_id": "R-00147",
+      "rule": "F-INVALID",
+      "table": "receipts"
+    },
+    {
+      "row_id": "I-00107",
+      "rule": "F-OVERDUE",
+      "table": "invoices"
+    },
+    {
+      "row_id": "R-00167",
+      "rule": "F-AMBIGUOUS",
+      "table": "receipts"
+    },
+    {
+      "row_id": "R-00187",
+      "rule": "F-DUPLICATE",
+      "table": "receipts"
+    },
+    {
+      "row_id": "R-00197",
+      "rule": "F-DUPLICATE",
+      "table": "receipts"
+    },
+    {
+      "row_id": "I-00058",
+      "rule": "F-PARTIAL",
+      "table": "invoices"
+    },
+    {
+      "row_id": "R-00118",
+      "rule": "F-OVERPAY",
+      "table": "receipts"
+    },
+    {
+      "row_id": "R-00128",
+      "rule": "F-SUGGEST",
+      "table": "receipts"
+    },
+    {
+      "row_id": "R-00138",
+      "rule": "F-REF",
+      "table": "receipts"
+    },
+    {
+      "row_id": "R-00148",
+      "rule": "F-INVALID",
+      "table": "receipts"
+    },
+    {
+      "row_id": "I-00108",
+      "rule": "F-OVERDUE",
+      "table": "invoices"
+    },
+    {
+      "row_id": "R-00168",
+      "rule": "F-AMBIGUOUS",
+      "table": "receipts"
+    },
+    {
+      "row_id": "R-00188",
+      "rule": "F-DUPLICATE",
+      "table": "receipts"
+    },
+    {
+      "row_id": "R-00198",
+      "rule": "F-DUPLICATE",
+      "table": "receipts"
+    },
+    {
+      "row_id": "I-00059",
+      "rule": "F-PARTIAL",
+      "table": "invoices"
+    },
+    {
+      "row_id": "R-00119",
+      "rule": "F-OVERPAY",
+      "table": "receipts"
+    },
+    {
+      "row_id": "R-00129",
+      "rule": "F-SUGGEST",
+      "table": "receipts"
+    },
+    {
+      "row_id": "R-00139",
+      "rule": "F-REF",
+      "table": "receipts"
+    },
+    {
+      "row_id": "R-00149",
+      "rule": "F-INVALID",
+      "table": "receipts"
+    },
+    {
+      "row_id": "I-00109",
+      "rule": "F-OVERDUE",
+      "table": "invoices"
+    },
+    {
+      "row_id": "R-00169",
+      "rule": "F-AMBIGUOUS",
+      "table": "receipts"
+    },
+    {
+      "row_id": "R-00189",
+      "rule": "F-DUPLICATE",
+      "table": "receipts"
+    },
+    {
+      "row_id": "R-00199",
+      "rule": "F-DUPLICATE",
+      "table": "receipts"
+    },
+    {
+      "row_id": "C-00000",
+      "rule": "C-01",
+      "table": "courses"
+    },
+    {
+      "row_id": "C-00001",
+      "rule": "C-01",
+      "table": "courses"
+    },
+    {
+      "row_id": "C-00002",
+      "rule": "C-01",
+      "table": "courses"
+    },
+    {
+      "row_id": "C-00003",
+      "rule": "C-01",
+      "table": "courses"
+    },
+    {
+      "row_id": "C-00004",
+      "rule": "C-01",
+      "table": "courses"
+    },
+    {
+      "row_id": "C-00005",
+      "rule": "C-01",
+      "table": "courses"
+    },
+    {
+      "row_id": "C-00006",
+      "rule": "C-01",
+      "table": "courses"
+    },
+    {
+      "row_id": "C-00007",
+      "rule": "C-01",
+      "table": "courses"
+    },
+    {
+      "row_id": "C-00008",
+      "rule": "C-01",
+      "table": "courses"
+    },
+    {
+      "row_id": "C-00009",
+      "rule": "C-01",
+      "table": "courses"
+    },
+    {
+      "row_id": "C-00010",
+      "rule": "C-01",
+      "table": "courses"
+    },
+    {
+      "row_id": "C-00011",
+      "rule": "C-01",
+      "table": "courses"
+    },
+    {
+      "row_id": "C-00012",
+      "rule": "C-01",
+      "table": "courses"
+    },
+    {
+      "row_id": "C-00013",
+      "rule": "C-01",
+      "table": "courses"
+    },
+    {
+      "row_id": "C-00014",
+      "rule": "C-01",
+      "table": "courses"
+    },
+    {
+      "row_id": "C-00015",
+      "rule": "C-01",
+      "table": "courses"
+    },
+    {
+      "row_id": "C-00016",
+      "rule": "C-01",
+      "table": "courses"
+    },
+    {
+      "row_id": "C-00017",
+      "rule": "C-01",
+      "table": "courses"
+    },
+    {
+      "row_id": "C-00018",
+      "rule": "C-01",
+      "table": "courses"
+    },
+    {
+      "row_id": "C-00019",
+      "rule": "C-01",
+      "table": "courses"
+    },
+    {
+      "row_id": "C-00020",
+      "rule": "C-01",
+      "table": "courses"
+    },
+    {
+      "row_id": "C-00021",
+      "rule": "C-01",
+      "table": "courses"
+    },
+    {
+      "row_id": "C-00022",
+      "rule": "C-01",
+      "table": "courses"
+    },
+    {
+      "row_id": "C-00023",
+      "rule": "C-01",
+      "table": "courses"
+    },
+    {
+      "row_id": "C-00024",
+      "rule": "C-01",
+      "table": "courses"
+    },
+    {
+      "row_id": "C-00040",
+      "rule": "C-02",
+      "table": "courses"
+    },
+    {
+      "row_id": "C-00041",
+      "rule": "C-02",
+      "table": "courses"
+    },
+    {
+      "row_id": "C-00042",
+      "rule": "C-02",
+      "table": "courses"
+    },
+    {
+      "row_id": "C-00043",
+      "rule": "C-02",
+      "table": "courses"
+    },
+    {
+      "row_id": "C-00044",
+      "rule": "C-02",
+      "table": "courses"
+    },
+    {
+      "row_id": "C-00045",
+      "rule": "C-02",
+      "table": "courses"
+    },
+    {
+      "row_id": "C-00046",
+      "rule": "C-02",
+      "table": "courses"
+    },
+    {
+      "row_id": "C-00047",
+      "rule": "C-02",
+      "table": "courses"
+    },
+    {
+      "row_id": "C-00048",
+      "rule": "C-02",
+      "table": "courses"
+    },
+    {
+      "row_id": "C-00049",
+      "rule": "C-02",
+      "table": "courses"
+    },
+    {
+      "row_id": "C-00050",
+      "rule": "C-02",
+      "table": "courses"
+    },
+    {
+      "row_id": "C-00051",
+      "rule": "C-02",
+      "table": "courses"
+    },
+    {
+      "row_id": "C-00052",
+      "rule": "C-02",
+      "table": "courses"
+    },
+    {
+      "row_id": "C-00053",
+      "rule": "C-02",
+      "table": "courses"
+    },
+    {
+      "row_id": "C-00054",
+      "rule": "C-02",
+      "table": "courses"
+    },
+    {
+      "pair": [
+        "C-00100",
+        "C-00150"
+      ],
+      "row_id": "C-00150",
+      "rule": "C-04",
+      "table": "courses"
+    },
+    {
+      "pair": [
+        "C-00101",
+        "C-00151"
+      ],
+      "row_id": "C-00151",
+      "rule": "C-04",
+      "table": "courses"
+    },
+    {
+      "pair": [
+        "C-00102",
+        "C-00152"
+      ],
+      "row_id": "C-00152",
+      "rule": "C-04",
+      "table": "courses"
+    },
+    {
+      "pair": [
+        "C-00103",
+        "C-00153"
+      ],
+      "row_id": "C-00153",
+      "rule": "C-04",
+      "table": "courses"
+    },
+    {
+      "pair": [
+        "C-00104",
+        "C-00154"
+      ],
+      "row_id": "C-00154",
+      "rule": "C-04",
+      "table": "courses"
+    },
+    {
+      "pair": [
+        "C-00105",
+        "C-00155"
+      ],
+      "row_id": "C-00155",
+      "rule": "C-04",
+      "table": "courses"
+    },
+    {
+      "pair": [
+        "C-00106",
+        "C-00156"
+      ],
+      "row_id": "C-00156",
+      "rule": "C-04",
+      "table": "courses"
+    },
+    {
+      "pair": [
+        "C-00107",
+        "C-00157"
+      ],
+      "row_id": "C-00157",
+      "rule": "C-04",
+      "table": "courses"
+    },
+    {
+      "pair": [
+        "C-00108",
+        "C-00158"
+      ],
+      "row_id": "C-00158",
+      "rule": "C-04",
+      "table": "courses"
+    },
+    {
+      "pair": [
+        "C-00109",
+        "C-00159"
+      ],
+      "row_id": "C-00159",
+      "rule": "C-04",
+      "table": "courses"
+    },
+    {
+      "pair": [
+        "C-00110",
+        "C-00160"
+      ],
+      "row_id": "C-00160",
+      "rule": "C-04",
+      "table": "courses"
+    },
+    {
+      "pair": [
+        "C-00111",
+        "C-00161"
+      ],
+      "row_id": "C-00161",
+      "rule": "C-04",
+      "table": "courses"
+    },
+    {
+      "pair": [
+        "C-00112",
+        "C-00162"
+      ],
+      "row_id": "C-00162",
+      "rule": "C-04",
+      "table": "courses"
+    },
+    {
+      "pair": [
+        "C-00113",
+        "C-00163"
+      ],
+      "row_id": "C-00163",
+      "rule": "C-04",
+      "table": "courses"
+    },
+    {
+      "pair": [
+        "C-00114",
+        "C-00164"
+      ],
+      "row_id": "C-00164",
+      "rule": "C-04",
+      "table": "courses"
+    },
+    {
+      "pair": [
+        "C-00115",
+        "C-00165"
+      ],
+      "row_id": "C-00165",
+      "rule": "C-04",
+      "table": "courses"
+    },
+    {
+      "pair": [
+        "C-00116",
+        "C-00166"
+      ],
+      "row_id": "C-00166",
+      "rule": "C-04",
+      "table": "courses"
+    },
+    {
+      "pair": [
+        "C-00117",
+        "C-00167"
+      ],
+      "row_id": "C-00167",
+      "rule": "C-04",
+      "table": "courses"
+    },
+    {
+      "pair": [
+        "C-00118",
+        "C-00168"
+      ],
+      "row_id": "C-00168",
+      "rule": "C-04",
+      "table": "courses"
+    },
+    {
+      "pair": [
+        "C-00119",
+        "C-00169"
+      ],
+      "row_id": "C-00169",
+      "rule": "C-04",
+      "table": "courses"
+    },
+    {
+      "row_id": "C-00200",
+      "rule": "C-05",
+      "table": "courses"
+    },
+    {
+      "row_id": "C-00201",
+      "rule": "C-05",
+      "table": "courses"
+    },
+    {
+      "row_id": "C-00202",
+      "rule": "C-05",
+      "table": "courses"
+    },
+    {
+      "row_id": "C-00203",
+      "rule": "C-05",
+      "table": "courses"
+    },
+    {
+      "row_id": "C-00204",
+      "rule": "C-05",
+      "table": "courses"
+    },
+    {
+      "row_id": "C-00205",
+      "rule": "C-05",
+      "table": "courses"
+    },
+    {
+      "row_id": "C-00206",
+      "rule": "C-05",
+      "table": "courses"
+    },
+    {
+      "row_id": "C-00207",
+      "rule": "C-05",
+      "table": "courses"
+    },
+    {
+      "row_id": "C-00208",
+      "rule": "C-05",
+      "table": "courses"
+    },
+    {
+      "row_id": "C-00209",
+      "rule": "C-05",
+      "table": "courses"
+    },
+    {
+      "row_id": "C-00210",
+      "rule": "C-05",
+      "table": "courses"
+    },
+    {
+      "row_id": "C-00211",
+      "rule": "C-05",
+      "table": "courses"
+    },
+    {
+      "row_id": "C-00212",
+      "rule": "C-05",
+      "table": "courses"
+    },
+    {
+      "row_id": "C-00213",
+      "rule": "C-05",
+      "table": "courses"
+    },
+    {
+      "row_id": "C-00214",
+      "rule": "C-05",
+      "table": "courses"
+    },
+    {
+      "row_id": "C-00250",
+      "rule": "C-03",
+      "table": "courses"
+    },
+    {
+      "row_id": "C-00251",
+      "rule": "C-03",
+      "table": "courses"
+    },
+    {
+      "row_id": "C-00252",
+      "rule": "C-03",
+      "table": "courses"
+    },
+    {
+      "row_id": "C-00253",
+      "rule": "C-03",
+      "table": "courses"
+    },
+    {
+      "row_id": "C-00254",
+      "rule": "C-03",
+      "table": "courses"
+    },
+    {
+      "row_id": "C-00255",
+      "rule": "C-03",
+      "table": "courses"
+    },
+    {
+      "row_id": "C-00256",
+      "rule": "C-03",
+      "table": "courses"
+    },
+    {
+      "row_id": "C-00257",
+      "rule": "C-03",
+      "table": "courses"
+    },
+    {
+      "row_id": "C-00258",
+      "rule": "C-03",
+      "table": "courses"
+    },
+    {
+      "row_id": "C-00259",
+      "rule": "C-03",
+      "table": "courses"
+    },
+    {
+      "row_id": "C-00280",
+      "rule": "C-06",
+      "table": "courses"
+    },
+    {
+      "row_id": "C-00281",
+      "rule": "C-06",
+      "table": "courses"
+    },
+    {
+      "row_id": "C-00282",
+      "rule": "C-06",
+      "table": "courses"
+    },
+    {
+      "row_id": "C-00283",
+      "rule": "C-06",
+      "table": "courses"
+    },
+    {
+      "row_id": "C-00284",
+      "rule": "C-06",
+      "table": "courses"
+    },
+    {
+      "row_id": "C-00285",
+      "rule": "C-06",
+      "table": "courses"
+    },
+    {
+      "row_id": "C-00286",
+      "rule": "C-06",
+      "table": "courses"
+    },
+    {
+      "row_id": "C-00287",
+      "rule": "C-06",
+      "table": "courses"
+    }
+  ],
+  "seed": 42,
+  "tag_labels": {
+    "C-00000": [
+      "ai-fundamentals",
+      "prompt-design",
+      "workplace-skills"
+    ],
+    "C-00001": [
+      "team-leadership",
+      "coaching",
+      "feedback"
+    ],
+    "C-00002": [
+      "workplace-safety",
+      "risk-awareness",
+      "emergency-readiness"
+    ],
+    "C-00003": [
+      "spreadsheet-analysis",
+      "data-literacy",
+      "visualization"
+    ],
+    "C-00004": [
+      "budgeting",
+      "accounting-basics",
+      "reconciliation"
+    ],
+    "C-00005": [
+      "active-listening",
+      "business-writing",
+      "presentation"
+    ],
+    "C-00006": [
+      "cyber-awareness",
+      "password-safety",
+      "privacy"
+    ],
+    "C-00007": [
+      "time-management",
+      "prioritization",
+      "planning"
+    ],
+    "C-00008": [
+      "customer-care",
+      "service-recovery",
+      "empathy"
+    ],
+    "C-00009": [
+      "project-planning",
+      "agile",
+      "risk-management"
+    ],
+    "C-00010": [
+      "quality-control",
+      "process-improvement",
+      "root-cause"
+    ],
+    "C-00011": [
+      "programming",
+      "testing",
+      "version-control"
+    ],
+    "C-00012": [
+      "inclusive-teams",
+      "accessibility",
+      "collaboration"
+    ],
+    "C-00013": [
+      "ethics",
+      "policy-awareness",
+      "reporting"
+    ],
+    "C-00014": [
+      "career-planning",
+      "mentoring",
+      "continuous-learning"
+    ],
+    "C-00015": [
+      "ai-fundamentals",
+      "prompt-design",
+      "workplace-skills"
+    ],
+    "C-00016": [
+      "team-leadership",
+      "coaching",
+      "feedback"
+    ],
+    "C-00017": [
+      "workplace-safety",
+      "risk-awareness",
+      "emergency-readiness"
+    ],
+    "C-00018": [
+      "spreadsheet-analysis",
+      "data-literacy",
+      "visualization"
+    ],
+    "C-00019": [
+      "budgeting",
+      "accounting-basics",
+      "reconciliation"
+    ],
+    "C-00020": [
+      "active-listening",
+      "business-writing",
+      "presentation"
+    ],
+    "C-00021": [
+      "cyber-awareness",
+      "password-safety",
+      "privacy"
+    ],
+    "C-00022": [
+      "time-management",
+      "prioritization",
+      "planning"
+    ],
+    "C-00023": [
+      "customer-care",
+      "service-recovery",
+      "empathy"
+    ],
+    "C-00024": [
+      "project-planning",
+      "agile",
+      "risk-management"
+    ],
+    "C-00025": [
+      "quality-control",
+      "process-improvement",
+      "root-cause"
+    ],
+    "C-00026": [
+      "programming",
+      "testing",
+      "version-control"
+    ],
+    "C-00027": [
+      "inclusive-teams",
+      "accessibility",
+      "collaboration"
+    ],
+    "C-00028": [
+      "ethics",
+      "policy-awareness",
+      "reporting"
+    ],
+    "C-00029": [
+      "career-planning",
+      "mentoring",
+      "continuous-learning"
+    ],
+    "C-00030": [
+      "ai-fundamentals",
+      "prompt-design",
+      "workplace-skills"
+    ],
+    "C-00031": [
+      "team-leadership",
+      "coaching",
+      "feedback"
+    ],
+    "C-00032": [
+      "workplace-safety",
+      "risk-awareness",
+      "emergency-readiness"
+    ],
+    "C-00033": [
+      "spreadsheet-analysis",
+      "data-literacy",
+      "visualization"
+    ],
+    "C-00034": [
+      "budgeting",
+      "accounting-basics",
+      "reconciliation"
+    ],
+    "C-00035": [
+      "active-listening",
+      "business-writing",
+      "presentation"
+    ],
+    "C-00036": [
+      "cyber-awareness",
+      "password-safety",
+      "privacy"
+    ],
+    "C-00037": [
+      "time-management",
+      "prioritization",
+      "planning"
+    ],
+    "C-00038": [
+      "customer-care",
+      "service-recovery",
+      "empathy"
+    ],
+    "C-00039": [
+      "project-planning",
+      "agile",
+      "risk-management"
+    ],
+    "C-00040": [
+      "quality-control",
+      "process-improvement",
+      "root-cause"
+    ],
+    "C-00041": [
+      "programming",
+      "testing",
+      "version-control"
+    ],
+    "C-00042": [
+      "inclusive-teams",
+      "accessibility",
+      "collaboration"
+    ],
+    "C-00043": [
+      "ethics",
+      "policy-awareness",
+      "reporting"
+    ],
+    "C-00044": [
+      "career-planning",
+      "mentoring",
+      "continuous-learning"
+    ],
+    "C-00045": [
+      "ai-fundamentals",
+      "prompt-design",
+      "workplace-skills"
+    ],
+    "C-00046": [
+      "team-leadership",
+      "coaching",
+      "feedback"
+    ],
+    "C-00047": [
+      "workplace-safety",
+      "risk-awareness",
+      "emergency-readiness"
+    ],
+    "C-00048": [
+      "spreadsheet-analysis",
+      "data-literacy",
+      "visualization"
+    ],
+    "C-00049": [
+      "budgeting",
+      "accounting-basics",
+      "reconciliation"
+    ],
+    "C-00050": [
+      "active-listening",
+      "business-writing",
+      "presentation"
+    ],
+    "C-00051": [
+      "cyber-awareness",
+      "password-safety",
+      "privacy"
+    ],
+    "C-00052": [
+      "time-management",
+      "prioritization",
+      "planning"
+    ],
+    "C-00053": [
+      "customer-care",
+      "service-recovery",
+      "empathy"
+    ],
+    "C-00054": [
+      "project-planning",
+      "agile",
+      "risk-management"
+    ],
+    "C-00055": [
+      "quality-control",
+      "process-improvement",
+      "root-cause"
+    ],
+    "C-00056": [
+      "programming",
+      "testing",
+      "version-control"
+    ],
+    "C-00057": [
+      "inclusive-teams",
+      "accessibility",
+      "collaboration"
+    ],
+    "C-00058": [
+      "ethics",
+      "policy-awareness",
+      "reporting"
+    ],
+    "C-00059": [
+      "career-planning",
+      "mentoring",
+      "continuous-learning"
+    ],
+    "C-00060": [
+      "ai-fundamentals",
+      "prompt-design",
+      "workplace-skills"
+    ],
+    "C-00061": [
+      "team-leadership",
+      "coaching",
+      "feedback"
+    ],
+    "C-00062": [
+      "workplace-safety",
+      "risk-awareness",
+      "emergency-readiness"
+    ],
+    "C-00063": [
+      "spreadsheet-analysis",
+      "data-literacy",
+      "visualization"
+    ],
+    "C-00064": [
+      "budgeting",
+      "accounting-basics",
+      "reconciliation"
+    ],
+    "C-00065": [
+      "active-listening",
+      "business-writing",
+      "presentation"
+    ],
+    "C-00066": [
+      "cyber-awareness",
+      "password-safety",
+      "privacy"
+    ],
+    "C-00067": [
+      "time-management",
+      "prioritization",
+      "planning"
+    ],
+    "C-00068": [
+      "customer-care",
+      "service-recovery",
+      "empathy"
+    ],
+    "C-00069": [
+      "project-planning",
+      "agile",
+      "risk-management"
+    ],
+    "C-00070": [
+      "quality-control",
+      "process-improvement",
+      "root-cause"
+    ],
+    "C-00071": [
+      "programming",
+      "testing",
+      "version-control"
+    ],
+    "C-00072": [
+      "inclusive-teams",
+      "accessibility",
+      "collaboration"
+    ],
+    "C-00073": [
+      "ethics",
+      "policy-awareness",
+      "reporting"
+    ],
+    "C-00074": [
+      "career-planning",
+      "mentoring",
+      "continuous-learning"
+    ],
+    "C-00075": [
+      "ai-fundamentals",
+      "prompt-design",
+      "workplace-skills"
+    ],
+    "C-00076": [
+      "team-leadership",
+      "coaching",
+      "feedback"
+    ],
+    "C-00077": [
+      "workplace-safety",
+      "risk-awareness",
+      "emergency-readiness"
+    ],
+    "C-00078": [
+      "spreadsheet-analysis",
+      "data-literacy",
+      "visualization"
+    ],
+    "C-00079": [
+      "budgeting",
+      "accounting-basics",
+      "reconciliation"
+    ],
+    "C-00080": [
+      "active-listening",
+      "business-writing",
+      "presentation"
+    ],
+    "C-00081": [
+      "cyber-awareness",
+      "password-safety",
+      "privacy"
+    ],
+    "C-00082": [
+      "time-management",
+      "prioritization",
+      "planning"
+    ],
+    "C-00083": [
+      "customer-care",
+      "service-recovery",
+      "empathy"
+    ],
+    "C-00084": [
+      "project-planning",
+      "agile",
+      "risk-management"
+    ],
+    "C-00085": [
+      "quality-control",
+      "process-improvement",
+      "root-cause"
+    ],
+    "C-00086": [
+      "programming",
+      "testing",
+      "version-control"
+    ],
+    "C-00087": [
+      "inclusive-teams",
+      "accessibility",
+      "collaboration"
+    ],
+    "C-00088": [
+      "ethics",
+      "policy-awareness",
+      "reporting"
+    ],
+    "C-00089": [
+      "career-planning",
+      "mentoring",
+      "continuous-learning"
+    ],
+    "C-00090": [
+      "ai-fundamentals",
+      "prompt-design",
+      "workplace-skills"
+    ],
+    "C-00091": [
+      "team-leadership",
+      "coaching",
+      "feedback"
+    ],
+    "C-00092": [
+      "workplace-safety",
+      "risk-awareness",
+      "emergency-readiness"
+    ],
+    "C-00093": [
+      "spreadsheet-analysis",
+      "data-literacy",
+      "visualization"
+    ],
+    "C-00094": [
+      "budgeting",
+      "accounting-basics",
+      "reconciliation"
+    ],
+    "C-00095": [
+      "active-listening",
+      "business-writing",
+      "presentation"
+    ],
+    "C-00096": [
+      "cyber-awareness",
+      "password-safety",
+      "privacy"
+    ],
+    "C-00097": [
+      "time-management",
+      "prioritization",
+      "planning"
+    ],
+    "C-00098": [
+      "customer-care",
+      "service-recovery",
+      "empathy"
+    ],
+    "C-00099": [
+      "project-planning",
+      "agile",
+      "risk-management"
+    ],
+    "C-00100": [
+      "quality-control",
+      "process-improvement",
+      "root-cause"
+    ],
+    "C-00101": [
+      "programming",
+      "testing",
+      "version-control"
+    ],
+    "C-00102": [
+      "inclusive-teams",
+      "accessibility",
+      "collaboration"
+    ],
+    "C-00103": [
+      "ethics",
+      "policy-awareness",
+      "reporting"
+    ],
+    "C-00104": [
+      "career-planning",
+      "mentoring",
+      "continuous-learning"
+    ],
+    "C-00105": [
+      "ai-fundamentals",
+      "prompt-design",
+      "workplace-skills"
+    ],
+    "C-00106": [
+      "team-leadership",
+      "coaching",
+      "feedback"
+    ],
+    "C-00107": [
+      "workplace-safety",
+      "risk-awareness",
+      "emergency-readiness"
+    ],
+    "C-00108": [
+      "spreadsheet-analysis",
+      "data-literacy",
+      "visualization"
+    ],
+    "C-00109": [
+      "budgeting",
+      "accounting-basics",
+      "reconciliation"
+    ],
+    "C-00110": [
+      "active-listening",
+      "business-writing",
+      "presentation"
+    ],
+    "C-00111": [
+      "cyber-awareness",
+      "password-safety",
+      "privacy"
+    ],
+    "C-00112": [
+      "time-management",
+      "prioritization",
+      "planning"
+    ],
+    "C-00113": [
+      "customer-care",
+      "service-recovery",
+      "empathy"
+    ],
+    "C-00114": [
+      "project-planning",
+      "agile",
+      "risk-management"
+    ],
+    "C-00115": [
+      "quality-control",
+      "process-improvement",
+      "root-cause"
+    ],
+    "C-00116": [
+      "programming",
+      "testing",
+      "version-control"
+    ],
+    "C-00117": [
+      "inclusive-teams",
+      "accessibility",
+      "collaboration"
+    ],
+    "C-00118": [
+      "ethics",
+      "policy-awareness",
+      "reporting"
+    ],
+    "C-00119": [
+      "career-planning",
+      "mentoring",
+      "continuous-learning"
+    ],
+    "C-00120": [
+      "ai-fundamentals",
+      "prompt-design",
+      "workplace-skills"
+    ],
+    "C-00121": [
+      "team-leadership",
+      "coaching",
+      "feedback"
+    ],
+    "C-00122": [
+      "workplace-safety",
+      "risk-awareness",
+      "emergency-readiness"
+    ],
+    "C-00123": [
+      "spreadsheet-analysis",
+      "data-literacy",
+      "visualization"
+    ],
+    "C-00124": [
+      "budgeting",
+      "accounting-basics",
+      "reconciliation"
+    ],
+    "C-00125": [
+      "active-listening",
+      "business-writing",
+      "presentation"
+    ],
+    "C-00126": [
+      "cyber-awareness",
+      "password-safety",
+      "privacy"
+    ],
+    "C-00127": [
+      "time-management",
+      "prioritization",
+      "planning"
+    ],
+    "C-00128": [
+      "customer-care",
+      "service-recovery",
+      "empathy"
+    ],
+    "C-00129": [
+      "project-planning",
+      "agile",
+      "risk-management"
+    ],
+    "C-00130": [
+      "quality-control",
+      "process-improvement",
+      "root-cause"
+    ],
+    "C-00131": [
+      "programming",
+      "testing",
+      "version-control"
+    ],
+    "C-00132": [
+      "inclusive-teams",
+      "accessibility",
+      "collaboration"
+    ],
+    "C-00133": [
+      "ethics",
+      "policy-awareness",
+      "reporting"
+    ],
+    "C-00134": [
+      "career-planning",
+      "mentoring",
+      "continuous-learning"
+    ],
+    "C-00135": [
+      "ai-fundamentals",
+      "prompt-design",
+      "workplace-skills"
+    ],
+    "C-00136": [
+      "team-leadership",
+      "coaching",
+      "feedback"
+    ],
+    "C-00137": [
+      "workplace-safety",
+      "risk-awareness",
+      "emergency-readiness"
+    ],
+    "C-00138": [
+      "spreadsheet-analysis",
+      "data-literacy",
+      "visualization"
+    ],
+    "C-00139": [
+      "budgeting",
+      "accounting-basics",
+      "reconciliation"
+    ],
+    "C-00140": [
+      "active-listening",
+      "business-writing",
+      "presentation"
+    ],
+    "C-00141": [
+      "cyber-awareness",
+      "password-safety",
+      "privacy"
+    ],
+    "C-00142": [
+      "time-management",
+      "prioritization",
+      "planning"
+    ],
+    "C-00143": [
+      "customer-care",
+      "service-recovery",
+      "empathy"
+    ],
+    "C-00144": [
+      "project-planning",
+      "agile",
+      "risk-management"
+    ],
+    "C-00145": [
+      "quality-control",
+      "process-improvement",
+      "root-cause"
+    ],
+    "C-00146": [
+      "programming",
+      "testing",
+      "version-control"
+    ],
+    "C-00147": [
+      "inclusive-teams",
+      "accessibility",
+      "collaboration"
+    ],
+    "C-00148": [
+      "ethics",
+      "policy-awareness",
+      "reporting"
+    ],
+    "C-00149": [
+      "career-planning",
+      "mentoring",
+      "continuous-learning"
+    ],
+    "C-00150": [
+      "quality-control",
+      "process-improvement",
+      "root-cause"
+    ],
+    "C-00151": [
+      "programming",
+      "testing",
+      "version-control"
+    ],
+    "C-00152": [
+      "inclusive-teams",
+      "accessibility",
+      "collaboration"
+    ],
+    "C-00153": [
+      "ethics",
+      "policy-awareness",
+      "reporting"
+    ],
+    "C-00154": [
+      "career-planning",
+      "mentoring",
+      "continuous-learning"
+    ],
+    "C-00155": [
+      "ai-fundamentals",
+      "prompt-design",
+      "workplace-skills"
+    ],
+    "C-00156": [
+      "team-leadership",
+      "coaching",
+      "feedback"
+    ],
+    "C-00157": [
+      "workplace-safety",
+      "risk-awareness",
+      "emergency-readiness"
+    ],
+    "C-00158": [
+      "spreadsheet-analysis",
+      "data-literacy",
+      "visualization"
+    ],
+    "C-00159": [
+      "budgeting",
+      "accounting-basics",
+      "reconciliation"
+    ],
+    "C-00160": [
+      "active-listening",
+      "business-writing",
+      "presentation"
+    ],
+    "C-00161": [
+      "cyber-awareness",
+      "password-safety",
+      "privacy"
+    ],
+    "C-00162": [
+      "time-management",
+      "prioritization",
+      "planning"
+    ],
+    "C-00163": [
+      "customer-care",
+      "service-recovery",
+      "empathy"
+    ],
+    "C-00164": [
+      "project-planning",
+      "agile",
+      "risk-management"
+    ],
+    "C-00165": [
+      "quality-control",
+      "process-improvement",
+      "root-cause"
+    ],
+    "C-00166": [
+      "programming",
+      "testing",
+      "version-control"
+    ],
+    "C-00167": [
+      "inclusive-teams",
+      "accessibility",
+      "collaboration"
+    ],
+    "C-00168": [
+      "ethics",
+      "policy-awareness",
+      "reporting"
+    ],
+    "C-00169": [
+      "career-planning",
+      "mentoring",
+      "continuous-learning"
+    ],
+    "C-00170": [
+      "active-listening",
+      "business-writing",
+      "presentation"
+    ],
+    "C-00171": [
+      "cyber-awareness",
+      "password-safety",
+      "privacy"
+    ],
+    "C-00172": [
+      "time-management",
+      "prioritization",
+      "planning"
+    ],
+    "C-00173": [
+      "customer-care",
+      "service-recovery",
+      "empathy"
+    ],
+    "C-00174": [
+      "project-planning",
+      "agile",
+      "risk-management"
+    ],
+    "C-00175": [
+      "quality-control",
+      "process-improvement",
+      "root-cause"
+    ],
+    "C-00176": [
+      "programming",
+      "testing",
+      "version-control"
+    ],
+    "C-00177": [
+      "inclusive-teams",
+      "accessibility",
+      "collaboration"
+    ],
+    "C-00178": [
+      "ethics",
+      "policy-awareness",
+      "reporting"
+    ],
+    "C-00179": [
+      "career-planning",
+      "mentoring",
+      "continuous-learning"
+    ],
+    "C-00180": [
+      "ai-fundamentals",
+      "prompt-design",
+      "workplace-skills"
+    ],
+    "C-00181": [
+      "team-leadership",
+      "coaching",
+      "feedback"
+    ],
+    "C-00182": [
+      "workplace-safety",
+      "risk-awareness",
+      "emergency-readiness"
+    ],
+    "C-00183": [
+      "spreadsheet-analysis",
+      "data-literacy",
+      "visualization"
+    ],
+    "C-00184": [
+      "budgeting",
+      "accounting-basics",
+      "reconciliation"
+    ],
+    "C-00185": [
+      "active-listening",
+      "business-writing",
+      "presentation"
+    ],
+    "C-00186": [
+      "cyber-awareness",
+      "password-safety",
+      "privacy"
+    ],
+    "C-00187": [
+      "time-management",
+      "prioritization",
+      "planning"
+    ],
+    "C-00188": [
+      "customer-care",
+      "service-recovery",
+      "empathy"
+    ],
+    "C-00189": [
+      "project-planning",
+      "agile",
+      "risk-management"
+    ],
+    "C-00190": [
+      "quality-control",
+      "process-improvement",
+      "root-cause"
+    ],
+    "C-00191": [
+      "programming",
+      "testing",
+      "version-control"
+    ],
+    "C-00192": [
+      "inclusive-teams",
+      "accessibility",
+      "collaboration"
+    ],
+    "C-00193": [
+      "ethics",
+      "policy-awareness",
+      "reporting"
+    ],
+    "C-00194": [
+      "career-planning",
+      "mentoring",
+      "continuous-learning"
+    ],
+    "C-00195": [
+      "ai-fundamentals",
+      "prompt-design",
+      "workplace-skills"
+    ],
+    "C-00196": [
+      "team-leadership",
+      "coaching",
+      "feedback"
+    ],
+    "C-00197": [
+      "workplace-safety",
+      "risk-awareness",
+      "emergency-readiness"
+    ],
+    "C-00198": [
+      "spreadsheet-analysis",
+      "data-literacy",
+      "visualization"
+    ],
+    "C-00199": [
+      "budgeting",
+      "accounting-basics",
+      "reconciliation"
+    ],
+    "C-00200": [
+      "active-listening",
+      "business-writing",
+      "presentation"
+    ],
+    "C-00201": [
+      "cyber-awareness",
+      "password-safety",
+      "privacy"
+    ],
+    "C-00202": [
+      "time-management",
+      "prioritization",
+      "planning"
+    ],
+    "C-00203": [
+      "customer-care",
+      "service-recovery",
+      "empathy"
+    ],
+    "C-00204": [
+      "project-planning",
+      "agile",
+      "risk-management"
+    ],
+    "C-00205": [
+      "quality-control",
+      "process-improvement",
+      "root-cause"
+    ],
+    "C-00206": [
+      "programming",
+      "testing",
+      "version-control"
+    ],
+    "C-00207": [
+      "inclusive-teams",
+      "accessibility",
+      "collaboration"
+    ],
+    "C-00208": [
+      "ethics",
+      "policy-awareness",
+      "reporting"
+    ],
+    "C-00209": [
+      "career-planning",
+      "mentoring",
+      "continuous-learning"
+    ],
+    "C-00210": [
+      "ai-fundamentals",
+      "prompt-design",
+      "workplace-skills"
+    ],
+    "C-00211": [
+      "team-leadership",
+      "coaching",
+      "feedback"
+    ],
+    "C-00212": [
+      "workplace-safety",
+      "risk-awareness",
+      "emergency-readiness"
+    ],
+    "C-00213": [
+      "spreadsheet-analysis",
+      "data-literacy",
+      "visualization"
+    ],
+    "C-00214": [
+      "budgeting",
+      "accounting-basics",
+      "reconciliation"
+    ],
+    "C-00215": [
+      "active-listening",
+      "business-writing",
+      "presentation"
+    ],
+    "C-00216": [
+      "cyber-awareness",
+      "password-safety",
+      "privacy"
+    ],
+    "C-00217": [
+      "time-management",
+      "prioritization",
+      "planning"
+    ],
+    "C-00218": [
+      "customer-care",
+      "service-recovery",
+      "empathy"
+    ],
+    "C-00219": [
+      "project-planning",
+      "agile",
+      "risk-management"
+    ],
+    "C-00220": [
+      "quality-control",
+      "process-improvement",
+      "root-cause"
+    ],
+    "C-00221": [
+      "programming",
+      "testing",
+      "version-control"
+    ],
+    "C-00222": [
+      "inclusive-teams",
+      "accessibility",
+      "collaboration"
+    ],
+    "C-00223": [
+      "ethics",
+      "policy-awareness",
+      "reporting"
+    ],
+    "C-00224": [
+      "career-planning",
+      "mentoring",
+      "continuous-learning"
+    ],
+    "C-00225": [
+      "ai-fundamentals",
+      "prompt-design",
+      "workplace-skills"
+    ],
+    "C-00226": [
+      "team-leadership",
+      "coaching",
+      "feedback"
+    ],
+    "C-00227": [
+      "workplace-safety",
+      "risk-awareness",
+      "emergency-readiness"
+    ],
+    "C-00228": [
+      "spreadsheet-analysis",
+      "data-literacy",
+      "visualization"
+    ],
+    "C-00229": [
+      "budgeting",
+      "accounting-basics",
+      "reconciliation"
+    ],
+    "C-00230": [
+      "active-listening",
+      "business-writing",
+      "presentation"
+    ],
+    "C-00231": [
+      "cyber-awareness",
+      "password-safety",
+      "privacy"
+    ],
+    "C-00232": [
+      "time-management",
+      "prioritization",
+      "planning"
+    ],
+    "C-00233": [
+      "customer-care",
+      "service-recovery",
+      "empathy"
+    ],
+    "C-00234": [
+      "project-planning",
+      "agile",
+      "risk-management"
+    ],
+    "C-00235": [
+      "quality-control",
+      "process-improvement",
+      "root-cause"
+    ],
+    "C-00236": [
+      "programming",
+      "testing",
+      "version-control"
+    ],
+    "C-00237": [
+      "inclusive-teams",
+      "accessibility",
+      "collaboration"
+    ],
+    "C-00238": [
+      "ethics",
+      "policy-awareness",
+      "reporting"
+    ],
+    "C-00239": [
+      "career-planning",
+      "mentoring",
+      "continuous-learning"
+    ],
+    "C-00240": [
+      "ai-fundamentals",
+      "prompt-design",
+      "workplace-skills"
+    ],
+    "C-00241": [
+      "team-leadership",
+      "coaching",
+      "feedback"
+    ],
+    "C-00242": [
+      "workplace-safety",
+      "risk-awareness",
+      "emergency-readiness"
+    ],
+    "C-00243": [
+      "spreadsheet-analysis",
+      "data-literacy",
+      "visualization"
+    ],
+    "C-00244": [
+      "budgeting",
+      "accounting-basics",
+      "reconciliation"
+    ],
+    "C-00245": [
+      "active-listening",
+      "business-writing",
+      "presentation"
+    ],
+    "C-00246": [
+      "cyber-awareness",
+      "password-safety",
+      "privacy"
+    ],
+    "C-00247": [
+      "time-management",
+      "prioritization",
+      "planning"
+    ],
+    "C-00248": [
+      "customer-care",
+      "service-recovery",
+      "empathy"
+    ],
+    "C-00249": [
+      "project-planning",
+      "agile",
+      "risk-management"
+    ],
+    "C-00250": [
+      "quality-control",
+      "process-improvement",
+      "root-cause"
+    ],
+    "C-00251": [
+      "programming",
+      "testing",
+      "version-control"
+    ],
+    "C-00252": [
+      "inclusive-teams",
+      "accessibility",
+      "collaboration"
+    ],
+    "C-00253": [
+      "ethics",
+      "policy-awareness",
+      "reporting"
+    ],
+    "C-00254": [
+      "career-planning",
+      "mentoring",
+      "continuous-learning"
+    ],
+    "C-00255": [
+      "ai-fundamentals",
+      "prompt-design",
+      "workplace-skills"
+    ],
+    "C-00256": [
+      "team-leadership",
+      "coaching",
+      "feedback"
+    ],
+    "C-00257": [
+      "workplace-safety",
+      "risk-awareness",
+      "emergency-readiness"
+    ],
+    "C-00258": [
+      "spreadsheet-analysis",
+      "data-literacy",
+      "visualization"
+    ],
+    "C-00259": [
+      "budgeting",
+      "accounting-basics",
+      "reconciliation"
+    ],
+    "C-00260": [
+      "active-listening",
+      "business-writing",
+      "presentation"
+    ],
+    "C-00261": [
+      "cyber-awareness",
+      "password-safety",
+      "privacy"
+    ],
+    "C-00262": [
+      "time-management",
+      "prioritization",
+      "planning"
+    ],
+    "C-00263": [
+      "customer-care",
+      "service-recovery",
+      "empathy"
+    ],
+    "C-00264": [
+      "project-planning",
+      "agile",
+      "risk-management"
+    ],
+    "C-00265": [
+      "quality-control",
+      "process-improvement",
+      "root-cause"
+    ],
+    "C-00266": [
+      "programming",
+      "testing",
+      "version-control"
+    ],
+    "C-00267": [
+      "inclusive-teams",
+      "accessibility",
+      "collaboration"
+    ],
+    "C-00268": [
+      "ethics",
+      "policy-awareness",
+      "reporting"
+    ],
+    "C-00269": [
+      "career-planning",
+      "mentoring",
+      "continuous-learning"
+    ],
+    "C-00270": [
+      "ai-fundamentals",
+      "prompt-design",
+      "workplace-skills"
+    ],
+    "C-00271": [
+      "team-leadership",
+      "coaching",
+      "feedback"
+    ],
+    "C-00272": [
+      "workplace-safety",
+      "risk-awareness",
+      "emergency-readiness"
+    ],
+    "C-00273": [
+      "spreadsheet-analysis",
+      "data-literacy",
+      "visualization"
+    ],
+    "C-00274": [
+      "budgeting",
+      "accounting-basics",
+      "reconciliation"
+    ],
+    "C-00275": [
+      "active-listening",
+      "business-writing",
+      "presentation"
+    ],
+    "C-00276": [
+      "cyber-awareness",
+      "password-safety",
+      "privacy"
+    ],
+    "C-00277": [
+      "time-management",
+      "prioritization",
+      "planning"
+    ],
+    "C-00278": [
+      "customer-care",
+      "service-recovery",
+      "empathy"
+    ],
+    "C-00279": [
+      "project-planning",
+      "agile",
+      "risk-management"
+    ],
+    "C-00280": [
+      "quality-control",
+      "process-improvement",
+      "root-cause"
+    ],
+    "C-00281": [
+      "programming",
+      "testing",
+      "version-control"
+    ],
+    "C-00282": [
+      "inclusive-teams",
+      "accessibility",
+      "collaboration"
+    ],
+    "C-00283": [
+      "ethics",
+      "policy-awareness",
+      "reporting"
+    ],
+    "C-00284": [
+      "career-planning",
+      "mentoring",
+      "continuous-learning"
+    ],
+    "C-00285": [
+      "ai-fundamentals",
+      "prompt-design",
+      "workplace-skills"
+    ],
+    "C-00286": [
+      "team-leadership",
+      "coaching",
+      "feedback"
+    ],
+    "C-00287": [
+      "workplace-safety",
+      "risk-awareness",
+      "emergency-readiness"
+    ],
+    "C-00288": [
+      "spreadsheet-analysis",
+      "data-literacy",
+      "visualization"
+    ],
+    "C-00289": [
+      "budgeting",
+      "accounting-basics",
+      "reconciliation"
+    ],
+    "C-00290": [
+      "active-listening",
+      "business-writing",
+      "presentation"
+    ],
+    "C-00291": [
+      "cyber-awareness",
+      "password-safety",
+      "privacy"
+    ],
+    "C-00292": [
+      "time-management",
+      "prioritization",
+      "planning"
+    ],
+    "C-00293": [
+      "customer-care",
+      "service-recovery",
+      "empathy"
+    ],
+    "C-00294": [
+      "project-planning",
+      "agile",
+      "risk-management"
+    ],
+    "C-00295": [
+      "quality-control",
+      "process-improvement",
+      "root-cause"
+    ],
+    "C-00296": [
+      "programming",
+      "testing",
+      "version-control"
+    ],
+    "C-00297": [
+      "inclusive-teams",
+      "accessibility",
+      "collaboration"
+    ],
+    "C-00298": [
+      "ethics",
+      "policy-awareness",
+      "reporting"
+    ],
+    "C-00299": [
+      "career-planning",
+      "mentoring",
+      "continuous-learning"
+    ],
+    "C-00300": [
+      "ai-fundamentals",
+      "prompt-design",
+      "workplace-skills"
+    ],
+    "C-00301": [
+      "team-leadership",
+      "coaching",
+      "feedback"
+    ],
+    "C-00302": [
+      "workplace-safety",
+      "risk-awareness",
+      "emergency-readiness"
+    ],
+    "C-00303": [
+      "spreadsheet-analysis",
+      "data-literacy",
+      "visualization"
+    ],
+    "C-00304": [
+      "budgeting",
+      "accounting-basics",
+      "reconciliation"
+    ],
+    "C-00305": [
+      "active-listening",
+      "business-writing",
+      "presentation"
+    ],
+    "C-00306": [
+      "cyber-awareness",
+      "password-safety",
+      "privacy"
+    ],
+    "C-00307": [
+      "time-management",
+      "prioritization",
+      "planning"
+    ],
+    "C-00308": [
+      "customer-care",
+      "service-recovery",
+      "empathy"
+    ],
+    "C-00309": [
+      "project-planning",
+      "agile",
+      "risk-management"
+    ],
+    "C-00310": [
+      "quality-control",
+      "process-improvement",
+      "root-cause"
+    ],
+    "C-00311": [
+      "programming",
+      "testing",
+      "version-control"
+    ],
+    "C-00312": [
+      "inclusive-teams",
+      "accessibility",
+      "collaboration"
+    ],
+    "C-00313": [
+      "ethics",
+      "policy-awareness",
+      "reporting"
+    ],
+    "C-00314": [
+      "career-planning",
+      "mentoring",
+      "continuous-learning"
+    ],
+    "C-00315": [
+      "ai-fundamentals",
+      "prompt-design",
+      "workplace-skills"
+    ],
+    "C-00316": [
+      "team-leadership",
+      "coaching",
+      "feedback"
+    ],
+    "C-00317": [
+      "workplace-safety",
+      "risk-awareness",
+      "emergency-readiness"
+    ],
+    "C-00318": [
+      "spreadsheet-analysis",
+      "data-literacy",
+      "visualization"
+    ],
+    "C-00319": [
+      "budgeting",
+      "accounting-basics",
+      "reconciliation"
+    ],
+    "C-00320": [
+      "quality-control",
+      "process-improvement",
+      "root-cause"
+    ],
+    "C-00321": [
+      "programming",
+      "testing",
+      "version-control"
+    ],
+    "C-00322": [
+      "inclusive-teams",
+      "accessibility",
+      "collaboration"
+    ],
+    "C-00323": [
+      "ethics",
+      "policy-awareness",
+      "reporting"
+    ],
+    "C-00324": [
+      "career-planning",
+      "mentoring",
+      "continuous-learning"
+    ],
+    "C-00325": [
+      "quality-control",
+      "process-improvement",
+      "root-cause"
+    ],
+    "C-00326": [
+      "programming",
+      "testing",
+      "version-control"
+    ],
+    "C-00327": [
+      "inclusive-teams",
+      "accessibility",
+      "collaboration"
+    ],
+    "C-00328": [
+      "ethics",
+      "policy-awareness",
+      "reporting"
+    ],
+    "C-00329": [
+      "career-planning",
+      "mentoring",
+      "continuous-learning"
+    ],
+    "C-00330": [
+      "quality-control",
+      "process-improvement",
+      "root-cause"
+    ],
+    "C-00331": [
+      "programming",
+      "testing",
+      "version-control"
+    ],
+    "C-00332": [
+      "inclusive-teams",
+      "accessibility",
+      "collaboration"
+    ],
+    "C-00333": [
+      "ethics",
+      "policy-awareness",
+      "reporting"
+    ],
+    "C-00334": [
+      "career-planning",
+      "mentoring",
+      "continuous-learning"
+    ],
+    "C-00335": [
+      "active-listening",
+      "business-writing",
+      "presentation"
+    ],
+    "C-00336": [
+      "cyber-awareness",
+      "password-safety",
+      "privacy"
+    ],
+    "C-00337": [
+      "time-management",
+      "prioritization",
+      "planning"
+    ],
+    "C-00338": [
+      "customer-care",
+      "service-recovery",
+      "empathy"
+    ],
+    "C-00339": [
+      "project-planning",
+      "agile",
+      "risk-management"
+    ],
+    "C-00340": [
+      "quality-control",
+      "process-improvement",
+      "root-cause"
+    ],
+    "C-00341": [
+      "programming",
+      "testing",
+      "version-control"
+    ],
+    "C-00342": [
+      "inclusive-teams",
+      "accessibility",
+      "collaboration"
+    ],
+    "C-00343": [
+      "ethics",
+      "policy-awareness",
+      "reporting"
+    ],
+    "C-00344": [
+      "career-planning",
+      "mentoring",
+      "continuous-learning"
+    ],
+    "C-00345": [
+      "ai-fundamentals",
+      "prompt-design",
+      "workplace-skills"
+    ],
+    "C-00346": [
+      "team-leadership",
+      "coaching",
+      "feedback"
+    ],
+    "C-00347": [
+      "workplace-safety",
+      "risk-awareness",
+      "emergency-readiness"
+    ],
+    "C-00348": [
+      "spreadsheet-analysis",
+      "data-literacy",
+      "visualization"
+    ],
+    "C-00349": [
+      "budgeting",
+      "accounting-basics",
+      "reconciliation"
+    ],
+    "C-00350": [
+      "active-listening",
+      "business-writing",
+      "presentation"
+    ],
+    "C-00351": [
+      "cyber-awareness",
+      "password-safety",
+      "privacy"
+    ],
+    "C-00352": [
+      "time-management",
+      "prioritization",
+      "planning"
+    ],
+    "C-00353": [
+      "customer-care",
+      "service-recovery",
+      "empathy"
+    ],
+    "C-00354": [
+      "project-planning",
+      "agile",
+      "risk-management"
+    ],
+    "C-00355": [
+      "quality-control",
+      "process-improvement",
+      "root-cause"
+    ],
+    "C-00356": [
+      "programming",
+      "testing",
+      "version-control"
+    ],
+    "C-00357": [
+      "inclusive-teams",
+      "accessibility",
+      "collaboration"
+    ],
+    "C-00358": [
+      "ethics",
+      "policy-awareness",
+      "reporting"
+    ],
+    "C-00359": [
+      "career-planning",
+      "mentoring",
+      "continuous-learning"
+    ],
+    "C-00360": [
+      "ai-fundamentals",
+      "prompt-design",
+      "workplace-skills"
+    ],
+    "C-00361": [
+      "team-leadership",
+      "coaching",
+      "feedback"
+    ],
+    "C-00362": [
+      "workplace-safety",
+      "risk-awareness",
+      "emergency-readiness"
+    ],
+    "C-00363": [
+      "spreadsheet-analysis",
+      "data-literacy",
+      "visualization"
+    ],
+    "C-00364": [
+      "budgeting",
+      "accounting-basics",
+      "reconciliation"
+    ],
+    "C-00365": [
+      "active-listening",
+      "business-writing",
+      "presentation"
+    ],
+    "C-00366": [
+      "cyber-awareness",
+      "password-safety",
+      "privacy"
+    ],
+    "C-00367": [
+      "time-management",
+      "prioritization",
+      "planning"
+    ],
+    "C-00368": [
+      "customer-care",
+      "service-recovery",
+      "empathy"
+    ],
+    "C-00369": [
+      "project-planning",
+      "agile",
+      "risk-management"
+    ],
+    "C-00370": [
+      "quality-control",
+      "process-improvement",
+      "root-cause"
+    ],
+    "C-00371": [
+      "programming",
+      "testing",
+      "version-control"
+    ],
+    "C-00372": [
+      "inclusive-teams",
+      "accessibility",
+      "collaboration"
+    ],
+    "C-00373": [
+      "ethics",
+      "policy-awareness",
+      "reporting"
+    ],
+    "C-00374": [
+      "career-planning",
+      "mentoring",
+      "continuous-learning"
+    ],
+    "C-00375": [
+      "ai-fundamentals",
+      "prompt-design",
+      "workplace-skills"
+    ],
+    "C-00376": [
+      "team-leadership",
+      "coaching",
+      "feedback"
+    ],
+    "C-00377": [
+      "workplace-safety",
+      "risk-awareness",
+      "emergency-readiness"
+    ],
+    "C-00378": [
+      "spreadsheet-analysis",
+      "data-literacy",
+      "visualization"
+    ],
+    "C-00379": [
+      "budgeting",
+      "accounting-basics",
+      "reconciliation"
+    ],
+    "C-00380": [
+      "active-listening",
+      "business-writing",
+      "presentation"
+    ],
+    "C-00381": [
+      "cyber-awareness",
+      "password-safety",
+      "privacy"
+    ],
+    "C-00382": [
+      "time-management",
+      "prioritization",
+      "planning"
+    ],
+    "C-00383": [
+      "customer-care",
+      "service-recovery",
+      "empathy"
+    ],
+    "C-00384": [
+      "project-planning",
+      "agile",
+      "risk-management"
+    ],
+    "C-00385": [
+      "quality-control",
+      "process-improvement",
+      "root-cause"
+    ],
+    "C-00386": [
+      "programming",
+      "testing",
+      "version-control"
+    ],
+    "C-00387": [
+      "inclusive-teams",
+      "accessibility",
+      "collaboration"
+    ],
+    "C-00388": [
+      "ethics",
+      "policy-awareness",
+      "reporting"
+    ],
+    "C-00389": [
+      "career-planning",
+      "mentoring",
+      "continuous-learning"
+    ],
+    "C-00390": [
+      "ai-fundamentals",
+      "prompt-design",
+      "workplace-skills"
+    ],
+    "C-00391": [
+      "team-leadership",
+      "coaching",
+      "feedback"
+    ],
+    "C-00392": [
+      "workplace-safety",
+      "risk-awareness",
+      "emergency-readiness"
+    ],
+    "C-00393": [
+      "spreadsheet-analysis",
+      "data-literacy",
+      "visualization"
+    ],
+    "C-00394": [
+      "budgeting",
+      "accounting-basics",
+      "reconciliation"
+    ],
+    "C-00395": [
+      "active-listening",
+      "business-writing",
+      "presentation"
+    ],
+    "C-00396": [
+      "cyber-awareness",
+      "password-safety",
+      "privacy"
+    ],
+    "C-00397": [
+      "time-management",
+      "prioritization",
+      "planning"
+    ],
+    "C-00398": [
+      "customer-care",
+      "service-recovery",
+      "empathy"
+    ],
+    "C-00399": [
+      "project-planning",
+      "agile",
+      "risk-management"
+    ],
+    "C-00400": [
+      "quality-control",
+      "process-improvement",
+      "root-cause"
+    ],
+    "C-00401": [
+      "programming",
+      "testing",
+      "version-control"
+    ],
+    "C-00402": [
+      "inclusive-teams",
+      "accessibility",
+      "collaboration"
+    ],
+    "C-00403": [
+      "ethics",
+      "policy-awareness",
+      "reporting"
+    ],
+    "C-00404": [
+      "career-planning",
+      "mentoring",
+      "continuous-learning"
+    ],
+    "C-00405": [
+      "ai-fundamentals",
+      "prompt-design",
+      "workplace-skills"
+    ],
+    "C-00406": [
+      "team-leadership",
+      "coaching",
+      "feedback"
+    ],
+    "C-00407": [
+      "workplace-safety",
+      "risk-awareness",
+      "emergency-readiness"
+    ],
+    "C-00408": [
+      "spreadsheet-analysis",
+      "data-literacy",
+      "visualization"
+    ],
+    "C-00409": [
+      "budgeting",
+      "accounting-basics",
+      "reconciliation"
+    ],
+    "C-00410": [
+      "active-listening",
+      "business-writing",
+      "presentation"
+    ],
+    "C-00411": [
+      "cyber-awareness",
+      "password-safety",
+      "privacy"
+    ],
+    "C-00412": [
+      "time-management",
+      "prioritization",
+      "planning"
+    ],
+    "C-00413": [
+      "customer-care",
+      "service-recovery",
+      "empathy"
+    ],
+    "C-00414": [
+      "project-planning",
+      "agile",
+      "risk-management"
+    ],
+    "C-00415": [
+      "quality-control",
+      "process-improvement",
+      "root-cause"
+    ],
+    "C-00416": [
+      "programming",
+      "testing",
+      "version-control"
+    ],
+    "C-00417": [
+      "inclusive-teams",
+      "accessibility",
+      "collaboration"
+    ],
+    "C-00418": [
+      "ethics",
+      "policy-awareness",
+      "reporting"
+    ],
+    "C-00419": [
+      "career-planning",
+      "mentoring",
+      "continuous-learning"
+    ],
+    "C-00420": [
+      "ai-fundamentals",
+      "prompt-design",
+      "workplace-skills"
+    ],
+    "C-00421": [
+      "team-leadership",
+      "coaching",
+      "feedback"
+    ],
+    "C-00422": [
+      "workplace-safety",
+      "risk-awareness",
+      "emergency-readiness"
+    ],
+    "C-00423": [
+      "spreadsheet-analysis",
+      "data-literacy",
+      "visualization"
+    ],
+    "C-00424": [
+      "budgeting",
+      "accounting-basics",
+      "reconciliation"
+    ],
+    "C-00425": [
+      "active-listening",
+      "business-writing",
+      "presentation"
+    ],
+    "C-00426": [
+      "cyber-awareness",
+      "password-safety",
+      "privacy"
+    ],
+    "C-00427": [
+      "time-management",
+      "prioritization",
+      "planning"
+    ],
+    "C-00428": [
+      "customer-care",
+      "service-recovery",
+      "empathy"
+    ],
+    "C-00429": [
+      "project-planning",
+      "agile",
+      "risk-management"
+    ],
+    "C-00430": [
+      "quality-control",
+      "process-improvement",
+      "root-cause"
+    ],
+    "C-00431": [
+      "programming",
+      "testing",
+      "version-control"
+    ],
+    "C-00432": [
+      "inclusive-teams",
+      "accessibility",
+      "collaboration"
+    ],
+    "C-00433": [
+      "ethics",
+      "policy-awareness",
+      "reporting"
+    ],
+    "C-00434": [
+      "career-planning",
+      "mentoring",
+      "continuous-learning"
+    ],
+    "C-00435": [
+      "ai-fundamentals",
+      "prompt-design",
+      "workplace-skills"
+    ],
+    "C-00436": [
+      "team-leadership",
+      "coaching",
+      "feedback"
+    ],
+    "C-00437": [
+      "workplace-safety",
+      "risk-awareness",
+      "emergency-readiness"
+    ],
+    "C-00438": [
+      "spreadsheet-analysis",
+      "data-literacy",
+      "visualization"
+    ],
+    "C-00439": [
+      "budgeting",
+      "accounting-basics",
+      "reconciliation"
+    ],
+    "C-00440": [
+      "active-listening",
+      "business-writing",
+      "presentation"
+    ],
+    "C-00441": [
+      "cyber-awareness",
+      "password-safety",
+      "privacy"
+    ],
+    "C-00442": [
+      "time-management",
+      "prioritization",
+      "planning"
+    ],
+    "C-00443": [
+      "customer-care",
+      "service-recovery",
+      "empathy"
+    ],
+    "C-00444": [
+      "project-planning",
+      "agile",
+      "risk-management"
+    ],
+    "C-00445": [
+      "quality-control",
+      "process-improvement",
+      "root-cause"
+    ],
+    "C-00446": [
+      "programming",
+      "testing",
+      "version-control"
+    ],
+    "C-00447": [
+      "inclusive-teams",
+      "accessibility",
+      "collaboration"
+    ],
+    "C-00448": [
+      "ethics",
+      "policy-awareness",
+      "reporting"
+    ],
+    "C-00449": [
+      "career-planning",
+      "mentoring",
+      "continuous-learning"
+    ],
+    "C-00450": [
+      "ai-fundamentals",
+      "prompt-design",
+      "workplace-skills"
+    ],
+    "C-00451": [
+      "team-leadership",
+      "coaching",
+      "feedback"
+    ],
+    "C-00452": [
+      "workplace-safety",
+      "risk-awareness",
+      "emergency-readiness"
+    ],
+    "C-00453": [
+      "spreadsheet-analysis",
+      "data-literacy",
+      "visualization"
+    ],
+    "C-00454": [
+      "budgeting",
+      "accounting-basics",
+      "reconciliation"
+    ],
+    "C-00455": [
+      "active-listening",
+      "business-writing",
+      "presentation"
+    ],
+    "C-00456": [
+      "cyber-awareness",
+      "password-safety",
+      "privacy"
+    ],
+    "C-00457": [
+      "time-management",
+      "prioritization",
+      "planning"
+    ],
+    "C-00458": [
+      "customer-care",
+      "service-recovery",
+      "empathy"
+    ],
+    "C-00459": [
+      "project-planning",
+      "agile",
+      "risk-management"
+    ],
+    "C-00460": [
+      "quality-control",
+      "process-improvement",
+      "root-cause"
+    ],
+    "C-00461": [
+      "programming",
+      "testing",
+      "version-control"
+    ],
+    "C-00462": [
+      "inclusive-teams",
+      "accessibility",
+      "collaboration"
+    ],
+    "C-00463": [
+      "ethics",
+      "policy-awareness",
+      "reporting"
+    ],
+    "C-00464": [
+      "career-planning",
+      "mentoring",
+      "continuous-learning"
+    ],
+    "C-00465": [
+      "ai-fundamentals",
+      "prompt-design",
+      "workplace-skills"
+    ],
+    "C-00466": [
+      "team-leadership",
+      "coaching",
+      "feedback"
+    ],
+    "C-00467": [
+      "workplace-safety",
+      "risk-awareness",
+      "emergency-readiness"
+    ],
+    "C-00468": [
+      "spreadsheet-analysis",
+      "data-literacy",
+      "visualization"
+    ],
+    "C-00469": [
+      "budgeting",
+      "accounting-basics",
+      "reconciliation"
+    ],
+    "C-00470": [
+      "active-listening",
+      "business-writing",
+      "presentation"
+    ],
+    "C-00471": [
+      "cyber-awareness",
+      "password-safety",
+      "privacy"
+    ],
+    "C-00472": [
+      "time-management",
+      "prioritization",
+      "planning"
+    ],
+    "C-00473": [
+      "customer-care",
+      "service-recovery",
+      "empathy"
+    ],
+    "C-00474": [
+      "project-planning",
+      "agile",
+      "risk-management"
+    ],
+    "C-00475": [
+      "quality-control",
+      "process-improvement",
+      "root-cause"
+    ],
+    "C-00476": [
+      "programming",
+      "testing",
+      "version-control"
+    ],
+    "C-00477": [
+      "inclusive-teams",
+      "accessibility",
+      "collaboration"
+    ],
+    "C-00478": [
+      "ethics",
+      "policy-awareness",
+      "reporting"
+    ],
+    "C-00479": [
+      "career-planning",
+      "mentoring",
+      "continuous-learning"
+    ],
+    "C-00480": [
+      "ai-fundamentals",
+      "prompt-design",
+      "workplace-skills"
+    ],
+    "C-00481": [
+      "team-leadership",
+      "coaching",
+      "feedback"
+    ],
+    "C-00482": [
+      "workplace-safety",
+      "risk-awareness",
+      "emergency-readiness"
+    ],
+    "C-00483": [
+      "spreadsheet-analysis",
+      "data-literacy",
+      "visualization"
+    ],
+    "C-00484": [
+      "budgeting",
+      "accounting-basics",
+      "reconciliation"
+    ],
+    "C-00485": [
+      "active-listening",
+      "business-writing",
+      "presentation"
+    ],
+    "C-00486": [
+      "cyber-awareness",
+      "password-safety",
+      "privacy"
+    ],
+    "C-00487": [
+      "time-management",
+      "prioritization",
+      "planning"
+    ],
+    "C-00488": [
+      "customer-care",
+      "service-recovery",
+      "empathy"
+    ],
+    "C-00489": [
+      "project-planning",
+      "agile",
+      "risk-management"
+    ],
+    "C-00490": [
+      "quality-control",
+      "process-improvement",
+      "root-cause"
+    ],
+    "C-00491": [
+      "programming",
+      "testing",
+      "version-control"
+    ],
+    "C-00492": [
+      "inclusive-teams",
+      "accessibility",
+      "collaboration"
+    ],
+    "C-00493": [
+      "ethics",
+      "policy-awareness",
+      "reporting"
+    ],
+    "C-00494": [
+      "career-planning",
+      "mentoring",
+      "continuous-learning"
+    ],
+    "C-00495": [
+      "ai-fundamentals",
+      "prompt-design",
+      "workplace-skills"
+    ],
+    "C-00496": [
+      "team-leadership",
+      "coaching",
+      "feedback"
+    ],
+    "C-00497": [
+      "workplace-safety",
+      "risk-awareness",
+      "emergency-readiness"
+    ],
+    "C-00498": [
+      "spreadsheet-analysis",
+      "data-literacy",
+      "visualization"
+    ],
+    "C-00499": [
+      "budgeting",
+      "accounting-basics",
+      "reconciliation"
+    ],
+    "C-00500": [
+      "active-listening",
+      "business-writing",
+      "presentation"
+    ],
+    "C-00501": [
+      "cyber-awareness",
+      "password-safety",
+      "privacy"
+    ],
+    "C-00502": [
+      "time-management",
+      "prioritization",
+      "planning"
+    ],
+    "C-00503": [
+      "customer-care",
+      "service-recovery",
+      "empathy"
+    ],
+    "C-00504": [
+      "project-planning",
+      "agile",
+      "risk-management"
+    ],
+    "C-00505": [
+      "quality-control",
+      "process-improvement",
+      "root-cause"
+    ],
+    "C-00506": [
+      "programming",
+      "testing",
+      "version-control"
+    ],
+    "C-00507": [
+      "inclusive-teams",
+      "accessibility",
+      "collaboration"
+    ],
+    "C-00508": [
+      "ethics",
+      "policy-awareness",
+      "reporting"
+    ],
+    "C-00509": [
+      "career-planning",
+      "mentoring",
+      "continuous-learning"
+    ],
+    "C-00510": [
+      "ai-fundamentals",
+      "prompt-design",
+      "workplace-skills"
+    ],
+    "C-00511": [
+      "team-leadership",
+      "coaching",
+      "feedback"
+    ],
+    "C-00512": [
+      "workplace-safety",
+      "risk-awareness",
+      "emergency-readiness"
+    ],
+    "C-00513": [
+      "spreadsheet-analysis",
+      "data-literacy",
+      "visualization"
+    ],
+    "C-00514": [
+      "budgeting",
+      "accounting-basics",
+      "reconciliation"
+    ],
+    "C-00515": [
+      "active-listening",
+      "business-writing",
+      "presentation"
+    ],
+    "C-00516": [
+      "cyber-awareness",
+      "password-safety",
+      "privacy"
+    ],
+    "C-00517": [
+      "time-management",
+      "prioritization",
+      "planning"
+    ],
+    "C-00518": [
+      "customer-care",
+      "service-recovery",
+      "empathy"
+    ],
+    "C-00519": [
+      "project-planning",
+      "agile",
+      "risk-management"
+    ],
+    "C-00520": [
+      "quality-control",
+      "process-improvement",
+      "root-cause"
+    ],
+    "C-00521": [
+      "programming",
+      "testing",
+      "version-control"
+    ],
+    "C-00522": [
+      "inclusive-teams",
+      "accessibility",
+      "collaboration"
+    ],
+    "C-00523": [
+      "ethics",
+      "policy-awareness",
+      "reporting"
+    ],
+    "C-00524": [
+      "career-planning",
+      "mentoring",
+      "continuous-learning"
+    ],
+    "C-00525": [
+      "ai-fundamentals",
+      "prompt-design",
+      "workplace-skills"
+    ],
+    "C-00526": [
+      "team-leadership",
+      "coaching",
+      "feedback"
+    ],
+    "C-00527": [
+      "workplace-safety",
+      "risk-awareness",
+      "emergency-readiness"
+    ],
+    "C-00528": [
+      "spreadsheet-analysis",
+      "data-literacy",
+      "visualization"
+    ],
+    "C-00529": [
+      "budgeting",
+      "accounting-basics",
+      "reconciliation"
+    ],
+    "C-00530": [
+      "active-listening",
+      "business-writing",
+      "presentation"
+    ],
+    "C-00531": [
+      "cyber-awareness",
+      "password-safety",
+      "privacy"
+    ],
+    "C-00532": [
+      "time-management",
+      "prioritization",
+      "planning"
+    ],
+    "C-00533": [
+      "customer-care",
+      "service-recovery",
+      "empathy"
+    ],
+    "C-00534": [
+      "project-planning",
+      "agile",
+      "risk-management"
+    ],
+    "C-00535": [
+      "quality-control",
+      "process-improvement",
+      "root-cause"
+    ],
+    "C-00536": [
+      "programming",
+      "testing",
+      "version-control"
+    ],
+    "C-00537": [
+      "inclusive-teams",
+      "accessibility",
+      "collaboration"
+    ],
+    "C-00538": [
+      "ethics",
+      "policy-awareness",
+      "reporting"
+    ],
+    "C-00539": [
+      "career-planning",
+      "mentoring",
+      "continuous-learning"
+    ],
+    "C-00540": [
+      "ai-fundamentals",
+      "prompt-design",
+      "workplace-skills"
+    ],
+    "C-00541": [
+      "team-leadership",
+      "coaching",
+      "feedback"
+    ],
+    "C-00542": [
+      "workplace-safety",
+      "risk-awareness",
+      "emergency-readiness"
+    ],
+    "C-00543": [
+      "spreadsheet-analysis",
+      "data-literacy",
+      "visualization"
+    ],
+    "C-00544": [
+      "budgeting",
+      "accounting-basics",
+      "reconciliation"
+    ],
+    "C-00545": [
+      "active-listening",
+      "business-writing",
+      "presentation"
+    ],
+    "C-00546": [
+      "cyber-awareness",
+      "password-safety",
+      "privacy"
+    ],
+    "C-00547": [
+      "time-management",
+      "prioritization",
+      "planning"
+    ],
+    "C-00548": [
+      "customer-care",
+      "service-recovery",
+      "empathy"
+    ],
+    "C-00549": [
+      "project-planning",
+      "agile",
+      "risk-management"
+    ],
+    "C-00550": [
+      "quality-control",
+      "process-improvement",
+      "root-cause"
+    ],
+    "C-00551": [
+      "programming",
+      "testing",
+      "version-control"
+    ],
+    "C-00552": [
+      "inclusive-teams",
+      "accessibility",
+      "collaboration"
+    ],
+    "C-00553": [
+      "ethics",
+      "policy-awareness",
+      "reporting"
+    ],
+    "C-00554": [
+      "career-planning",
+      "mentoring",
+      "continuous-learning"
+    ],
+    "C-00555": [
+      "ai-fundamentals",
+      "prompt-design",
+      "workplace-skills"
+    ],
+    "C-00556": [
+      "team-leadership",
+      "coaching",
+      "feedback"
+    ],
+    "C-00557": [
+      "workplace-safety",
+      "risk-awareness",
+      "emergency-readiness"
+    ],
+    "C-00558": [
+      "spreadsheet-analysis",
+      "data-literacy",
+      "visualization"
+    ],
+    "C-00559": [
+      "budgeting",
+      "accounting-basics",
+      "reconciliation"
+    ],
+    "C-00560": [
+      "active-listening",
+      "business-writing",
+      "presentation"
+    ],
+    "C-00561": [
+      "cyber-awareness",
+      "password-safety",
+      "privacy"
+    ],
+    "C-00562": [
+      "time-management",
+      "prioritization",
+      "planning"
+    ],
+    "C-00563": [
+      "customer-care",
+      "service-recovery",
+      "empathy"
+    ],
+    "C-00564": [
+      "project-planning",
+      "agile",
+      "risk-management"
+    ],
+    "C-00565": [
+      "quality-control",
+      "process-improvement",
+      "root-cause"
+    ],
+    "C-00566": [
+      "programming",
+      "testing",
+      "version-control"
+    ],
+    "C-00567": [
+      "inclusive-teams",
+      "accessibility",
+      "collaboration"
+    ],
+    "C-00568": [
+      "ethics",
+      "policy-awareness",
+      "reporting"
+    ],
+    "C-00569": [
+      "career-planning",
+      "mentoring",
+      "continuous-learning"
+    ],
+    "C-00570": [
+      "ai-fundamentals",
+      "prompt-design",
+      "workplace-skills"
+    ],
+    "C-00571": [
+      "team-leadership",
+      "coaching",
+      "feedback"
+    ],
+    "C-00572": [
+      "workplace-safety",
+      "risk-awareness",
+      "emergency-readiness"
+    ],
+    "C-00573": [
+      "spreadsheet-analysis",
+      "data-literacy",
+      "visualization"
+    ],
+    "C-00574": [
+      "budgeting",
+      "accounting-basics",
+      "reconciliation"
+    ],
+    "C-00575": [
+      "active-listening",
+      "business-writing",
+      "presentation"
+    ],
+    "C-00576": [
+      "cyber-awareness",
+      "password-safety",
+      "privacy"
+    ],
+    "C-00577": [
+      "time-management",
+      "prioritization",
+      "planning"
+    ],
+    "C-00578": [
+      "customer-care",
+      "service-recovery",
+      "empathy"
+    ],
+    "C-00579": [
+      "project-planning",
+      "agile",
+      "risk-management"
+    ],
+    "C-00580": [
+      "quality-control",
+      "process-improvement",
+      "root-cause"
+    ],
+    "C-00581": [
+      "programming",
+      "testing",
+      "version-control"
+    ],
+    "C-00582": [
+      "inclusive-teams",
+      "accessibility",
+      "collaboration"
+    ],
+    "C-00583": [
+      "ethics",
+      "policy-awareness",
+      "reporting"
+    ],
+    "C-00584": [
+      "career-planning",
+      "mentoring",
+      "continuous-learning"
+    ],
+    "C-00585": [
+      "ai-fundamentals",
+      "prompt-design",
+      "workplace-skills"
+    ],
+    "C-00586": [
+      "team-leadership",
+      "coaching",
+      "feedback"
+    ],
+    "C-00587": [
+      "workplace-safety",
+      "risk-awareness",
+      "emergency-readiness"
+    ],
+    "C-00588": [
+      "spreadsheet-analysis",
+      "data-literacy",
+      "visualization"
+    ],
+    "C-00589": [
+      "budgeting",
+      "accounting-basics",
+      "reconciliation"
+    ],
+    "C-00590": [
+      "active-listening",
+      "business-writing",
+      "presentation"
+    ],
+    "C-00591": [
+      "cyber-awareness",
+      "password-safety",
+      "privacy"
+    ],
+    "C-00592": [
+      "time-management",
+      "prioritization",
+      "planning"
+    ],
+    "C-00593": [
+      "customer-care",
+      "service-recovery",
+      "empathy"
+    ],
+    "C-00594": [
+      "project-planning",
+      "agile",
+      "risk-management"
+    ],
+    "C-00595": [
+      "quality-control",
+      "process-improvement",
+      "root-cause"
+    ],
+    "C-00596": [
+      "programming",
+      "testing",
+      "version-control"
+    ],
+    "C-00597": [
+      "inclusive-teams",
+      "accessibility",
+      "collaboration"
+    ],
+    "C-00598": [
+      "ethics",
+      "policy-awareness",
+      "reporting"
+    ],
+    "C-00599": [
+      "career-planning",
+      "mentoring",
+      "continuous-learning"
+    ],
+    "C-00600": [
+      "ai-fundamentals",
+      "prompt-design",
+      "workplace-skills"
+    ],
+    "C-00601": [
+      "team-leadership",
+      "coaching",
+      "feedback"
+    ],
+    "C-00602": [
+      "workplace-safety",
+      "risk-awareness",
+      "emergency-readiness"
+    ],
+    "C-00603": [
+      "spreadsheet-analysis",
+      "data-literacy",
+      "visualization"
+    ],
+    "C-00604": [
+      "budgeting",
+      "accounting-basics",
+      "reconciliation"
+    ],
+    "C-00605": [
+      "active-listening",
+      "business-writing",
+      "presentation"
+    ],
+    "C-00606": [
+      "cyber-awareness",
+      "password-safety",
+      "privacy"
+    ],
+    "C-00607": [
+      "time-management",
+      "prioritization",
+      "planning"
+    ],
+    "C-00608": [
+      "customer-care",
+      "service-recovery",
+      "empathy"
+    ],
+    "C-00609": [
+      "project-planning",
+      "agile",
+      "risk-management"
+    ],
+    "C-00610": [
+      "quality-control",
+      "process-improvement",
+      "root-cause"
+    ],
+    "C-00611": [
+      "programming",
+      "testing",
+      "version-control"
+    ],
+    "C-00612": [
+      "inclusive-teams",
+      "accessibility",
+      "collaboration"
+    ],
+    "C-00613": [
+      "ethics",
+      "policy-awareness",
+      "reporting"
+    ],
+    "C-00614": [
+      "career-planning",
+      "mentoring",
+      "continuous-learning"
+    ],
+    "C-00615": [
+      "ai-fundamentals",
+      "prompt-design",
+      "workplace-skills"
+    ],
+    "C-00616": [
+      "team-leadership",
+      "coaching",
+      "feedback"
+    ],
+    "C-00617": [
+      "workplace-safety",
+      "risk-awareness",
+      "emergency-readiness"
+    ],
+    "C-00618": [
+      "spreadsheet-analysis",
+      "data-literacy",
+      "visualization"
+    ],
+    "C-00619": [
+      "budgeting",
+      "accounting-basics",
+      "reconciliation"
+    ],
+    "C-00620": [
+      "active-listening",
+      "business-writing",
+      "presentation"
+    ],
+    "C-00621": [
+      "cyber-awareness",
+      "password-safety",
+      "privacy"
+    ],
+    "C-00622": [
+      "time-management",
+      "prioritization",
+      "planning"
+    ],
+    "C-00623": [
+      "customer-care",
+      "service-recovery",
+      "empathy"
+    ],
+    "C-00624": [
+      "project-planning",
+      "agile",
+      "risk-management"
+    ],
+    "C-00625": [
+      "quality-control",
+      "process-improvement",
+      "root-cause"
+    ],
+    "C-00626": [
+      "programming",
+      "testing",
+      "version-control"
+    ],
+    "C-00627": [
+      "inclusive-teams",
+      "accessibility",
+      "collaboration"
+    ],
+    "C-00628": [
+      "ethics",
+      "policy-awareness",
+      "reporting"
+    ],
+    "C-00629": [
+      "career-planning",
+      "mentoring",
+      "continuous-learning"
+    ],
+    "C-00630": [
+      "ai-fundamentals",
+      "prompt-design",
+      "workplace-skills"
+    ],
+    "C-00631": [
+      "team-leadership",
+      "coaching",
+      "feedback"
+    ],
+    "C-00632": [
+      "workplace-safety",
+      "risk-awareness",
+      "emergency-readiness"
+    ],
+    "C-00633": [
+      "spreadsheet-analysis",
+      "data-literacy",
+      "visualization"
+    ],
+    "C-00634": [
+      "budgeting",
+      "accounting-basics",
+      "reconciliation"
+    ],
+    "C-00635": [
+      "active-listening",
+      "business-writing",
+      "presentation"
+    ],
+    "C-00636": [
+      "cyber-awareness",
+      "password-safety",
+      "privacy"
+    ],
+    "C-00637": [
+      "time-management",
+      "prioritization",
+      "planning"
+    ],
+    "C-00638": [
+      "customer-care",
+      "service-recovery",
+      "empathy"
+    ],
+    "C-00639": [
+      "project-planning",
+      "agile",
+      "risk-management"
+    ],
+    "C-00640": [
+      "quality-control",
+      "process-improvement",
+      "root-cause"
+    ],
+    "C-00641": [
+      "programming",
+      "testing",
+      "version-control"
+    ],
+    "C-00642": [
+      "inclusive-teams",
+      "accessibility",
+      "collaboration"
+    ],
+    "C-00643": [
+      "ethics",
+      "policy-awareness",
+      "reporting"
+    ],
+    "C-00644": [
+      "career-planning",
+      "mentoring",
+      "continuous-learning"
+    ],
+    "C-00645": [
+      "ai-fundamentals",
+      "prompt-design",
+      "workplace-skills"
+    ],
+    "C-00646": [
+      "team-leadership",
+      "coaching",
+      "feedback"
+    ],
+    "C-00647": [
+      "workplace-safety",
+      "risk-awareness",
+      "emergency-readiness"
+    ],
+    "C-00648": [
+      "spreadsheet-analysis",
+      "data-literacy",
+      "visualization"
+    ],
+    "C-00649": [
+      "budgeting",
+      "accounting-basics",
+      "reconciliation"
+    ],
+    "C-00650": [
+      "active-listening",
+      "business-writing",
+      "presentation"
+    ],
+    "C-00651": [
+      "cyber-awareness",
+      "password-safety",
+      "privacy"
+    ],
+    "C-00652": [
+      "time-management",
+      "prioritization",
+      "planning"
+    ],
+    "C-00653": [
+      "customer-care",
+      "service-recovery",
+      "empathy"
+    ],
+    "C-00654": [
+      "project-planning",
+      "agile",
+      "risk-management"
+    ],
+    "C-00655": [
+      "quality-control",
+      "process-improvement",
+      "root-cause"
+    ],
+    "C-00656": [
+      "programming",
+      "testing",
+      "version-control"
+    ],
+    "C-00657": [
+      "inclusive-teams",
+      "accessibility",
+      "collaboration"
+    ],
+    "C-00658": [
+      "ethics",
+      "policy-awareness",
+      "reporting"
+    ],
+    "C-00659": [
+      "career-planning",
+      "mentoring",
+      "continuous-learning"
+    ],
+    "C-00660": [
+      "ai-fundamentals",
+      "prompt-design",
+      "workplace-skills"
+    ],
+    "C-00661": [
+      "team-leadership",
+      "coaching",
+      "feedback"
+    ],
+    "C-00662": [
+      "workplace-safety",
+      "risk-awareness",
+      "emergency-readiness"
+    ],
+    "C-00663": [
+      "spreadsheet-analysis",
+      "data-literacy",
+      "visualization"
+    ],
+    "C-00664": [
+      "budgeting",
+      "accounting-basics",
+      "reconciliation"
+    ],
+    "C-00665": [
+      "active-listening",
+      "business-writing",
+      "presentation"
+    ],
+    "C-00666": [
+      "cyber-awareness",
+      "password-safety",
+      "privacy"
+    ],
+    "C-00667": [
+      "time-management",
+      "prioritization",
+      "planning"
+    ],
+    "C-00668": [
+      "customer-care",
+      "service-recovery",
+      "empathy"
+    ],
+    "C-00669": [
+      "project-planning",
+      "agile",
+      "risk-management"
+    ],
+    "C-00670": [
+      "quality-control",
+      "process-improvement",
+      "root-cause"
+    ],
+    "C-00671": [
+      "programming",
+      "testing",
+      "version-control"
+    ],
+    "C-00672": [
+      "inclusive-teams",
+      "accessibility",
+      "collaboration"
+    ],
+    "C-00673": [
+      "ethics",
+      "policy-awareness",
+      "reporting"
+    ],
+    "C-00674": [
+      "career-planning",
+      "mentoring",
+      "continuous-learning"
+    ],
+    "C-00675": [
+      "ai-fundamentals",
+      "prompt-design",
+      "workplace-skills"
+    ],
+    "C-00676": [
+      "team-leadership",
+      "coaching",
+      "feedback"
+    ],
+    "C-00677": [
+      "workplace-safety",
+      "risk-awareness",
+      "emergency-readiness"
+    ],
+    "C-00678": [
+      "spreadsheet-analysis",
+      "data-literacy",
+      "visualization"
+    ],
+    "C-00679": [
+      "budgeting",
+      "accounting-basics",
+      "reconciliation"
+    ],
+    "C-00680": [
+      "active-listening",
+      "business-writing",
+      "presentation"
+    ],
+    "C-00681": [
+      "cyber-awareness",
+      "password-safety",
+      "privacy"
+    ],
+    "C-00682": [
+      "time-management",
+      "prioritization",
+      "planning"
+    ],
+    "C-00683": [
+      "customer-care",
+      "service-recovery",
+      "empathy"
+    ],
+    "C-00684": [
+      "project-planning",
+      "agile",
+      "risk-management"
+    ],
+    "C-00685": [
+      "quality-control",
+      "process-improvement",
+      "root-cause"
+    ],
+    "C-00686": [
+      "programming",
+      "testing",
+      "version-control"
+    ],
+    "C-00687": [
+      "inclusive-teams",
+      "accessibility",
+      "collaboration"
+    ],
+    "C-00688": [
+      "ethics",
+      "policy-awareness",
+      "reporting"
+    ],
+    "C-00689": [
+      "career-planning",
+      "mentoring",
+      "continuous-learning"
+    ],
+    "C-00690": [
+      "ai-fundamentals",
+      "prompt-design",
+      "workplace-skills"
+    ],
+    "C-00691": [
+      "team-leadership",
+      "coaching",
+      "feedback"
+    ],
+    "C-00692": [
+      "workplace-safety",
+      "risk-awareness",
+      "emergency-readiness"
+    ],
+    "C-00693": [
+      "spreadsheet-analysis",
+      "data-literacy",
+      "visualization"
+    ],
+    "C-00694": [
+      "budgeting",
+      "accounting-basics",
+      "reconciliation"
+    ],
+    "C-00695": [
+      "active-listening",
+      "business-writing",
+      "presentation"
+    ],
+    "C-00696": [
+      "cyber-awareness",
+      "password-safety",
+      "privacy"
+    ],
+    "C-00697": [
+      "time-management",
+      "prioritization",
+      "planning"
+    ],
+    "C-00698": [
+      "customer-care",
+      "service-recovery",
+      "empathy"
+    ],
+    "C-00699": [
+      "project-planning",
+      "agile",
+      "risk-management"
+    ],
+    "C-00700": [
+      "quality-control",
+      "process-improvement",
+      "root-cause"
+    ],
+    "C-00701": [
+      "programming",
+      "testing",
+      "version-control"
+    ],
+    "C-00702": [
+      "inclusive-teams",
+      "accessibility",
+      "collaboration"
+    ],
+    "C-00703": [
+      "ethics",
+      "policy-awareness",
+      "reporting"
+    ],
+    "C-00704": [
+      "career-planning",
+      "mentoring",
+      "continuous-learning"
+    ],
+    "C-00705": [
+      "ai-fundamentals",
+      "prompt-design",
+      "workplace-skills"
+    ],
+    "C-00706": [
+      "team-leadership",
+      "coaching",
+      "feedback"
+    ],
+    "C-00707": [
+      "workplace-safety",
+      "risk-awareness",
+      "emergency-readiness"
+    ],
+    "C-00708": [
+      "spreadsheet-analysis",
+      "data-literacy",
+      "visualization"
+    ],
+    "C-00709": [
+      "budgeting",
+      "accounting-basics",
+      "reconciliation"
+    ],
+    "C-00710": [
+      "active-listening",
+      "business-writing",
+      "presentation"
+    ],
+    "C-00711": [
+      "cyber-awareness",
+      "password-safety",
+      "privacy"
+    ],
+    "C-00712": [
+      "time-management",
+      "prioritization",
+      "planning"
+    ],
+    "C-00713": [
+      "customer-care",
+      "service-recovery",
+      "empathy"
+    ],
+    "C-00714": [
+      "project-planning",
+      "agile",
+      "risk-management"
+    ],
+    "C-00715": [
+      "quality-control",
+      "process-improvement",
+      "root-cause"
+    ],
+    "C-00716": [
+      "programming",
+      "testing",
+      "version-control"
+    ],
+    "C-00717": [
+      "inclusive-teams",
+      "accessibility",
+      "collaboration"
+    ],
+    "C-00718": [
+      "ethics",
+      "policy-awareness",
+      "reporting"
+    ],
+    "C-00719": [
+      "career-planning",
+      "mentoring",
+      "continuous-learning"
+    ],
+    "C-00720": [
+      "ai-fundamentals",
+      "prompt-design",
+      "workplace-skills"
+    ],
+    "C-00721": [
+      "team-leadership",
+      "coaching",
+      "feedback"
+    ],
+    "C-00722": [
+      "workplace-safety",
+      "risk-awareness",
+      "emergency-readiness"
+    ],
+    "C-00723": [
+      "spreadsheet-analysis",
+      "data-literacy",
+      "visualization"
+    ],
+    "C-00724": [
+      "budgeting",
+      "accounting-basics",
+      "reconciliation"
+    ],
+    "C-00725": [
+      "active-listening",
+      "business-writing",
+      "presentation"
+    ],
+    "C-00726": [
+      "cyber-awareness",
+      "password-safety",
+      "privacy"
+    ],
+    "C-00727": [
+      "time-management",
+      "prioritization",
+      "planning"
+    ],
+    "C-00728": [
+      "customer-care",
+      "service-recovery",
+      "empathy"
+    ],
+    "C-00729": [
+      "project-planning",
+      "agile",
+      "risk-management"
+    ],
+    "C-00730": [
+      "quality-control",
+      "process-improvement",
+      "root-cause"
+    ],
+    "C-00731": [
+      "programming",
+      "testing",
+      "version-control"
+    ],
+    "C-00732": [
+      "inclusive-teams",
+      "accessibility",
+      "collaboration"
+    ],
+    "C-00733": [
+      "ethics",
+      "policy-awareness",
+      "reporting"
+    ],
+    "C-00734": [
+      "career-planning",
+      "mentoring",
+      "continuous-learning"
+    ],
+    "C-00735": [
+      "ai-fundamentals",
+      "prompt-design",
+      "workplace-skills"
+    ],
+    "C-00736": [
+      "team-leadership",
+      "coaching",
+      "feedback"
+    ],
+    "C-00737": [
+      "workplace-safety",
+      "risk-awareness",
+      "emergency-readiness"
+    ],
+    "C-00738": [
+      "spreadsheet-analysis",
+      "data-literacy",
+      "visualization"
+    ],
+    "C-00739": [
+      "budgeting",
+      "accounting-basics",
+      "reconciliation"
+    ],
+    "C-00740": [
+      "active-listening",
+      "business-writing",
+      "presentation"
+    ],
+    "C-00741": [
+      "cyber-awareness",
+      "password-safety",
+      "privacy"
+    ],
+    "C-00742": [
+      "time-management",
+      "prioritization",
+      "planning"
+    ],
+    "C-00743": [
+      "customer-care",
+      "service-recovery",
+      "empathy"
+    ],
+    "C-00744": [
+      "project-planning",
+      "agile",
+      "risk-management"
+    ],
+    "C-00745": [
+      "quality-control",
+      "process-improvement",
+      "root-cause"
+    ],
+    "C-00746": [
+      "programming",
+      "testing",
+      "version-control"
+    ],
+    "C-00747": [
+      "inclusive-teams",
+      "accessibility",
+      "collaboration"
+    ],
+    "C-00748": [
+      "ethics",
+      "policy-awareness",
+      "reporting"
+    ],
+    "C-00749": [
+      "career-planning",
+      "mentoring",
+      "continuous-learning"
+    ],
+    "C-00750": [
+      "ai-fundamentals",
+      "prompt-design",
+      "workplace-skills"
+    ],
+    "C-00751": [
+      "team-leadership",
+      "coaching",
+      "feedback"
+    ],
+    "C-00752": [
+      "workplace-safety",
+      "risk-awareness",
+      "emergency-readiness"
+    ],
+    "C-00753": [
+      "spreadsheet-analysis",
+      "data-literacy",
+      "visualization"
+    ],
+    "C-00754": [
+      "budgeting",
+      "accounting-basics",
+      "reconciliation"
+    ],
+    "C-00755": [
+      "active-listening",
+      "business-writing",
+      "presentation"
+    ],
+    "C-00756": [
+      "cyber-awareness",
+      "password-safety",
+      "privacy"
+    ],
+    "C-00757": [
+      "time-management",
+      "prioritization",
+      "planning"
+    ],
+    "C-00758": [
+      "customer-care",
+      "service-recovery",
+      "empathy"
+    ],
+    "C-00759": [
+      "project-planning",
+      "agile",
+      "risk-management"
+    ],
+    "C-00760": [
+      "quality-control",
+      "process-improvement",
+      "root-cause"
+    ],
+    "C-00761": [
+      "programming",
+      "testing",
+      "version-control"
+    ],
+    "C-00762": [
+      "inclusive-teams",
+      "accessibility",
+      "collaboration"
+    ],
+    "C-00763": [
+      "ethics",
+      "policy-awareness",
+      "reporting"
+    ],
+    "C-00764": [
+      "career-planning",
+      "mentoring",
+      "continuous-learning"
+    ],
+    "C-00765": [
+      "ai-fundamentals",
+      "prompt-design",
+      "workplace-skills"
+    ],
+    "C-00766": [
+      "team-leadership",
+      "coaching",
+      "feedback"
+    ],
+    "C-00767": [
+      "workplace-safety",
+      "risk-awareness",
+      "emergency-readiness"
+    ],
+    "C-00768": [
+      "spreadsheet-analysis",
+      "data-literacy",
+      "visualization"
+    ],
+    "C-00769": [
+      "budgeting",
+      "accounting-basics",
+      "reconciliation"
+    ],
+    "C-00770": [
+      "active-listening",
+      "business-writing",
+      "presentation"
+    ],
+    "C-00771": [
+      "cyber-awareness",
+      "password-safety",
+      "privacy"
+    ],
+    "C-00772": [
+      "time-management",
+      "prioritization",
+      "planning"
+    ],
+    "C-00773": [
+      "customer-care",
+      "service-recovery",
+      "empathy"
+    ],
+    "C-00774": [
+      "project-planning",
+      "agile",
+      "risk-management"
+    ],
+    "C-00775": [
+      "quality-control",
+      "process-improvement",
+      "root-cause"
+    ],
+    "C-00776": [
+      "programming",
+      "testing",
+      "version-control"
+    ],
+    "C-00777": [
+      "inclusive-teams",
+      "accessibility",
+      "collaboration"
+    ],
+    "C-00778": [
+      "ethics",
+      "policy-awareness",
+      "reporting"
+    ],
+    "C-00779": [
+      "career-planning",
+      "mentoring",
+      "continuous-learning"
+    ],
+    "C-00780": [
+      "ai-fundamentals",
+      "prompt-design",
+      "workplace-skills"
+    ],
+    "C-00781": [
+      "team-leadership",
+      "coaching",
+      "feedback"
+    ],
+    "C-00782": [
+      "workplace-safety",
+      "risk-awareness",
+      "emergency-readiness"
+    ],
+    "C-00783": [
+      "spreadsheet-analysis",
+      "data-literacy",
+      "visualization"
+    ],
+    "C-00784": [
+      "budgeting",
+      "accounting-basics",
+      "reconciliation"
+    ],
+    "C-00785": [
+      "active-listening",
+      "business-writing",
+      "presentation"
+    ],
+    "C-00786": [
+      "cyber-awareness",
+      "password-safety",
+      "privacy"
+    ],
+    "C-00787": [
+      "time-management",
+      "prioritization",
+      "planning"
+    ],
+    "C-00788": [
+      "customer-care",
+      "service-recovery",
+      "empathy"
+    ],
+    "C-00789": [
+      "project-planning",
+      "agile",
+      "risk-management"
+    ],
+    "C-00790": [
+      "quality-control",
+      "process-improvement",
+      "root-cause"
+    ],
+    "C-00791": [
+      "programming",
+      "testing",
+      "version-control"
+    ],
+    "C-00792": [
+      "inclusive-teams",
+      "accessibility",
+      "collaboration"
+    ],
+    "C-00793": [
+      "ethics",
+      "policy-awareness",
+      "reporting"
+    ],
+    "C-00794": [
+      "career-planning",
+      "mentoring",
+      "continuous-learning"
+    ],
+    "C-00795": [
+      "ai-fundamentals",
+      "prompt-design",
+      "workplace-skills"
+    ],
+    "C-00796": [
+      "team-leadership",
+      "coaching",
+      "feedback"
+    ],
+    "C-00797": [
+      "workplace-safety",
+      "risk-awareness",
+      "emergency-readiness"
+    ],
+    "C-00798": [
+      "spreadsheet-analysis",
+      "data-literacy",
+      "visualization"
+    ],
+    "C-00799": [
+      "budgeting",
+      "accounting-basics",
+      "reconciliation"
+    ]
+  }
+}

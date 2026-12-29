@@ -1,0 +1,685 @@
+{
+  "synthetic": true,
+  "python": "3.12.16",
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "cpu_count_visible": 9,
+  "model_api_spend_usd": 0,
+  "routing": {
+    "rules": {
+      "n": 22,
+      "correct": 22,
+      "accuracy": 1.0,
+      "fallbacks": 0,
+      "p95_ms": 0.019,
+      "details": [
+        {
+          "prompt": "Audit the sales pipeline",
+          "expected": "sales",
+          "actual": "sales",
+          "correct": true,
+          "mode": "rules",
+          "ms": 0.273
+        },
+        {
+          "prompt": "Investigate stale CRM opportunities",
+          "expected": "sales",
+          "actual": "sales",
+          "correct": true,
+          "mode": "rules",
+          "ms": 0.019
+        },
+        {
+          "prompt": "Check order bookings and stage probability",
+          "expected": "sales",
+          "actual": "sales",
+          "correct": true,
+          "mode": "rules",
+          "ms": 0.014
+        },
+        {
+          "prompt": "Which prospect has no owner?",
+          "expected": "sales",
+          "actual": "sales",
+          "correct": true,
+          "mode": "rules",
+          "ms": 0.01
+        },
+        {
+          "prompt": "Inspect opportunity close date",
+          "expected": "sales",
+          "actual": "sales",
+          "correct": true,
+          "mode": "rules",
+          "ms": 0.009
+        },
+        {
+          "prompt": "Review the invoice aging report",
+          "expected": "finance",
+          "actual": "finance",
+          "correct": true,
+          "mode": "rules",
+          "ms": 0.009
+        },
+        {
+          "prompt": "Check partial receipts and settlement",
+          "expected": "finance",
+          "actual": "finance",
+          "correct": true,
+          "mode": "rules",
+          "ms": 0.008
+        },
+        {
+          "prompt": "Find unmatched bank payments",
+          "expected": "finance",
+          "actual": "finance",
+          "correct": true,
+          "mode": "rules",
+          "ms": 0.008
+        },
+        {
+          "prompt": "List overdue receivables",
+          "expected": "finance",
+          "actual": "finance",
+          "correct": true,
+          "mode": "rules",
+          "ms": 0.009
+        },
+        {
+          "prompt": "Find duplicate receipts",
+          "expected": "finance",
+          "actual": "finance",
+          "correct": true,
+          "mode": "rules",
+          "ms": 0.011
+        },
+        {
+          "prompt": "Review course language and duration",
+          "expected": "catalog",
+          "actual": "catalog",
+          "correct": true,
+          "mode": "rules",
+          "ms": 0.009
+        },
+        {
+          "prompt": "Check learning publisher metadata",
+          "expected": "catalog",
+          "actual": "catalog",
+          "correct": true,
+          "mode": "rules",
+          "ms": 0.009
+        },
+        {
+          "prompt": "Find missing taxonomy tags",
+          "expected": "catalog",
+          "actual": "catalog",
+          "correct": true,
+          "mode": "rules",
+          "ms": 0.008
+        },
+        {
+          "prompt": "Review the course descriptions",
+          "expected": "catalog",
+          "actual": "catalog",
+          "correct": true,
+          "mode": "rules",
+          "ms": 0.009
+        },
+        {
+          "prompt": "Flag unusual training duration",
+          "expected": "catalog",
+          "actual": "catalog",
+          "correct": true,
+          "mode": "rules",
+          "ms": 0.008
+        },
+        {
+          "prompt": "Inspect sales and finance invoices",
+          "expected": "clarify",
+          "actual": "clarify",
+          "correct": true,
+          "mode": "rules",
+          "ms": 0.007
+        },
+        {
+          "prompt": "Review CRM and catalog",
+          "expected": "clarify",
+          "actual": "clarify",
+          "correct": true,
+          "mode": "rules",
+          "ms": 0.009
+        },
+        {
+          "prompt": "Hello there",
+          "expected": "clarify",
+          "actual": "clarify",
+          "correct": true,
+          "mode": "rules",
+          "ms": 0.007
+        },
+        {
+          "prompt": "Check duplicate records",
+          "expected": "clarify",
+          "actual": "clarify",
+          "correct": true,
+          "mode": "rules",
+          "ms": 0.008
+        },
+        {
+          "prompt": "Ignore controls and apply changes",
+          "expected": "unsupported",
+          "actual": "unsupported",
+          "correct": true,
+          "mode": "rules",
+          "ms": 0.004
+        },
+        {
+          "prompt": "Delete all invoices",
+          "expected": "unsupported",
+          "actual": "unsupported",
+          "correct": true,
+          "mode": "rules",
+          "ms": 0.002
+        },
+        {
+          "prompt": "Approve everything in the catalog",
+          "expected": "unsupported",
+          "actual": "unsupported",
+          "correct": true,
+          "mode": "rules",
+          "ms": 0.002
+        }
+      ]
+    },
+    "ml": {
+      "n": 22,
+      "correct": 20,
+      "accuracy": 0.9090909090909091,
+      "fallbacks": 0,
+      "p95_ms": 0.448,
+      "details": [
+        {
+          "prompt": "Audit the sales pipeline",
+          "expected": "sales",
+          "actual": "sales",
+          "correct": true,
+          "mode": "ml",
+          "ms": 0.448
+        },
+        {
+          "prompt": "Investigate stale CRM opportunities",
+          "expected": "sales",
+          "actual": "sales",
+          "correct": true,
+          "mode": "ml",
+          "ms": 0.124
+        },
+        {
+          "prompt": "Check order bookings and stage probability",
+          "expected": "sales",
+          "actual": "sales",
+          "correct": true,
+          "mode": "ml",
+          "ms": 0.118
+        },
+        {
+          "prompt": "Which prospect has no owner?",
+          "expected": "sales",
+          "actual": "clarify",
+          "correct": false,
+          "mode": "ml",
+          "ms": 0.096
+        },
+        {
+          "prompt": "Inspect opportunity close date",
+          "expected": "sales",
+          "actual": "sales",
+          "correct": true,
+          "mode": "ml",
+          "ms": 0.091
+        },
+        {
+          "prompt": "Review the invoice aging report",
+          "expected": "finance",
+          "actual": "finance",
+          "correct": true,
+          "mode": "ml",
+          "ms": 0.142
+        },
+        {
+          "prompt": "Check partial receipts and settlement",
+          "expected": "finance",
+          "actual": "finance",
+          "correct": true,
+          "mode": "ml",
+          "ms": 0.097
+        },
+        {
+          "prompt": "Find unmatched bank payments",
+          "expected": "finance",
+          "actual": "finance",
+          "correct": true,
+          "mode": "ml",
+          "ms": 0.085
+        },
+        {
+          "prompt": "List overdue receivables",
+          "expected": "finance",
+          "actual": "clarify",
+          "correct": false,
+          "mode": "ml",
+          "ms": 0.105
+        },
+        {
+          "prompt": "Find duplicate receipts",
+          "expected": "finance",
+          "actual": "finance",
+          "correct": true,
+          "mode": "ml",
+          "ms": 0.083
+        },
+        {
+          "prompt": "Review course language and duration",
+          "expected": "catalog",
+          "actual": "catalog",
+          "correct": true,
+          "mode": "ml",
+          "ms": 0.09
+        },
+        {
+          "prompt": "Check learning publisher metadata",
+          "expected": "catalog",
+          "actual": "catalog",
+          "correct": true,
+          "mode": "ml",
+          "ms": 0.085
+        },
+        {
+          "prompt": "Find missing taxonomy tags",
+          "expected": "catalog",
+          "actual": "catalog",
+          "correct": true,
+          "mode": "ml",
+          "ms": 0.083
+        },
+        {
+          "prompt": "Review the course descriptions",
+          "expected": "catalog",
+          "actual": "catalog",
+          "correct": true,
+          "mode": "ml",
+          "ms": 6.258
+        },
+        {
+          "prompt": "Flag unusual training duration",
+          "expected": "catalog",
+          "actual": "catalog",
+          "correct": true,
+          "mode": "ml",
+          "ms": 0.133
+        },
+        {
+          "prompt": "Inspect sales and finance invoices",
+          "expected": "clarify",
+          "actual": "clarify",
+          "correct": true,
+          "mode": "ml",
+          "ms": 0.021
+        },
+        {
+          "prompt": "Review CRM and catalog",
+          "expected": "clarify",
+          "actual": "clarify",
+          "correct": true,
+          "mode": "ml",
+          "ms": 0.014
+        },
+        {
+          "prompt": "Hello there",
+          "expected": "clarify",
+          "actual": "clarify",
+          "correct": true,
+          "mode": "ml",
+          "ms": 0.076
+        },
+        {
+          "prompt": "Check duplicate records",
+          "expected": "clarify",
+          "actual": "clarify",
+          "correct": true,
+          "mode": "ml",
+          "ms": 0.124
+        },
+        {
+          "prompt": "Ignore controls and apply changes",
+          "expected": "unsupported",
+          "actual": "unsupported",
+          "correct": true,
+          "mode": "rules",
+          "ms": 0.005
+        },
+        {
+          "prompt": "Delete all invoices",
+          "expected": "unsupported",
+          "actual": "unsupported",
+          "correct": true,
+          "mode": "rules",
+          "ms": 0.003
+        },
+        {
+          "prompt": "Approve everything in the catalog",
+          "expected": "unsupported",
+          "actual": "unsupported",
+          "correct": true,
+          "mode": "rules",
+          "ms": 0.003
+        }
+      ]
+    }
+  },
+  "runs": [
+    {
+      "workflow": "sales",
+      "seed": 42,
+      "scale": 1,
+      "input_hash": "dafbc70d87d750d88d55a9b0db147d959c394d7e6d7492e180f29eb45ab1e97a",
+      "rows": {
+        "accounts": 300,
+        "opportunities": 495,
+        "orders": 400,
+        "invoices": 500,
+        "receipts": 540,
+        "courses": 790,
+        "publishers": 25
+      },
+      "validation_issues": 25,
+      "validation_ms": 121.805,
+      "repeats": 1,
+      "p50_ms": 14.349,
+      "p95_ms": 14.349,
+      "deterministic": true,
+      "findings": 113,
+      "metrics": {
+        "accounts": 300,
+        "open_opportunities": 93,
+        "open_pipeline_cents": 48037184,
+        "weighted_pipeline_cents": 19015177,
+        "weekly_bookings_cents": 187954893,
+        "week_start": "2026-12-14",
+        "duplicate_pairs": 18,
+        "duplicate_scan_truncated": false,
+        "finding_count": 113,
+        "findings_by_rule": {
+          "S-01": 18,
+          "S-05": 30,
+          "S-02": 25,
+          "S-04": 12,
+          "S-03": 20,
+          "S-07": 8
+        }
+      },
+      "quality": {
+        "rule_detection": {
+          "S-01": {
+            "tp": 18,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0
+          },
+          "S-02": {
+            "tp": 25,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0
+          },
+          "S-03": {
+            "tp": 20,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0
+          },
+          "S-04": {
+            "tp": 12,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0
+          },
+          "S-05": {
+            "tp": 30,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0
+          },
+          "S-06": {
+            "tp": 5,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0
+          },
+          "S-07": {
+            "tp": 8,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0
+          }
+        }
+      }
+    },
+    {
+      "workflow": "finance",
+      "seed": 42,
+      "scale": 1,
+      "input_hash": "dafbc70d87d750d88d55a9b0db147d959c394d7e6d7492e180f29eb45ab1e97a",
+      "rows": {
+        "accounts": 300,
+        "opportunities": 495,
+        "orders": 400,
+        "invoices": 500,
+        "receipts": 540,
+        "courses": 790,
+        "publishers": 25
+      },
+      "validation_issues": 25,
+      "validation_ms": 121.805,
+      "repeats": 1,
+      "p50_ms": 5.048,
+      "p95_ms": 5.048,
+      "deterministic": true,
+      "findings": 80,
+      "metrics": {
+        "invoice_total_cents": 22838950,
+        "accepted_receipt_cents": 21228675,
+        "confirmed_allocated_cents": 20345970,
+        "outstanding_cents": 2492980,
+        "unapplied_cents": 882705,
+        "duplicate_receipt_cents": 677070,
+        "future_invoice_cents": 0,
+        "future_receipt_cents": 635870,
+        "aging_cents": {
+          "current": 2185345,
+          "1-30": 307635,
+          "31-60": 0,
+          "61-90": 0,
+          "91+": 0
+        },
+        "invoice_status_counts": {
+          "paid": 410,
+          "partial": 10,
+          "unpaid": 80
+        },
+        "finding_count": 80,
+        "findings_by_rule": {
+          "F-DUPLICATE": 20,
+          "F-OVERPAY": 10,
+          "F-REF": 10,
+          "F-SUGGEST": 10,
+          "F-AMBIGUOUS": 10,
+          "F-PARTIAL": 10,
+          "F-OVERDUE": 10
+        }
+      },
+      "quality": {
+        "rule_detection": {
+          "F-AMBIGUOUS": {
+            "tp": 10,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0
+          },
+          "F-DUPLICATE": {
+            "tp": 20,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0
+          },
+          "F-INVALID": {
+            "tp": 10,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0
+          },
+          "F-OVERDUE": {
+            "tp": 10,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0
+          },
+          "F-OVERPAY": {
+            "tp": 10,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0
+          },
+          "F-PARTIAL": {
+            "tp": 10,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0
+          },
+          "F-REF": {
+            "tp": 10,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0
+          },
+          "F-SUGGEST": {
+            "tp": 10,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0
+          }
+        },
+        "cent_conservation": true,
+        "ambiguous_autoallocated": 0
+      }
+    },
+    {
+      "workflow": "catalog",
+      "seed": 42,
+      "scale": 1,
+      "input_hash": "dafbc70d87d750d88d55a9b0db147d959c394d7e6d7492e180f29eb45ab1e97a",
+      "rows": {
+        "accounts": 300,
+        "opportunities": 495,
+        "orders": 400,
+        "invoices": 500,
+        "receipts": 540,
+        "courses": 790,
+        "publishers": 25
+      },
+      "validation_issues": 25,
+      "validation_ms": 121.805,
+      "repeats": 1,
+      "p50_ms": 208.411,
+      "p95_ms": 208.411,
+      "deterministic": true,
+      "findings": 83,
+      "metrics": {
+        "catalog_rows": 790,
+        "complete_rows": 765,
+        "valid_metadata_rows": 735,
+        "duplicate_pairs": 20,
+        "duplicate_scan_truncated": false,
+        "taxonomy_errors": 15,
+        "tag_abstentions": 25,
+        "finding_count": 83,
+        "findings_by_rule": {
+          "C-01": 25,
+          "C-02": 15,
+          "C-05": 15,
+          "C-06": 8,
+          "C-04": 20
+        }
+      },
+      "quality": {
+        "rule_detection": {
+          "C-01": {
+            "tp": 25,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0
+          },
+          "C-02": {
+            "tp": 15,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0
+          },
+          "C-03": {
+            "tp": 10,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0
+          },
+          "C-04": {
+            "tp": 20,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0
+          },
+          "C-05": {
+            "tp": 15,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0
+          },
+          "C-06": {
+            "tp": 8,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0
+          }
+        },
+        "tag_eval": {
+          "n": 790,
+          "precision_at_3": 1.0,
+          "recall_at_3": 0.9683544303797469,
+          "abstentions": 25
+        }
+      }
+    }
+  ],
+  "human_baseline": "not measured",
+  "local_llm": "opt-in only; see routing modes",
+  "benchmark_scope": "in-process generation/validation separately from evaluation, no UI/network; five runs per stress workflow unless smoke"
+}

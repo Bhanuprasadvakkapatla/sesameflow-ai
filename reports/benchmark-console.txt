@@ -1,0 +1,30 @@
+{
+  "synthetic": true,
+  "python": "3.12.16",
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "cpu_count_visible": 9,
+  "model_api_spend_usd": 0,
+  "human_baseline": "not measured",
+  "local_llm": "opt-in only; see routing modes",
+  "benchmark_scope": "in-process generation/validation separately from evaluation, no UI/network; five runs per stress workflow unless smoke"
+}
+rules: 22/22 routing correct; p95 0.064 ms
+ml: 20/22 routing correct; p95 0.149 ms
+101 sales p95 4.29 ms findings 113 repeatable True
+101 finance p95 2.919 ms findings 80 repeatable True
+101 catalog p95 176.139 ms findings 83 repeatable True
+102 sales p95 2.991 ms findings 113 repeatable True
+102 finance p95 2.861 ms findings 80 repeatable True
+102 catalog p95 127.17 ms findings 83 repeatable True
+103 sales p95 2.529 ms findings 113 repeatable True
+103 finance p95 3.042 ms findings 80 repeatable True
+103 catalog p95 115.566 ms findings 83 repeatable True
+104 sales p95 2.936 ms findings 113 repeatable True
+104 finance p95 5.425 ms findings 80 repeatable True
+104 catalog p95 118.155 ms findings 83 repeatable True
+105 sales p95 2.488 ms findings 113 repeatable True
+105 finance p95 2.863 ms findings 80 repeatable True
+105 catalog p95 114.731 ms findings 83 repeatable True
+501 sales p95 64.113 ms findings 113 repeatable True
+501 finance p95 59.948 ms findings 80 repeatable True
+501 catalog p95 444.904 ms findings 83 repeatable True

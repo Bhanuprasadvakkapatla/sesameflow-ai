@@ -1,0 +1,34 @@
+{
+  "actual_ml_api_runs": [
+    {
+      "request": "Audit the sales pipeline",
+      "mode": "ml",
+      "workflow": "sales",
+      "findings": 118,
+      "proposals": 12,
+      "api_ms": 36.027
+    },
+    {
+      "request": "Review invoice aging",
+      "mode": "ml",
+      "workflow": "finance",
+      "findings": 90,
+      "proposals": 0,
+      "api_ms": 42.271
+    },
+    {
+      "request": "Check learning publisher metadata",
+      "mode": "ml",
+      "workflow": "catalog",
+      "findings": 93,
+      "proposals": 15,
+      "api_ms": 137.703
+    }
+  ],
+  "actual_local_adapter_attempt": {
+    "workflow": "finance",
+    "intent": "analyze",
+    "mode": "rules_fallback",
+    "fallback_reason": "Local planner failed"
+  }
+}

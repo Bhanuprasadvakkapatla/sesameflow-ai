@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>SesameFlow AI | Operations workspace</title>
+<style>
+:root{--ink:#20323b;--muted:#657881;--teal:#116c63;--teal-dark:#0b514b;--teal-pale:#e4f3ef;--bg:#f3f6f5;--surface:#fff;--line:#dde5e3;--warn:#9b601b;--danger:#ae3e40;--indigo:#49579c;--radius:14px;--shadow:0 2px 8px #15362d08;--mono:ui-monospace,SFMono-Regular,Consolas,monospace}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,sans-serif;background:var(--bg);color:var(--ink);font-size:14px}
+button,input,select,textarea{font:inherit}
+button,a,input,textarea,select,summary{outline-offset:3px}
+:focus-visible{outline:3px solid #338c81;outline-offset:3px}
+button{cursor:pointer}
+button:disabled{cursor:not-allowed;opacity:.55}
+a{color:var(--teal)}
+h1,h2,h3,p{margin:0}
+h1{font-size:30px;line-height:1.2;letter-spacing:-1px;font-weight:700}
+h2{font-size:20px;letter-spacing:-.4px;line-height:1.35}
+h3{font-size:15px;font-weight:680}
+p{line-height:1.6}
+small{font-size:12px}
+.app{min-height:100vh;display:grid;grid-template-columns:240px minmax(0,1fr)}
+.sidebar{position:sticky;top:0;height:100vh;padding:28px 20px;display:flex;flex-direction:column;background:#fafcfb;border-right:1px solid var(--line)}
+.brand{display:flex;gap:12px;align-items:center;margin-bottom:42px}
+.brand-icon{width:40px;height:40px;display:grid;place-items:center;background:var(--teal);border-radius:12px;color:white;font-size:21px;font-weight:800}
+.brand-name{font-size:18px;letter-spacing:-.6px;font-weight:760}
+.brand-name span{font-weight:500;color:var(--teal)}
+.brand-sub{font-size:11px;color:var(--muted);letter-spacing:.05em}
+nav{display:flex;flex-direction:column;gap:6px}
+.nav-label{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:1.1px;padding:0 11px 9px;font-weight:700}
+.nav-btn{border:0;background:transparent;text-align:left;width:100%;padding:12px 10px;color:#52666e;font-weight:600;border-radius:9px;display:flex;align-items:center;gap:12px}
+.nav-btn:hover{background:#edf3f1}
+.nav-btn.active{background:var(--teal-pale);color:var(--teal-dark)}
+.nav-btn .nav-icon{width:23px;display:inline-grid;place-items:center;font-size:19px;line-height:1}
+.sidebar-bottom{margin-top:auto}
+.sidebar-note{padding:12px;border:1px solid var(--line);border-radius:10px;background:#fff;font-size:12px;color:var(--muted)}
+.sidebar-note b{display:block;color:var(--ink);margin-bottom:3px}
+.main{min-width:0}
+.topbar{height:77px;background:#fff;border-bottom:1px solid var(--line);padding:0 32px;display:flex;justify-content:space-between;align-items:center;gap:12px}
+.topbar-left{display:flex;align-items:center;gap:10px;font-weight:650}
+.topbar-right{display:flex;align-items:center;gap:9px}
+.badge{display:inline-flex;align-items:center;gap:6px;border-radius:100px;padding:5px 10px;font-size:11px;font-weight:680;background:#eef2f0;color:#51665f;white-space:nowrap}
+.badge.green{background:var(--teal-pale);color:var(--teal-dark)}
+.badge.red{background:#faebeb;color:var(--danger)}
+.badge.amber{background:#f8efdf;color:var(--warn)}
+.badge.indigo{background:#ebedf9;color:var(--indigo)}
+.dot{height:7px;width:7px;border-radius:100%;background:#338c81;display:inline-block}
+.content{padding:32px;max-width:1440px;margin:0 auto}
+.page{display:none}.page.active{display:block;animation:appear .16s ease-out}
+@keyframes appear{from{opacity:.7;transform:translateY(3px)}to{opacity:1;transform:translateY(0)}}
+.page-head{display:flex;align-items:flex-start;justify-content:space-between;gap:14px;margin-bottom:25px}
+.page-head p{color:var(--muted);margin-top:7px;max-width:760px}
+.banner{background:#183e3c;color:white;border-radius:16px;padding:28px 30px;display:grid;grid-template-columns:1fr 240px;gap:20px;align-items:center;margin-bottom:25px;overflow:hidden;position:relative}
+.banner:after{content:"";position:absolute;right:-42px;top:-105px;border:1px solid #ffffff22;width:270px;height:270px;border-radius:100%;pointer-events:none}
+.banner h2{font-size:26px;font-weight:690;line-height:1.25;max-width:520px}
+.banner p{color:#d0e3dd;margin-top:8px;max-width:550px}
+.banner-kicker{font-size:11px;color:#a1d7c8;font-weight:680;letter-spacing:1.2px;text-transform:uppercase;margin-bottom:12px}
+.banner .btn{justify-self:end;position:relative;z-index:1}
+.btn{border:1px solid transparent;border-radius:8px;background:var(--teal);color:white;padding:10px 14px;font-weight:650;display:inline-flex;align-items:center;justify-content:center;gap:8px;white-space:nowrap;line-height:1.3;min-height:39px}
+.btn:hover{background:var(--teal-dark)}
+.btn.secondary{color:var(--ink);border-color:var(--line);background:#fff}
+.btn.secondary:hover{background:#f3f6f5}
+.btn.light{background:#fff;color:var(--teal-dark);border-color:#fff}
+.btn.light:hover{background:#d8f2e7}
+.btn.danger{background:#fff;border-color:#e4bfc0;color:var(--danger)}
+.btn.danger:hover{background:#faebeb}
+.btn.small{min-height:32px;padding:7px 11px;font-size:12px}
+.btn.link{background:none;border:0;color:var(--teal);padding:3px 0;min-height:0}
+.section-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:13px}
+.section-head p{color:var(--muted);font-size:12px}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-bottom:25px}
+.card{border:1px solid var(--line);background:#fff;box-shadow:var(--shadow);border-radius:var(--radius);padding:20px;min-width:0}
+.flow-card{display:flex;flex-direction:column;gap:10px;min-height:210px}
+.flow-card p{color:var(--muted);font-size:13px;flex:1}
+.flow-icon{display:grid;place-items:center;color:var(--teal);background:var(--teal-pale);width:42px;height:42px;border-radius:11px;font-size:24px;font-weight:600}
+.flow-icon.finance{color:#835f24;background:#f9f0df}
+.flow-icon.catalog{color:var(--indigo);background:#edf0fa}
+.flow-foot{border-top:1px solid var(--line);padding-top:13px;margin-top:2px;display:flex;justify-content:space-between;align-items:center;color:var(--muted);font-size:11px}
+.cols{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:18px;margin-bottom:20px}
+.card h2{font-size:18px}
+.card p.sub{color:var(--muted);font-size:13px;margin-top:5px}
+.status-row{display:flex;gap:12px;justify-content:space-between;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
+.status-row:last-child{border-bottom:0;padding-bottom:0}
+.status-row label{color:var(--muted)}
+.status-row b{font-weight:620;text-align:right}
+.list-item{padding:13px 0;border-bottom:1px solid var(--line);display:flex;align-items:flex-start;gap:10px;justify-content:space-between}
+.list-item:last-child{border-bottom:0}
+.list-item p{font-size:12px;color:var(--muted);margin-top:4px}
+.muted{color:var(--muted)}
+.code{font-family:var(--mono);font-size:12px;overflow-wrap:anywhere}
+.empty{padding:28px 10px;text-align:center;color:var(--muted);font-size:13px;line-height:1.5}
+.empty strong{color:var(--ink);display:block;margin-bottom:5px}
+.form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}
+.field{display:flex;flex-direction:column;gap:6px;min-width:0}
+.field.full{grid-column:1/-1}
+.field label,.field legend{font-weight:640;font-size:13px}
+.field small{color:var(--muted);line-height:1.4}
+input:not([type=file]),select,textarea{width:100%;border:1px solid #c9d6d2;border-radius:8px;background:#fff;color:var(--ink);padding:10px 11px;min-height:43px}
+textarea{min-height:110px;resize:vertical;line-height:1.5}
+input[type=file]{width:100%;padding:10px 0}
+.form-footer{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:18px;padding-top:17px;border-top:1px solid var(--line)}
+.examples{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.example{background:#f2f6f5;white-space:normal;border:1px solid var(--line);border-radius:7px;padding:6px 9px;color:var(--teal-dark);font-size:12px;text-align:left}
+.example:hover{background:var(--teal-pale)}
+.callout{border:1px solid #badad0;background:#edf7f3;color:#285d51;border-radius:10px;padding:13px 14px;line-height:1.5;margin:15px 0;font-size:13px}
+.callout.warning{border-color:#e8d8ad;background:#fff8ea;color:#80551c}
+.callout.error{border-color:#eacacc;background:#fdf1f1;color:#963d3e}
+.callout pre{white-space:pre-wrap;font:12px var(--mono);margin:8px 0 0;overflow-wrap:anywhere}
+.metrics-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(155px,1fr));gap:12px;margin:18px 0}
+.metric{padding:15px;border-radius:11px;background:#fff;border:1px solid var(--line);overflow-wrap:anywhere}
+.metric .metric-key{font-size:12px;color:var(--muted);font-weight:600;margin-bottom:8px;line-height:1.45}
+.metric .metric-val{font-size:24px;line-height:1.25;font-weight:710;letter-spacing:-.7px}
+.metric .metric-detail{font-size:11px;color:var(--muted);margin-top:6px;line-height:1.5}
+.metric dl{margin:0;font-size:12px}
+.metric dl div{display:flex;align-items:flex-start;justify-content:space-between;gap:7px;padding:3px 0}
+.metric dd{margin:0;font-weight:660}
+.filters{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:15px 0}
+.filters input{flex:1;min-width:180px}
+.filters select{width:auto;min-width:124px}
+.table-wrap{overflow:auto;max-height:620px;border:1px solid var(--line);border-radius:10px;background:#fff}
+table{width:100%;border-collapse:collapse;font-size:13px;text-align:left}
+th{font-weight:650;font-size:11px;letter-spacing:.4px;text-transform:uppercase;color:var(--muted);background:#f9fbfa;position:sticky;top:0;z-index:1;padding:12px;white-space:nowrap}
+td{border-top:1px solid var(--line);padding:12px;vertical-align:top;line-height:1.5}
+tbody tr:hover{background:#fafdfb}
+td .message{min-width:220px;max-width:560px}
+details>summary{cursor:pointer;color:var(--teal);font-weight:640;white-space:nowrap}
+.evidence{font:11px/1.5 var(--mono);white-space:pre-wrap;overflow-wrap:anywhere;max-width:450px;margin:8px 0 0;color:#334d48;padding:9px;background:#f3f7f5;border-radius:6px;min-width:200px}
+.proposal{margin-bottom:12px;display:grid;grid-template-columns:minmax(0,1fr) minmax(200px,320px);gap:20px}
+.proposal h3{overflow-wrap:anywhere}
+.proposal-head{display:flex;align-items:center;gap:7px;flex-wrap:wrap;margin-bottom:7px}
+.proposal-text{display:grid;gap:7px}
+.diff{display:grid;grid-template-columns:minmax(0,1fr) 20px minmax(0,1fr);align-items:center;margin:9px 0;gap:8px}
+.diff>div{border:1px solid var(--line);padding:9px;border-radius:8px;font:12px/1.5 var(--mono);overflow-wrap:anywhere}
+.diff>div:first-child{background:#fdf4f2}.diff>div:last-child{background:#eef8f3}
+.diff span{color:var(--muted);display:block;font:11px system-ui;margin-bottom:4px}
+.proposal-actions{display:flex;flex-direction:column;gap:10px;align-self:center}
+.actions{display:flex;gap:8px;flex-wrap:wrap}
+.reason{min-height:60px}
+.event{display:grid;grid-template-columns:20px 145px minmax(0,1fr);gap:10px;padding:14px 0;border-bottom:1px solid var(--line)}
+.event:last-child{border-bottom:0}.event .event-icon{margin-top:4px;background:#d2eae3;width:13px;height:13px;border:3px solid #eaf8f0;border-radius:50%}
+.event time{font-size:12px;color:var(--muted)}
+.event p{color:var(--muted);font-size:12px;margin:5px 0}
+footer{color:var(--muted);border-top:1px solid var(--line);padding:16px 32px;font-size:11px;line-height:1.6}
+dialog{width:min(440px,calc(100vw - 24px));border:1px solid var(--line);border-radius:16px;box-shadow:0 22px 70px #152f2d33;padding:24px;color:var(--ink)}
+dialog::backdrop{background:#17332e78}
+.dialog-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px}
+.dialog-top button{font-size:20px;min-width:32px;border:0;background:none;border-radius:6px}
+.role-picks{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-bottom:14px}
+.role-picks button{border:1px solid var(--line);padding:8px;background:#f6f9f7;border-radius:8px;color:var(--teal-dark)}
+.toast{position:fixed;bottom:20px;right:20px;max-width:min(440px,calc(100vw - 40px));z-index:20;padding:13px 16px;border-radius:10px;color:#fff;background:#23443f;box-shadow:0 8px 30px #132e2c33;display:none}
+.toast.active{display:block}
+.toast.error{background:#963d3e}
+[data-hidden=true]{display:none!important}
+@media(max-width:1050px){.app{grid-template-columns:190px minmax(0,1fr)}.sidebar{padding:23px 13px}.content{padding:23px}.topbar{padding:0 23px}.grid3{gap:10px}.card{padding:15px}.brand{gap:8px}.brand-name{font-size:16px}.brand-icon{width:35px;height:35px}.banner{grid-template-columns:1fr 185px}.proposal{grid-template-columns:1fr}}
+@media(max-width:760px){.app{display:block}.sidebar{position:static;height:auto;padding:13px 15px;gap:10px}.brand{margin-bottom:0}.sidebar nav{flex-direction:row;overflow:auto;gap:4px}.nav-label,.sidebar-bottom,.nav-icon,.topbar-left{display:none!important}.nav-btn{white-space:nowrap;width:auto;font-size:12px;padding:9px}.topbar{height:auto;min-height:51px;padding:10px 15px;justify-content:flex-end;flex-wrap:wrap}.topbar-right{flex-wrap:wrap;justify-content:flex-end}.content{padding:22px 15px}.page-head{flex-direction:column;align-items:flex-start}.grid3,.cols{grid-template-columns:1fr}.banner{grid-template-columns:1fr;padding:23px}.banner .btn{justify-self:start}.flow-card{min-height:170px}.form-grid{grid-template-columns:1fr}.metrics-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.metric .metric-val{font-size:19px}.event{grid-template-columns:20px minmax(0,1fr)}.event time{grid-column:2}.event>div:last-child{grid-column:2}.filters select{flex:1}.card{padding:15px}footer{padding:14px 15px}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;animation:none!important}}
+</style>
+</head>
+<body>
+<div class="app">
+<aside class="sidebar">
+  <div class="brand"><div class="brand-icon" aria-hidden="true">S</div><div><div class="brand-name">SesameFlow <span>AI</span></div><div class="brand-sub">Operations workspace</div></div></div>
+  <nav aria-label="Workspace">
+    <div class="nav-label">Workspace</div>
+    <button class="nav-btn active" data-page="overview" aria-current="page"><span class="nav-icon" aria-hidden="true">▦</span>Overview</button>
+    <button class="nav-btn" data-page="run"><span class="nav-icon" aria-hidden="true">＋</span>New analysis</button>
+    <button class="nav-btn" data-page="findings"><span class="nav-icon" aria-hidden="true">≡</span>Findings</button>
+    <button class="nav-btn" data-page="review"><span class="nav-icon" aria-hidden="true">✓</span>Review queue</button>
+    <button class="nav-btn" data-page="audit"><span class="nav-icon" aria-hidden="true">◷</span>Audit log</button>
+  </nav>
+  <div class="sidebar-bottom">
+    <div class="sidebar-note"><b><span class="dot"></span> Synthetic sandbox</b>Analysis reads original snapshots. Approved edits affect only sandbox records.</div>
+  </div>
+</aside>
+<main class="main">
+  <header class="topbar">
+    <div class="topbar-left"><span id="crumb">Overview</span></div>
+    <div class="topbar-right">
+      <span class="badge green" id="health-badge">● Checking service</span>
+      <span class="badge" id="mode-badge">Mode unknown</span>
+      <button class="btn secondary small" id="account-button">Sign in</button>
+    </div>
+  </header>
+  <div class="content">
+    <section class="page active" id="page-overview" aria-labelledby="overview-title">
+      <div class="page-head"><div><h1 id="overview-title">Operations overview</h1><p>Turn operational exceptions into evidence-backed, human-reviewed decisions.</p></div></div>
+      <div class="banner"><div><div class="banner-kicker">Decision support · Human oversight</div><h2>Inspect first. Recommend next. Apply only after approval.</h2><p>Run three guided workflows on fictional records with deterministic checks and optional local AI assistance.</p></div><button class="btn light" id="start-button">Start an analysis <span aria-hidden="true">→</span></button></div>
+      <div class="section-head"><h2>Business workflows</h2></div>
+      <div class="grid3">
+        <article class="card flow-card"><div class="flow-icon" aria-hidden="true">▤</div><h3>Sales Operations</h3><p>Validate CRM records, identify inconsistent pipeline probabilities, and investigate order exceptions.</p><div class="flow-foot"><span>CRM &amp; orders</span><button class="btn link" data-workflow="sales">Analyze →</button></div></article>
+        <article class="card flow-card"><div class="flow-icon finance" aria-hidden="true">≋</div><h3>Finance Intelligence</h3><p>Reconcile invoice receipts, measure outstanding balances, and isolate ambiguous or duplicate payments.</p><div class="flow-foot"><span>Invoices &amp; receipts</span><button class="btn link" data-workflow="finance">Analyze →</button></div></article>
+        <article class="card flow-card"><div class="flow-icon catalog" aria-hidden="true">▧</div><h3>Catalog Intelligence</h3><p>Evaluate course metadata, surface possible duplicates, and identify approved taxonomy corrections.</p><div class="flow-foot"><span>Courses &amp; taxonomy</span><button class="btn link" data-workflow="catalog">Analyze →</button></div></article>
+      </div>
+      <div class="cols">
+        <article class="card"><div class="section-head"><h2>Recent analyses</h2><button class="btn link" data-page="findings">View findings →</button></div><div id="recent-runs" class="empty"><strong>No runs yet</strong>Load a demo dataset and start an analysis.</div></article>
+        <article class="card"><h2>Workspace status</h2><p class="sub">The current session and data provenance.</p><div class="status-row"><label>Signed in</label><b id="overview-role">Not signed in</b></div><div class="status-row"><label>Dataset snapshot</label><b class="code" id="overview-snapshot">Not loaded</b></div><div class="status-row"><label>Data scope</label><b>Synthetic only</b></div><div class="status-row"><label>Business date</label><b>Dec 15, 2026</b></div></article>
+      </div>
+    </section>
+    <section class="page" id="page-run" aria-labelledby="run-title">
+      <div class="page-head"><div><h1 id="run-title">New analysis</h1><p>Select a workflow or describe your task in plain language. Results are read-only until a reviewer approves a specific allowed patch.</p></div></div>
+      <div class="cols">
+        <article class="card"><h2>Analysis request</h2><p class="sub">Choose your validated snapshot and analysis scope.</p>
+          <form id="analysis-form" style="margin-top:20px">
+            <div class="form-grid">
+              <div class="field full"><label for="workflow">Workflow</label><select id="workflow"><option value="">Auto-detect from request</option><option value="sales">Sales Operations</option><option value="finance">Finance Intelligence</option><option value="catalog">Catalog Intelligence</option></select></div>
+              <div class="field full"><label for="request">What would you like to check?</label><textarea id="request" required maxlength="1000" placeholder="Review pipeline quality and order inconsistencies."></textarea><div class="examples"><button type="button" class="example" data-example="Show CRM pipeline health and order inconsistencies." data-example-flow="sales">Pipeline checks</button><button type="button" class="example" data-example="Reconcile invoices and receipts, including overdue balances." data-example-flow="finance">Invoice reconciliation</button><button type="button" class="example" data-example="Check course metadata, duplicate courses and taxonomy tags." data-example-flow="catalog">Catalog quality</button></div></div>
+              <div class="field"><label for="as-of">As-of date</label><input type="date" id="as-of" value="2026-12-15" required></div>
+              <div class="field"><label for="snapshot">Snapshot ID</label><input id="snapshot" placeholder="Load a dataset first" required><small>Copied when data is loaded.</small></div>
+            </div>
+            <div class="form-footer"><span class="muted">Dry run · One workflow · No source mutation</span><button class="btn" id="run-submit" type="submit">Run analysis</button></div>
+          </form>
+          <div id="run-message" role="status" aria-live="polite"></div>
+        </article>
+        <article class="card"><h2>Data &amp; provenance</h2><p class="sub">Create a repeatable synthetic snapshot before running analyses.</p><div class="field" style="margin-top:17px"><label for="seed">Generator seed</label><input id="seed" type="number" value="42" min="1" max="999999999" step="1"><small>Seed 42 is the shared demo corpus.</small></div><button class="btn secondary" id="seed-button" style="margin-top:12px;width:100%">Load synthetic dataset</button><div id="data-message" aria-live="polite"></div>
+          <div id="upload-area" style="margin-top:18px;padding-top:18px;border-top:1px solid var(--line)" data-hidden="true"><h3>Upload synthetic CSV files</h3><p class="sub">Use only fictional data. CSV records are validated before analysis.</p><label class="field" for="upload-files" style="margin-top:10px">CSV files</label><input id="upload-files" type="file" accept=".csv,text/csv" multiple><button class="btn secondary" id="upload-button">Validate and load</button></div>
+          <div class="callout"><strong>Safety boundary</strong><br>Finance findings are advisory. No automatic account merges, invoice amount changes, course deletions or external writes.</div>
+        </article>
+      </div>
+    </section>
+    <section class="page" id="page-findings" aria-labelledby="findings-title">
+      <div class="page-head"><div><h1 id="findings-title">Analysis findings</h1><p>Metrics, exceptions and the exact data evidence supporting each recommendation.</p></div><div class="actions"><button class="btn secondary" id="export-csv">Export CSV</button><button class="btn secondary" id="export-json">Export JSON</button></div></div>
+      <div class="card" style="margin-bottom:15px">
+        <div class="filters" style="margin:0"><label for="run-lookup" style="font-weight:650">Run ID</label><input id="run-lookup" placeholder="Paste a run ID"><button class="btn secondary" id="load-run">Load run</button></div>
+      </div>
+      <div id="result-summary"><div class="card empty"><strong>No selected analysis</strong>Run a workflow first, or load an existing run ID.</div></div>
+      <div id="result-metrics" class="metrics-grid"></div>
+      <div id="workflow-detail" data-hidden="true"></div>
+      <article class="card" style="margin-top:15px" id="findings-card" data-hidden="true"><div class="section-head"><h2>Exception register</h2><span class="muted" id="finding-count"></span></div>
+        <div class="filters"><input id="finding-query" placeholder="Search rules, messages, records" aria-label="Search findings"><select id="severity-filter" aria-label="Filter by severity"><option value="">All severities</option></select><select id="rule-filter" aria-label="Filter by rule"><option value="">All rules</option></select></div>
+        <div class="table-wrap"><table><thead><tr><th>Rule</th><th>Severity</th><th>Finding</th><th>Evidence</th><th>Action</th></tr></thead><tbody id="finding-body"></tbody></table></div>
+        <div id="finding-pages" class="actions" style="justify-content:flex-end;margin-top:12px"></div>
+      </article>
+      <div class="callout"><b>Learning moment:</b> A data quality flag indicates a discrepancy—not proof that a record should be changed. Inspect the evidence, then evaluate the proposed correction independently.</div>
+    </section>
+    <section class="page" id="page-review" aria-labelledby="review-title">
+      <div class="page-head"><div><h1 id="review-title">Human review queue</h1><p>Review exact before/after values and record a reason before deciding. Applying changes is a separate action.</p></div><button class="btn secondary" id="refresh-review">Refresh queue</button></div>
+      <div id="review-notice" class="callout warning">Sign in as a distinct reviewer to approve or reject a proposed change.</div>
+      <div class="card" style="margin-bottom:14px"><div class="filters" style="margin:0"><label for="review-run" style="font-weight:650">Run ID</label><input id="review-run" placeholder="Run ID (optional)"><label for="review-status" class="muted">Status</label><select id="review-status"><option value="">All</option><option value="proposed">Proposed</option><option value="approved">Approved</option><option value="applied">Applied</option><option value="rejected">Rejected</option></select><button class="btn secondary" id="review-switch">Switch account</button></div></div>
+      <div id="review-list"><div class="card empty"><strong>No proposals loaded</strong>Load a run or refresh the queue after signing in.</div></div>
+    </section>
+    <section class="page" id="page-audit" aria-labelledby="audit-title">
+      <div class="page-head"><div><h1 id="audit-title">Audit log</h1><p>Trace analysis, review and sandbox application events. The application records an event history, not a tamper-proof ledger.</p></div><button class="btn secondary" id="refresh-audit">Refresh events</button></div>
+      <article class="card"><div class="section-head"><h2>Recorded activity</h2><button class="btn link" id="audit-download">Export activity</button></div><div class="filters"><input id="audit-run" placeholder="Filter by run ID (optional)" aria-label="Run ID for audit filter"><button class="btn secondary" id="audit-filter">Filter</button></div><div id="audit-events" class="empty">Only authorized reviewers and administrators can view audit events.</div></article>
+    </section>
+  </div>
+  <footer><strong>Independent portfolio prototype.</strong> SesameFlow AI is not affiliated with, sponsored by, or connected to OpenSesame. All records, policies, recommendations and sandbox changes are simulated. No real CRM, accounting, catalog or employer data is used.</footer>
+</main>
+</div>
+<dialog id="login-dialog" aria-labelledby="login-title">
+  <div class="dialog-top"><h2 id="login-title">Sign in to sandbox</h2><button id="close-login" aria-label="Close sign-in">×</button></div>
+  <p class="muted" style="margin-bottom:14px">Use separate analyst and reviewer accounts for approval separation.</p>
+  <div class="role-picks"><button data-role="analyst">Analyst</button><button data-role="reviewer">Reviewer</button><button data-role="admin">Admin</button></div>
+  <form id="login-form"><div class="field"><label for="username">Username</label><input id="username" autocomplete="username" required></div><div class="field" style="margin-top:12px"><label for="password">Password</label><input id="password" type="password" autocomplete="current-password" required></div><div class="form-footer"><button type="button" class="btn secondary" id="logout-button">Sign out</button><button type="submit" class="btn">Sign in</button></div></form>
+  <div id="login-message" role="status" aria-live="polite"></div>
+</dialog>
+<dialog id="ack-dialog" aria-labelledby="ack-title"><div class="dialog-top"><h2 id="ack-title">Acknowledge advisory finding</h2><button id="ack-close" aria-label="Close acknowledgment">×</button></div><p class="muted">This records your review without editing or allocating any source record.</p><form id="ack-form" style="margin-top:14px"><div class="field"><label for="ack-reason">Reason</label><textarea id="ack-reason" maxlength="500" required></textarea></div><div class="form-footer"><button class="btn" type="submit">Acknowledge</button></div></form><div id="ack-message"></div></dialog>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="/static/app.js" defer></script>
+</body>
+</html>

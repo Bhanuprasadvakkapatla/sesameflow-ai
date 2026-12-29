@@ -1,0 +1,6 @@
+Rules
+{"status":"ok"}Chromium 158.0.8127.0
+PASS: browser sign-in, seed, sales evidence, reviewer decision/apply, audit and recomputation, finance, catalog, CSV download, mobile viewport
+Live Ollama
+{"status":"ok"}Chromium 158.0.8127.0
+PASS: browser sign-in, seed, sales evidence, reviewer decision/apply, audit and recomputation, finance, catalog, CSV download, mobile viewport

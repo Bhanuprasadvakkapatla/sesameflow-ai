@@ -1,0 +1,91 @@
+{
+  "categories": {
+    "ai": {
+      "ai-fundamentals": "responsible ai",
+      "prompt-design": "prompt design",
+      "workplace-skills": "workplace"
+    },
+    "analytics": {
+      "data-literacy": "data literacy",
+      "spreadsheet-analysis": "spreadsheet",
+      "visualization": "visualization"
+    },
+    "career": {
+      "career-planning": "career planning",
+      "continuous-learning": "continuous learning",
+      "mentoring": "mentoring"
+    },
+    "communication": {
+      "active-listening": "active listening",
+      "business-writing": "business writing",
+      "presentation": "presentation"
+    },
+    "compliance": {
+      "ethics": "ethics",
+      "policy-awareness": "policy awareness",
+      "reporting": "reporting"
+    },
+    "customer": {
+      "customer-care": "customer care",
+      "empathy": "empathy",
+      "service-recovery": "service recovery"
+    },
+    "diversity": {
+      "accessibility": "accessibility",
+      "collaboration": "collaboration",
+      "inclusive-teams": "inclusive teams"
+    },
+    "finance": {
+      "accounting-basics": "accounting",
+      "budgeting": "budget",
+      "reconciliation": "reconciliation"
+    },
+    "leadership": {
+      "coaching": "coaching",
+      "feedback": "feedback",
+      "team-leadership": "leading teams"
+    },
+    "productivity": {
+      "planning": "planning",
+      "prioritization": "prioritize",
+      "time-management": "time management"
+    },
+    "project": {
+      "agile": "agile",
+      "project-planning": "project planning",
+      "risk-management": "risk management"
+    },
+    "quality": {
+      "process-improvement": "process improvement",
+      "quality-control": "quality control",
+      "root-cause": "root cause"
+    },
+    "safety": {
+      "emergency-readiness": "emergency",
+      "risk-awareness": "risk awareness",
+      "workplace-safety": "workplace safety"
+    },
+    "security": {
+      "cyber-awareness": "cyber awareness",
+      "password-safety": "password safety",
+      "privacy": "privacy"
+    },
+    "software": {
+      "programming": "programming",
+      "testing": "testing",
+      "version-control": "version control"
+    }
+  },
+  "languages": [
+    "de",
+    "en",
+    "es",
+    "fr",
+    "pt"
+  ],
+  "levels": [
+    "advanced",
+    "beginner",
+    "intermediate"
+  ]
+}
