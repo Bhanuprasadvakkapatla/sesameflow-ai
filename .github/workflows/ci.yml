@@ -18,10 +18,10 @@ jobs:
       DATABASE_PATH: /tmp/sesameflow-ci.sqlite
       MODEL_MODE: rules
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           persist-credentials: false
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v7
         with:
           python-version: '3.12'
       - run: python -m pip install -r requirements-dev.txt
@@ -39,5 +39,6 @@ jobs:
           python -m playwright install --with-deps chromium
           docker run -d --name sesameflow-ci -p 127.0.0.1:8000:8000 sesameflow-ai:ci
           trap 'docker logs sesameflow-ci; docker rm -f sesameflow-ci' EXIT
-          curl --retry 20 --retry-delay 1 --retry-connrefused --fail http://127.0.0.1:8000/readyz
+          # Docker may accept and reset connections before Uvicorn starts.
+          curl --silent --show-error --fail --retry-all-errors --retry 20 --retry-delay 1 --max-time 4 --retry-max-time 60 http://127.0.0.1:8000/readyz
           python tests/ui_smoke.py
