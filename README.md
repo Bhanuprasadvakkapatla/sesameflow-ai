@@ -2,13 +2,15 @@
 
 **Independent portfolio prototype — not affiliated with or endorsed by OpenSesame.** All data, organizations, course titles, workflows and policies are fictional. No employer systems, credentials or proprietary records were used. Designed by reference to the public internship guide as a learning project, not as a claim about the company's internal processes.
 
-## Verified release 0.1.1
+## Release 0.2.0
 
 [GitHub Actions results](https://github.com/Bhanuprasadvakkapatla/sesameflow-ai/actions/workflows/ci.yml) cover the rules-based pipeline, Docker build and Chromium checks. The Ollama measurements below come from local runs.
 
-All three automatic workflows ran through local Ollama and Playwright. The real browser exercised human review, sandbox application, re-analysis and download. The 30-test suite passed in an isolated Python environment. See [release evidence](reports/verification.md) and the [browser walkthrough](reports/ui-verification.md).
+The Audit log now shows reviewer and administrator metrics, request failures and latency by workflow. Reviewers can page through large queues. Analysts can sort findings by keyboard and inspect KPI definitions. Local AI requests record their timing, validation and retry results. Unclear requests spanning multiple departments ask for clarification before any tool runs.
 
-![Reviewer checking a proposed change in the independent sandbox](reports/screenshots/03-review.png)
+All 44 tests passed locally with 93.50% application statement coverage. The full HTTP benchmark completed and audited 18 analyses, with p95 under 1.02 seconds per workflow on this synthetic workload. See [verification and limitations](reports/verification-v0.2.md), [benchmark design](docs/api-benchmark.md) and the [operator runbook](docs/runbook.md).
+
+![Reviewer dashboard with workspace metrics and audit events](reports/screenshots/04-audit.png)
 
 ## Problem and solution
 
@@ -68,7 +70,7 @@ The model download is around 1 GB. Weights are excluded from this project. Selec
 
 Browser → FastAPI → auth / validated immutable snapshots → bounded planner → one domain tool → evidence/proposals → SQLite review queue. Separate reviewer decision and apply endpoints enforce allowlist, compare-and-swap and idempotency; audit and update commit together. Original input stays immutable, and a new branch snapshot enables re-evaluation.
 
-See [architecture](docs/architecture.md), [threat model](docs/threat-model.md), [data dictionary](docs/data-dictionary.md), [brief](docs/original-brief.md), [creative project](docs/creative-project.md), and [verification report](reports/verification.md).
+See [architecture](docs/architecture.md), [threat model](docs/threat-model.md), [data dictionary](docs/data-dictionary.md), [brief](docs/original-brief.md), [creative project](docs/creative-project.md), and [verification report](reports/verification-v0.2.md).
 
 ## Local commands and Docker
 
@@ -78,6 +80,9 @@ make seed       # deterministic CSVs and truth metadata
 make migrate    # initialize SQLite schema
 make run
 make test
+python -m pip install -r requirements-dev.txt
+make quality    # lint, type checks, tests, module coverage gates, evaluation smoke
+make eval-api   # loopback HTTP timing across 18 runs
 make eval       # five held-out seeds and five stress repetitions
 make eval-ai    # opt-in local LLM evaluation (may be slow)
 make reset-demo # stop app; type RESET at prompt
@@ -89,7 +94,7 @@ Compose binds localhost on port 8000 with a persistent volume. The Dockerfile wa
 
 ## Results and limits
 
-See measured artifacts in reports/. 30 automated tests and two separate Chromium smoke runs passed. See [live inference data](reports/ollama-live.json). Seed 42: 3,075 raw rows; 118 sales findings (12 proposals), 90 finance findings (0 proposals), 93 catalog findings (15 proposals). Counts include structural quarantines. Test results reflect local synthetic fixtures, not employer workloads. Generated anomalies are intentionally aligned with rules, so detection scores are not external validation. ML performance is assessed on small hand-authored prompts. No human time-saving trial, production security certification or real-world accuracy claims. No paid model API calls or hosting charges initiated.
+See measured artifacts in reports/. 44 automated tests and two separate Chromium smoke runs passed. See [live inference data](reports/ollama-v0.2.json). Seed 42: 3,075 raw rows; 118 sales findings (12 proposals), 90 finance findings (0 proposals), 93 catalog findings (15 proposals). Counts include structural quarantines. Test results reflect local synthetic fixtures, not employer workloads. Generated anomalies are intentionally aligned with rules, so detection scores are not external validation. ML performance is assessed on small hand-authored prompts. No human time-saving trial, production security certification or real-world accuracy claims. No paid model API calls or hosting charges initiated.
 
 Implementation deviations: single-server HTML/CSS/JS UI instead of Streamlit; Python record processing instead of Pandas/DuckDB; SQLite/Pydantic and explicit orchestration instead of SQLAlchemy/Alembic/LangGraph. Uses stdlib unittest because pytest was unavailable. No automatic merge, external action or general-purpose AI agent. Approximate similarity blocks may miss pairs; scan caps explicitly report truncation. Source input can include sensitive text if misused, so use synthetic records only.
 

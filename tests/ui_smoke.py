@@ -41,6 +41,14 @@ def main():
         expect(page.locator("#page-findings")).to_have_class("page active", timeout=90000)
         expect(page.locator("#result-summary")).to_contain_text("Sales Operations")
         expect(page.locator("#findings-card")).to_be_visible()
+        sort = page.get_by_role("button", name="Sort by severity")
+        sort.press("Enter")
+        expect(page.locator("th[aria-sort]")).to_have_attribute("aria-sort", "descending")
+        expect(page.locator("#finding-body tr:first-child td:nth-child(2)")).to_have_text("High")
+        sort.press("Space")
+        expect(page.locator("th[aria-sort]")).to_have_attribute("aria-sort", "ascending")
+        expect(page.locator("#finding-body tr:first-child td:nth-child(2)")).to_have_text("Medium")
+        expect(page.locator("#result-metrics")).to_contain_text("recorded probability")
         page.locator("#finding-query").fill("S-04")
         expect(page.locator("#finding-count")).to_have_text("12 of 118 findings")
         page.locator("#finding-body summary").first.click()
@@ -53,6 +61,12 @@ def main():
         page.locator("#login-form").get_by_role("button", name="Sign in").click()
         expect(page.locator("#account-button")).to_contain_text("reviewer")
         page.locator("#review-status").select_option("proposed")
+        pager = page.locator("#review-pages")
+        pager.get_by_role("button", name="Next").click()
+        expect(pager).to_contain_text("Page 2 of 2")
+        expect(page.locator(".proposal")).to_have_count(2)
+        pager.get_by_role("button", name="Previous").click()
+        expect(pager).to_contain_text("Page 1 of 2")
         proposal = page.locator(".proposal").first
         expect(proposal).to_be_visible(timeout=15000)
         proposal_id = proposal.get_attribute("data-proposal-id")
@@ -69,11 +83,17 @@ def main():
         expect(page.locator('[data-proposal-id="' + proposal_id + '"]')).to_contain_text("Applied")
         page.locator('.nav-btn[data-page="audit"]').click()
         expect(page.locator("#audit-events")).to_contain_text("Proposal Applied")
+        expect(page.locator("#ops-summary")).to_contain_text("Sales Operations")
+        expect(page.locator("#ops-summary")).to_contain_text("Approval rate")
+        expect(page.locator("#ops-summary")).to_contain_text("P95 (ms)")
         page.screenshot(path=str(SHOTS / "04-audit.png"), full_page=True)
         page.locator("#account-button").click()
         page.locator('[data-role="analyst"]').click()
         page.locator("#login-form").get_by_role("button", name="Sign in").click()
         expect(page.locator("#account-button")).to_contain_text("analyst")
+        expect(page.locator("#ops-summary")).to_be_empty()
+        expect(page.locator("#ops-panel")).to_be_hidden()
+        expect(page.locator("#audit-events")).not_to_contain_text("Proposal Applied")
         page.locator('.nav-btn[data-page="findings"]').click()
         page.locator("#load-run").click()
         expect(page.locator("#recompute-btn")).to_be_enabled()
@@ -95,6 +115,8 @@ def main():
             expect(page.locator("#findings-card")).to_be_visible()
             if LIVE:
                 expect(page.locator("#mode-badge")).to_have_text("Mode: Local")
+            if workflow == "finance":
+                expect(page.locator("#result-metrics .metric").filter(has_text="Aging").locator("dd").first).to_contain_text("$")
             page.screenshot(path=str(SHOTS / (workflow + ".png")), full_page=True)
         with page.expect_download() as event:
             page.locator("#export-csv").click()
@@ -103,10 +125,21 @@ def main():
         page.locator('.nav-btn[data-page="overview"]').click()
         page.screenshot(path=str(SHOTS / "05-mobile.png"), full_page=True)
         assert page.evaluate("document.documentElement.scrollWidth <= window.innerWidth"), "Mobile horizontal overflow"
+        page.locator("#account-button").click()
+        page.locator('[data-role="admin"]').click()
+        page.locator("#login-form").get_by_role("button", name="Sign in").click()
+        expect(page.locator("#account-button")).to_contain_text("admin")
+        page.locator('.nav-btn[data-page="audit"]').click()
+        expect(page.locator("#ops-summary")).to_contain_text("Catalog Intelligence")
+        assert page.evaluate("document.documentElement.scrollWidth <= window.innerWidth"), "Mobile audit overflow"
+        page.locator("#account-button").click()
+        page.locator("#logout-button").click()
+        expect(page.locator("#ops-panel")).to_be_hidden()
+        expect(page.locator("#ops-summary")).to_be_empty()
         assert not failures, failures
         assert not console_errors, console_errors
         browser.close()
-    print("PASS: browser sign-in, seed, sales evidence, reviewer decision/apply, audit and recomputation, finance, catalog, CSV download, mobile viewport")
+    print("PASS: browser sign-in, seed, sales evidence, keyboard sorting, queue pagination, reviewer decision/apply, metrics, role isolation, audit and recomputation, finance, catalog, CSV download, mobile viewport")
 
 
 if __name__ == "__main__":

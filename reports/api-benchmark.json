@@ -1,0 +1,128 @@
+{
+  "synthetic": true,
+  "mode": "rules",
+  "scope": "loopback HTTP POST /v1/runs through client JSON decoding",
+  "python": "3.12.16",
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "cpu": "AMD EPYC 9V74 80-Core Processor",
+  "visible_logical_cpus": 9,
+  "seed": 501,
+  "scale": 13,
+  "course_limit": 10000,
+  "as_of_date": "2026-12-15",
+  "generator_version": "1.0",
+  "input_sha256": "200558028ecc3e40bc52b9028ab2fa38988b93dd1c819f04e7c7a82f95a2b993",
+  "csv_bytes": {
+    "accounts": 309011,
+    "opportunities": 446734,
+    "orders": 275145,
+    "invoices": 317789,
+    "receipts": 490748,
+    "courses": 2131290,
+    "publishers": 13890
+  },
+  "raw_rows": {
+    "accounts": 3900,
+    "courses": 10000,
+    "invoices": 6500,
+    "opportunities": 6500,
+    "orders": 5200,
+    "publishers": 325,
+    "receipts": 7150
+  },
+  "validated_rows": {
+    "accounts": 3900,
+    "courses": 9990,
+    "invoices": 6500,
+    "opportunities": 6495,
+    "orders": 5200,
+    "publishers": 325,
+    "receipts": 7140
+  },
+  "validation_issues": 25,
+  "upload_ms": 1977.848,
+  "attempted": 18,
+  "committed_and_audited": 18,
+  "workflows": {
+    "sales": {
+      "tables": [
+        "accounts",
+        "opportunities",
+        "orders"
+      ],
+      "validated_rows": 15595,
+      "elapsed_ms": [
+        545.095,
+        474.892,
+        459.776,
+        421.555,
+        474.284,
+        436.02
+      ],
+      "output": {
+        "findings": 118,
+        "proposals": 12,
+        "metrics_sha256": "639454c7a0e9602c29b8209aa49f0564da12f21aac21be1f259f92430d4c61a7"
+      },
+      "p50_ms": 467.03,
+      "p95_ms": 545.095,
+      "p95_below_5000_ms": true
+    },
+    "finance": {
+      "tables": [
+        "accounts",
+        "invoices",
+        "receipts"
+      ],
+      "validated_rows": 17540,
+      "elapsed_ms": [
+        558.693,
+        654.134,
+        704.278,
+        524.289,
+        593.526,
+        682.711
+      ],
+      "output": {
+        "findings": 90,
+        "proposals": 0,
+        "metrics_sha256": "a9fea0a3b63ab91c4218123ed99f56744894ffd4db0518f80b5c02462a40dc55"
+      },
+      "p50_ms": 623.83,
+      "p95_ms": 704.278,
+      "p95_below_5000_ms": true
+    },
+    "catalog": {
+      "tables": [
+        "courses",
+        "publishers"
+      ],
+      "validated_rows": 10315,
+      "elapsed_ms": [
+        621.745,
+        895.927,
+        809.668,
+        965.976,
+        1012.057,
+        804.688
+      ],
+      "output": {
+        "findings": 93,
+        "proposals": 15,
+        "metrics_sha256": "fd63b9309753eacf96bb10ec7a0f874d8a121f3b03b07abdebd22ce56b546e2e"
+      },
+      "p50_ms": 852.798,
+      "p95_ms": 1012.057,
+      "p95_below_5000_ms": true
+    }
+  },
+  "source_sha256": {
+    "app/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "app/ai.py": "98a6ddf1e264e0777abe1e63018aea2025ac28144fc85aaecd5262c1985b2e97",
+    "app/domain.py": "56b1da53d6f525d791ad186ed298c79862b7b0dcead4547dbbb9f4565a41446a",
+    "app/main.py": "d5377a1cff720b749e98206917864163a9d755d4abeacc8458a05ffb99dae730",
+    "app/operations.py": "6e003ee39fd3779c76674e7270a373a39e884da3482316dce58d8631df57ef2a",
+    "app/store.py": "63ae59b4e37cf58b4ad8ff49286919bf0ff65d45064aa8858a713f486716a369",
+    "scripts/benchmark_api.py": "325a3acc1c81d77fa9ca3d61d4d049e38e5a27848a3f65e10beabe28dcce55cf"
+  }
+}

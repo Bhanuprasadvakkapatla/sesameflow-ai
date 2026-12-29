@@ -9,16 +9,17 @@ import os
 from pathlib import Path
 import re
 import secrets
+import sqlite3
 import time
 from threading import BoundedSemaphore, Lock
-from typing import Literal
+from typing import Any, Literal, NoReturn
 
-from fastapi import Depends, FastAPI, File, Header, HTTPException, Request, UploadFile
+from fastapi import Depends, FastAPI, File, Header, HTTPException, Query, Request, UploadFile
 from fastapi.responses import FileResponse, JSONResponse, Response
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, ConfigDict, Field
 
-from app import ai, domain, store
+from app import ai, domain, operations, store
 
 AS_OF = "2026-12-15"
 DISCLAIMER = "Independent portfolio prototype. Not affiliated with or endorsed by OpenSesame. All records are synthetic; sandbox only."
@@ -51,7 +52,7 @@ class Apply(Strict):
 class Acknowledge(Strict):
     reason: str = Field(min_length=1,max_length=500)
 
-def error(code,message):
+def error(code,message) -> NoReturn:
     raise HTTPException(code,message)
 
 def safe_csv(value):
@@ -93,12 +94,13 @@ def taxonomy_valid(row, tags):
 def create_app(db_path=None, readonly=None):
     path = str(db_path or os.getenv("DATABASE_PATH","var/sesameflow.sqlite"))
     public = (os.getenv("DEMO_PUBLIC_READONLY","0").lower() in {"1","true","yes"}) if readonly is None else readonly
-    app = FastAPI(title="SesameFlow AI",version="1.0",description=DISCLAIMER)
+    app = FastAPI(title="SesameFlow AI",version="0.2.0",description=DISCLAIMER)
     app.state.db_path=path
     app.state.readonly=public
     # Idempotent initialization also supports eager TestClient usage.
     store.init_db(path)
-    attempts = defaultdict(deque)
+    telemetry = operations.Operations()
+    attempts: defaultdict[str, deque[float]] = defaultdict(deque)
     attempts_lock = Lock()
     run_slots = BoundedSemaphore(2)
     static = Path(__file__).parent / "static"
@@ -111,8 +113,14 @@ def create_app(db_path=None, readonly=None):
         if request.url.path.endswith("/upload"):
             length=request.headers.get("content-length")
             if length and length.isdigit() and int(length)>7*MAX_UPLOAD_BYTES+65536:
+                telemetry.observe(request, 413)
                 return JSONResponse({"detail":"Upload body exceeds limit"},status_code=413)
-        response=await call_next(request)
+        try:
+            response=await call_next(request)
+        except Exception:
+            telemetry.observe(request, 500)
+            raise
+        telemetry.observe(request, response.status_code)
         response.headers["X-Content-Type-Options"]="nosniff"
         response.headers["Referrer-Policy"]="no-referrer"
         response.headers["X-Frame-Options"]="DENY"
@@ -195,9 +203,19 @@ def create_app(db_path=None, readonly=None):
 
     @app.get("/readyz")
     def ready():
+        try:
+            with store.transaction(path) as conn:
+                conn.execute("SELECT 1 FROM runs LIMIT 1")
+        except sqlite3.Error:
+            return JSONResponse({"status":"unavailable","storage":"unavailable"},status_code=503)
+        return {"status":"ready","storage":"ok","mode":operations.model_mode(),
+                "provider_status":telemetry.provider_status(),"public_readonly":public}
+
+    @app.get("/v1/metrics")
+    def metrics(user=Depends(auth)):
+        roles(user,"reviewer","admin")
         with store.transaction(path) as conn:
-            conn.execute("SELECT 1")
-        return {"status":"ready","storage":"ok","mode":os.getenv("MODEL_MODE","rules"),"public_readonly":public}
+            return telemetry.report(conn)
 
     @app.post("/v1/auth/login")
     def login(body: Login):
@@ -260,7 +278,7 @@ def create_app(db_path=None, readonly=None):
                     error(422,"Missing, duplicate or excessive CSV header fields")
                 if store.IDS[table] not in reader.fieldnames:
                     error(422,"CSV missing primary key column")
-                rows=[]
+                rows: list[dict[str, Any]] = []
                 for row in reader:
                     if None in row or any(v is None for v in row.values()):
                         error(422,"Malformed CSV row")
@@ -276,8 +294,13 @@ def create_app(db_path=None, readonly=None):
                                 pass
                         elif field=="tags":
                             try:
-                                row[field]=json.loads(value)
-                            except ValueError:
+                                tags = json.loads(value)
+                                # Preserve malformed cells verbatim for quarantine. Never
+                                # persist non-finite numbers or lone Unicode surrogates.
+                                if isinstance(tags, list) and all(isinstance(tag, str) for tag in tags):
+                                    store.encode(tags).encode("utf-8")
+                                    row[field] = tags
+                            except (ValueError, RecursionError):
                                 pass
                         elif field=="active" and value.lower() in ("true","false"):
                             row[field]=value.lower()=="true"
@@ -318,7 +341,7 @@ def create_app(db_path=None, readonly=None):
             return [run_record(conn,row) for row in conn.execute("SELECT * FROM runs ORDER BY created_at DESC LIMIT 100") if owns(user,row)]
 
     @app.post("/v1/runs",dependencies=[Depends(run_slot)])
-    def run(body: RunRequest,user=Depends(auth),idempotency_key: str|None=Header(default=None)):
+    def run(body: RunRequest,request: Request,user=Depends(auth),idempotency_key: str|None=Header(default=None)):
         writable(); roles(user,"analyst","admin")
         key=key_checked(idempotency_key)
         req_hash=store.digest(body.model_dump(mode="json"))
@@ -326,6 +349,7 @@ def create_app(db_path=None, readonly=None):
         with store.transaction(path) as conn:
             old=replay(conn,user,"run",key,req_hash)
             if old is not None:
+                request.state.run_id=old["id"]
                 return old
             snap=load_snapshot(conn,body.snapshot_id,user)
             data=store.decode(snap["clean_json"])
@@ -335,6 +359,7 @@ def create_app(db_path=None, readonly=None):
         workflow=routing.get("workflow")
         intent=routing.get("intent")
         rid=store.new_id()
+        request.state.run_id=rid
         result={"id":rid,"snapshot_id":body.snapshot_id,"workflow":workflow,"mode":routing.get("mode","rules"),
                 "plan":routing,"as_of_date":str(body.as_of_date),"graph_version":GRAPH_VERSION,
                 "status":"needs_clarification","metrics":{},"findings":[],"proposals":[],
@@ -374,7 +399,7 @@ def create_app(db_path=None, readonly=None):
             result["evidence_verified"]=True
             result["aggregate_query_id"]=store.digest({"snapshot_hash":snap["hash"],"workflow":workflow,"as_of_date":str(body.as_of_date),"version":GRAPH_VERSION})
             explanation=ai.explain(computed,result["mode"])
-            result.update({key: value for key,value in explanation.items() if key in ("summary","mode","fallback_reason","model_id","evidence_indices")})
+            result.update({key: value for key,value in explanation.items() if key in ("summary","mode","fallback_reason","model_id","evidence_indices","explainer_stats")})
             # Keep non-LLM routing fallback distinct if explanation uses templates.
             result["planner_mode"]=routing.get("mode","rules")
         result["latency_ms"]=round((time.perf_counter()-start)*1000,2)
@@ -382,6 +407,7 @@ def create_app(db_path=None, readonly=None):
         with store.transaction(path,write=True) as conn:
             old=replay(conn,user,"run",key,req_hash)
             if old is not None:
+                request.state.run_id=old["id"]
                 return old
             load_snapshot(conn,body.snapshot_id,user)
             conn.execute("INSERT INTO runs VALUES(?,?,?,?,?)",(rid,body.snapshot_id,user["username"],store.encode(result),store.now()))
@@ -411,7 +437,8 @@ def create_app(db_path=None, readonly=None):
             return run_record(conn,load_run(conn,rid,user))
 
     @app.get("/v1/proposals")
-    def proposals(run_id: str|None=None,status: str|None=None,user=Depends(auth)):
+    def proposals(response: Response,run_id: str|None=None,status: str|None=None,user=Depends(auth),
+                  limit: int=Query(1000,ge=1,le=1000),offset: int=Query(0,ge=0,le=2**31-1)):
         with store.transaction(path) as conn:
             if run_id:
                 load_run(conn,run_id,user)
@@ -423,15 +450,19 @@ def create_app(db_path=None, readonly=None):
                 sql+=" AND p.run_id=?"; args.append(run_id)
             if status:
                 sql+=" AND p.status=?"; args.append(status)
-            return [store.proposal_record(row) for row in conn.execute(sql+" ORDER BY p.row_id,p.id LIMIT 1000",args)]
+            response.headers["X-Total-Count"]=str(conn.execute("SELECT COUNT(*) FROM ("+sql+")",args).fetchone()[0])
+            rows=conn.execute(sql+" ORDER BY p.row_id,p.id LIMIT ? OFFSET ?",[*args,limit,offset])
+            return [store.proposal_record(row) for row in rows]
 
     @app.post("/v1/proposals/{pid}/decision")
-    def decide(pid,body: Decision,user=Depends(auth)):
+    def decide(pid,body: Decision,request: Request,user=Depends(auth)):
         writable(); roles(user,"reviewer")
         if not body.reason.strip():
             error(422,"Reason must not be blank")
         with store.transaction(path,write=True) as conn:
             proposal=load_proposal(conn,pid,user)
+            request.state.proposal_id=proposal["id"]
+            request.state.run_id=proposal["run_id"]
             run=load_run(conn,proposal["run_id"],user)
             if run["owner"]==user["username"]:
                 error(403,"Reviewer cannot approve own run")
@@ -444,7 +475,7 @@ def create_app(db_path=None, readonly=None):
             return store.proposal_record(conn.execute("SELECT * FROM proposals WHERE id=?",(pid,)).fetchone())
 
     @app.post("/v1/proposals/{pid}/apply")
-    def apply(pid,body: Apply,user=Depends(auth),idempotency_key: str|None=Header(default=None)):
+    def apply(pid,body: Apply,request: Request,user=Depends(auth),idempotency_key: str|None=Header(default=None)):
         writable(); roles(user,"reviewer")
         key=key_checked(idempotency_key)
         request_hash=store.digest({"id":pid,**body.model_dump()})
@@ -452,8 +483,12 @@ def create_app(db_path=None, readonly=None):
         with store.transaction(path,write=True) as conn:
             old=replay(conn,user,"apply",key,request_hash)
             if old is not None:
+                request.state.proposal_id=old["id"]
+                request.state.run_id=old["run_id"]
                 return old
             proposal=load_proposal(conn,pid,user)
+            request.state.proposal_id=proposal["id"]
+            request.state.run_id=proposal["run_id"]
             if proposal["proposal_version"]!=body.proposal_version or proposal["status"]!="approved":
                 error(409,"Only approved current proposals can be applied")
             decision=conn.execute("SELECT * FROM decisions WHERE proposal_id=? AND proposal_version=? AND decision='approve'",(pid,body.proposal_version)).fetchone()
@@ -462,7 +497,7 @@ def create_app(db_path=None, readonly=None):
             p=store.proposal_record(proposal)
             current=conn.execute("SELECT * FROM sandbox WHERE snapshot_id=? AND table_name=? AND row_id=?",(p["snapshot_id"],p["table"],p["row_id"])).fetchone()
             row=store.decode(current["row_json"]) if current else None
-            if not current or current["version"]!=p["expected_row_version"] or row.get(p["field"])!=p["before"]:
+            if not current or row is None or current["version"]!=p["expected_row_version"] or row.get(p["field"])!=p["before"]:
                 conn.execute("UPDATE proposals SET status='stale' WHERE id=?",(pid,))
                 store.audit(conn,user["username"],"proposal_stale",pid,{"run_id":p["run_id"]})
                 stale=True
@@ -489,22 +524,27 @@ def create_app(db_path=None, readonly=None):
         if not body.reason.strip():
             error(422,"Reason must not be blank")
         with store.transaction(path,write=True) as conn:
-            for run in conn.execute("SELECT * FROM runs ORDER BY created_at DESC LIMIT 1000"):
-                result=store.decode(run["payload"])
-                if any(f["id"]==fid for f in result["findings"]):
-                    store.audit(conn,user["username"],"finding_acknowledged",fid,{"run_id":run["id"],"reason":body.reason.strip()})
-                    return {"id":fid,"status":"acknowledged"}
+            run = conn.execute("""
+                SELECT runs.id FROM runs, json_each(runs.payload, '$.findings') AS finding
+                WHERE json_extract(finding.value, '$.id') = ? LIMIT 1
+            """, (fid,)).fetchone()
+            if run:
+                store.audit(conn,user["username"],"finding_acknowledged",fid,{"run_id":run["id"],"reason":body.reason.strip()})
+                return {"id":fid,"status":"acknowledged"}
         error(404,"Finding not found")
 
     @app.get("/v1/audit")
-    def audit_events(run_id: str|None=None,user=Depends(auth)):
+    def audit_events(response: Response,run_id: str|None=None,user=Depends(auth),
+                     limit: int=Query(1000,ge=1,le=1000),offset: int=Query(0,ge=0,le=2**31-1)):
         roles(user,"reviewer","admin")
         with store.transaction(path) as conn:
             events=[]
-            for row in conn.execute("SELECT * FROM audit_events ORDER BY id DESC LIMIT 1000"):
+            where=" WHERE object_id=? OR json_extract(metadata_json,'$.run_id')=?" if run_id else ""
+            args=[run_id,run_id] if run_id else []
+            response.headers["X-Total-Count"]=str(conn.execute("SELECT COUNT(*) FROM audit_events"+where,args).fetchone()[0])
+            sql="SELECT * FROM audit_events"+where+" ORDER BY id DESC LIMIT ? OFFSET ?"
+            for row in conn.execute(sql,[*args,limit,offset]):
                 meta=store.decode(row["metadata_json"])
-                if run_id and row["object_id"]!=run_id and meta.get("run_id")!=run_id:
-                    continue
                 events.append({"id":row["id"],"ts":row["ts"],"actor":row["actor"],"action":row["action"],"object_id":row["object_id"],"metadata":meta})
             return events
 

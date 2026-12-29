@@ -195,5 +195,48 @@ class APITest(unittest.TestCase):
             r=self.client.post("/v1/snapshots/upload",files={"files":(filename,blob)},headers=self.analyst)
             self.assertEqual(r.status_code,422,r.text)
 
-if __name__=="__main__":
-    unittest.main()
+    def test_simultaneous_decisions_and_apply(self):
+        from concurrent.futures import ThreadPoolExecutor
+        from threading import Barrier
+        sid = self.seed()["id"]
+        run, p = self.choose_sales(sid)
+        def twice(action):
+            barrier = Barrier(2)
+            def worker(i):
+                barrier.wait(timeout=5)
+                return action(i).status_code
+            with ThreadPoolExecutor(2) as pool:
+                return sorted(pool.map(worker, [0, 1]))
+        self.assertEqual(twice(lambda _: self.decide(p)), [200, 409])
+        self.assertEqual(twice(lambda i: self.apply(p, key=f"parallel-{i}")), [200, 409])
+        events = self.client.get("/v1/audit",params={"run_id":run["id"]},headers=self.reviewer).json()
+        self.assertEqual(sum(e["action"]=="proposal_applied" for e in events), 1)
+        self.assertEqual(sum(e["action"]=="proposal_approved" for e in events), 1)
+
+    def test_acknowledge_old_finance_advisory(self):
+        run = self.run_workflow(self.seed()["id"],"finance")
+        with store.transaction(self.path,write=True) as conn:
+            conn.executemany("INSERT INTO runs VALUES(?,?,?,?,?)",
+                [(store.new_id(),run["snapshot_id"],"analyst",'{"findings":[]}',store.now()) for _ in range(1001)])
+        url = f"/v1/findings/{run['findings'][0]['id']}/acknowledge"
+        body = {"reason":"Manual review complete"}
+        self.assertEqual(self.client.post(url,headers=self.analyst,json=body).status_code,403)
+        self.assertEqual(self.client.post(url,headers=self.reviewer,json=body).status_code,200)
+        self.assertEqual(self.client.get("/v1/audit",params={"run_id":run["id"]},
+            headers=self.reviewer).json()[0]["action"], "finding_acknowledged")
+
+    def test_csv_roundtrip_and_bad_tags(self):
+        files = [("files",(path.name,path.read_bytes())) for path in sorted(Path("data/seed").glob("*.csv"))]
+        snapshot = self.client.post("/v1/snapshots/upload",files=files,headers=self.analyst)
+        self.assertEqual(snapshot.status_code,200)
+        self.assertEqual(snapshot.json()["hash"], self.seed()["hash"])
+        for malformed in (b'NaN', b'[1e999]', b'['*1200+b']'*1200):
+            data = b'course_id,tags\nC-123,'+malformed+b'\n'
+            bad = self.client.post("/v1/snapshots/upload",files={"files":("courses.csv",data)},headers=self.analyst)
+            self.assertEqual(bad.status_code,200)
+            self.assertEqual(len(bad.json()["issues"]),1)
+        with patch("app.main.MAX_UPLOAD_BYTES",5):
+            response = self.client.post("/v1/snapshots/upload",files={"files":("accounts.csv", b"account_id\n")},headers=self.analyst)
+            self.assertEqual(response.status_code,413)
+
+if __name__=="__main__": unittest.main()

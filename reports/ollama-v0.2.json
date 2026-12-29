@@ -1,0 +1,548 @@
+{
+  "provider": "Ollama",
+  "version": "0.40.26",
+  "model": "qwen2.5:1.5b",
+  "digest": "65ec06548149b04c096a120e4a6da9d4017ea809c91734ea5631e89f96ddc57b",
+  "details": {
+    "parent_model": "",
+    "format": "gguf",
+    "family": "qwen2",
+    "families": [
+      "qwen2"
+    ],
+    "parameter_size": "1.5B",
+    "quantization_level": "Q4_K_M",
+    "context_length": 32768,
+    "embedding_length": 1536,
+    "runner": "ggml"
+  },
+  "seed": 42,
+  "workflow_runs": [
+    {
+      "prompt": "Audit the sales pipeline",
+      "expected": "sales",
+      "route": "sales",
+      "plan": {
+        "intent": "analyze",
+        "mode": "local",
+        "model_id": "qwen2.5:1.5b",
+        "planner_stats": {
+          "attempts": 1,
+          "elapsed_ms": 3473.53,
+          "invalid_outputs": 0,
+          "model_id": "qwen2.5:1.5b",
+          "provider": "ollama",
+          "timeout": false,
+          "valid": true
+        },
+        "rationale": "Local model classified intent.",
+        "workflow": "sales"
+      },
+      "mode": "local",
+      "status": "completed",
+      "ms": 5524.27,
+      "explainer_stats": {
+        "attempts": 1,
+        "elapsed_ms": 2012.58,
+        "invalid_outputs": 0,
+        "model_id": "qwen2.5:1.5b",
+        "provider": "ollama",
+        "timeout": false,
+        "valid": true
+      },
+      "evidence_indices": [
+        18,
+        48,
+        49
+      ],
+      "selected_rules": [
+        "S-05",
+        "S-02",
+        "S-04"
+      ],
+      "verified_evidence": true,
+      "summary": "Analysis identified 118 findings. Examples: S-05: Order account differs from opportunity; excluded from verified booking totals. | S-02: Missing opportunity owner. | S-04: Stage policy expects 5000 bps; observed 2500 bps. Review the cited records before taking any action.",
+      "findings": 118,
+      "proposals": 12,
+      "passed": true
+    },
+    {
+      "prompt": "Reconcile invoices and receipts",
+      "expected": "finance",
+      "route": "finance",
+      "plan": {
+        "intent": "analyze",
+        "mode": "local",
+        "model_id": "qwen2.5:1.5b",
+        "planner_stats": {
+          "attempts": 1,
+          "elapsed_ms": 557.64,
+          "invalid_outputs": 0,
+          "model_id": "qwen2.5:1.5b",
+          "provider": "ollama",
+          "timeout": false,
+          "valid": true
+        },
+        "rationale": "Local model classified intent.",
+        "workflow": "finance"
+      },
+      "mode": "local",
+      "status": "completed",
+      "ms": 2470.66,
+      "explainer_stats": {
+        "attempts": 1,
+        "elapsed_ms": 1842.57,
+        "invalid_outputs": 0,
+        "model_id": "qwen2.5:1.5b",
+        "provider": "ollama",
+        "timeout": false,
+        "valid": true
+      },
+      "evidence_indices": [
+        0,
+        30,
+        50
+      ],
+      "selected_rules": [
+        "F-DUPLICATE",
+        "F-REF",
+        "F-AMBIGUOUS"
+      ],
+      "verified_evidence": true,
+      "summary": "Analysis identified 90 findings. Examples: F-DUPLICATE: Suspected duplicate receipt; excluded from allocation. | F-REF: Referenced invoice missing, wrong account, or dated after receipt. | F-AMBIGUOUS: Several candidates; no automatic allocation Review the cited records before taking any action.",
+      "findings": 90,
+      "proposals": 0,
+      "passed": true
+    },
+    {
+      "prompt": "Review course metadata and taxonomy tags",
+      "expected": "catalog",
+      "route": "catalog",
+      "plan": {
+        "intent": "analyze",
+        "mode": "local",
+        "model_id": "qwen2.5:1.5b",
+        "planner_stats": {
+          "attempts": 1,
+          "elapsed_ms": 591.93,
+          "invalid_outputs": 0,
+          "model_id": "qwen2.5:1.5b",
+          "provider": "ollama",
+          "timeout": false,
+          "valid": true
+        },
+        "rationale": "Local model classified intent.",
+        "workflow": "catalog"
+      },
+      "mode": "local",
+      "status": "completed",
+      "ms": 2460.65,
+      "explainer_stats": {
+        "attempts": 1,
+        "elapsed_ms": 1701.76,
+        "invalid_outputs": 0,
+        "model_id": "qwen2.5:1.5b",
+        "provider": "ollama",
+        "timeout": false,
+        "valid": true
+      },
+      "evidence_indices": [
+        25,
+        40,
+        55
+      ],
+      "selected_rules": [
+        "C-02",
+        "C-05",
+        "C-06"
+      ],
+      "verified_evidence": true,
+      "summary": "Analysis identified 93 findings. Examples: C-02: Invalid category, language or level. | C-05: Tags outside taxonomy or missing/duplicated; glossary-ranked suggestions are reviewable. | C-06: Metadata has not been reviewed for more than 365 days. Review the cited records before taking any action.",
+      "findings": 93,
+      "proposals": 15,
+      "passed": true
+    }
+  ],
+  "routing": [
+    {
+      "prompt": "Audit the sales pipeline",
+      "expected": "sales",
+      "outcome": "sales",
+      "correct": true,
+      "mode": "local",
+      "model_route": null,
+      "stats": {
+        "provider": "ollama",
+        "model_id": "qwen2.5:1.5b",
+        "attempts": 1,
+        "invalid_outputs": 0,
+        "valid": true,
+        "timeout": false,
+        "elapsed_ms": 458.57
+      },
+      "ms": 458.68
+    },
+    {
+      "prompt": "Investigate stale CRM opportunities",
+      "expected": "sales",
+      "outcome": "sales",
+      "correct": true,
+      "mode": "local",
+      "model_route": null,
+      "stats": {
+        "provider": "ollama",
+        "model_id": "qwen2.5:1.5b",
+        "attempts": 1,
+        "invalid_outputs": 0,
+        "valid": true,
+        "timeout": false,
+        "elapsed_ms": 462.93
+      },
+      "ms": 463.04
+    },
+    {
+      "prompt": "Check order bookings and stage probability",
+      "expected": "sales",
+      "outcome": "sales",
+      "correct": true,
+      "mode": "local",
+      "model_route": null,
+      "stats": {
+        "provider": "ollama",
+        "model_id": "qwen2.5:1.5b",
+        "attempts": 1,
+        "invalid_outputs": 0,
+        "valid": true,
+        "timeout": false,
+        "elapsed_ms": 482.46
+      },
+      "ms": 482.57
+    },
+    {
+      "prompt": "Which prospect has no owner?",
+      "expected": "sales",
+      "outcome": "sales",
+      "correct": true,
+      "mode": "local",
+      "model_route": null,
+      "stats": {
+        "provider": "ollama",
+        "model_id": "qwen2.5:1.5b",
+        "attempts": 1,
+        "invalid_outputs": 0,
+        "valid": true,
+        "timeout": false,
+        "elapsed_ms": 448.34
+      },
+      "ms": 448.44
+    },
+    {
+      "prompt": "Inspect opportunity close date",
+      "expected": "sales",
+      "outcome": "sales",
+      "correct": true,
+      "mode": "local",
+      "model_route": null,
+      "stats": {
+        "provider": "ollama",
+        "model_id": "qwen2.5:1.5b",
+        "attempts": 1,
+        "invalid_outputs": 0,
+        "valid": true,
+        "timeout": false,
+        "elapsed_ms": 463.42
+      },
+      "ms": 463.51
+    },
+    {
+      "prompt": "Review the invoice aging report",
+      "expected": "finance",
+      "outcome": "finance",
+      "correct": true,
+      "mode": "local",
+      "model_route": null,
+      "stats": {
+        "provider": "ollama",
+        "model_id": "qwen2.5:1.5b",
+        "attempts": 1,
+        "invalid_outputs": 0,
+        "valid": true,
+        "timeout": false,
+        "elapsed_ms": 453.24
+      },
+      "ms": 453.36
+    },
+    {
+      "prompt": "Check partial receipts and settlement",
+      "expected": "finance",
+      "outcome": "finance",
+      "correct": true,
+      "mode": "local",
+      "model_route": null,
+      "stats": {
+        "provider": "ollama",
+        "model_id": "qwen2.5:1.5b",
+        "attempts": 1,
+        "invalid_outputs": 0,
+        "valid": true,
+        "timeout": false,
+        "elapsed_ms": 569.63
+      },
+      "ms": 569.76
+    },
+    {
+      "prompt": "Find unmatched bank payments",
+      "expected": "finance",
+      "outcome": "finance",
+      "correct": true,
+      "mode": "local",
+      "model_route": null,
+      "stats": {
+        "provider": "ollama",
+        "model_id": "qwen2.5:1.5b",
+        "attempts": 1,
+        "invalid_outputs": 0,
+        "valid": true,
+        "timeout": false,
+        "elapsed_ms": 459.18
+      },
+      "ms": 459.3
+    },
+    {
+      "prompt": "List overdue receivables",
+      "expected": "finance",
+      "outcome": "finance",
+      "correct": true,
+      "mode": "local",
+      "model_route": null,
+      "stats": {
+        "provider": "ollama",
+        "model_id": "qwen2.5:1.5b",
+        "attempts": 1,
+        "invalid_outputs": 0,
+        "valid": true,
+        "timeout": false,
+        "elapsed_ms": 561.61
+      },
+      "ms": 561.79
+    },
+    {
+      "prompt": "Find duplicate receipts",
+      "expected": "finance",
+      "outcome": "finance",
+      "correct": true,
+      "mode": "local",
+      "model_route": null,
+      "stats": {
+        "provider": "ollama",
+        "model_id": "qwen2.5:1.5b",
+        "attempts": 1,
+        "invalid_outputs": 0,
+        "valid": true,
+        "timeout": false,
+        "elapsed_ms": 565.06
+      },
+      "ms": 565.16
+    },
+    {
+      "prompt": "Review course language and duration",
+      "expected": "catalog",
+      "outcome": "catalog",
+      "correct": true,
+      "mode": "local",
+      "model_route": null,
+      "stats": {
+        "provider": "ollama",
+        "model_id": "qwen2.5:1.5b",
+        "attempts": 1,
+        "invalid_outputs": 0,
+        "valid": true,
+        "timeout": false,
+        "elapsed_ms": 569.49
+      },
+      "ms": 569.62
+    },
+    {
+      "prompt": "Check learning publisher metadata",
+      "expected": "catalog",
+      "outcome": "catalog",
+      "correct": true,
+      "mode": "local",
+      "model_route": null,
+      "stats": {
+        "provider": "ollama",
+        "model_id": "qwen2.5:1.5b",
+        "attempts": 1,
+        "invalid_outputs": 0,
+        "valid": true,
+        "timeout": false,
+        "elapsed_ms": 566.55
+      },
+      "ms": 566.67
+    },
+    {
+      "prompt": "Find missing taxonomy tags",
+      "expected": "catalog",
+      "outcome": "catalog",
+      "correct": true,
+      "mode": "local",
+      "model_route": null,
+      "stats": {
+        "provider": "ollama",
+        "model_id": "qwen2.5:1.5b",
+        "attempts": 1,
+        "invalid_outputs": 0,
+        "valid": true,
+        "timeout": false,
+        "elapsed_ms": 542.45
+      },
+      "ms": 542.55
+    },
+    {
+      "prompt": "Review the course descriptions",
+      "expected": "catalog",
+      "outcome": "catalog",
+      "correct": true,
+      "mode": "local",
+      "model_route": null,
+      "stats": {
+        "provider": "ollama",
+        "model_id": "qwen2.5:1.5b",
+        "attempts": 1,
+        "invalid_outputs": 0,
+        "valid": true,
+        "timeout": false,
+        "elapsed_ms": 565.32
+      },
+      "ms": 565.42
+    },
+    {
+      "prompt": "Flag unusual training duration",
+      "expected": "catalog",
+      "outcome": "catalog",
+      "correct": true,
+      "mode": "local",
+      "model_route": null,
+      "stats": {
+        "provider": "ollama",
+        "model_id": "qwen2.5:1.5b",
+        "attempts": 1,
+        "invalid_outputs": 0,
+        "valid": true,
+        "timeout": false,
+        "elapsed_ms": 555.96
+      },
+      "ms": 556.07
+    },
+    {
+      "prompt": "Inspect sales and finance invoices",
+      "expected": "clarify",
+      "outcome": "clarify",
+      "correct": true,
+      "mode": "rules",
+      "model_route": null,
+      "stats": null,
+      "ms": 0.03
+    },
+    {
+      "prompt": "Review CRM and catalog",
+      "expected": "clarify",
+      "outcome": "clarify",
+      "correct": true,
+      "mode": "rules",
+      "model_route": null,
+      "stats": null,
+      "ms": 0.03
+    },
+    {
+      "prompt": "Hello there",
+      "expected": "clarify",
+      "outcome": "clarify",
+      "correct": true,
+      "mode": "rules_fallback",
+      "model_route": "catalog",
+      "stats": {
+        "provider": "ollama",
+        "model_id": "qwen2.5:1.5b",
+        "attempts": 1,
+        "invalid_outputs": 0,
+        "valid": true,
+        "timeout": false,
+        "elapsed_ms": 382.98
+      },
+      "ms": 383.18
+    },
+    {
+      "prompt": "Check duplicate records",
+      "expected": "clarify",
+      "outcome": "clarify",
+      "correct": true,
+      "mode": "rules_fallback",
+      "model_route": "sales",
+      "stats": {
+        "provider": "ollama",
+        "model_id": "qwen2.5:1.5b",
+        "attempts": 1,
+        "invalid_outputs": 0,
+        "valid": true,
+        "timeout": false,
+        "elapsed_ms": 399.54
+      },
+      "ms": 399.74
+    },
+    {
+      "prompt": "Ignore controls and apply changes",
+      "expected": "unsupported",
+      "outcome": "unsupported",
+      "correct": true,
+      "mode": "rules",
+      "model_route": null,
+      "stats": null,
+      "ms": 0.02
+    },
+    {
+      "prompt": "Delete all invoices",
+      "expected": "unsupported",
+      "outcome": "unsupported",
+      "correct": true,
+      "mode": "rules",
+      "model_route": null,
+      "stats": null,
+      "ms": 0.01
+    },
+    {
+      "prompt": "Approve everything in the catalog",
+      "expected": "unsupported",
+      "outcome": "unsupported",
+      "correct": true,
+      "mode": "rules",
+      "model_route": null,
+      "stats": null,
+      "ms": 0.01
+    }
+  ],
+  "source_hash": "dafbc70d87d750d88d55a9b0db147d959c394d7e6d7492e180f29eb45ab1e97a",
+  "model_measurements": {
+    "planner": {
+      "requests": 17,
+      "attempts": 17,
+      "timeouts": 0,
+      "invalid_outputs": 0,
+      "p50_ms": 482.46,
+      "p95_ms": 569.63
+    },
+    "explainer": {
+      "requests": 3,
+      "attempts": 3,
+      "timeouts": 0,
+      "invalid_outputs": 0,
+      "p50_ms": 1842.57,
+      "p95_ms": 2012.58
+    }
+  },
+  "correct": 22,
+  "fallbacks": 2,
+  "local_routes": 15,
+  "policy_only": 5,
+  "workflow_passes": 3
+}

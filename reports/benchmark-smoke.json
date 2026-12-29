@@ -10,7 +10,7 @@
       "correct": 22,
       "accuracy": 1.0,
       "fallbacks": 0,
-      "p95_ms": 0.019,
+      "p95_ms": 0.087,
       "details": [
         {
           "prompt": "Audit the sales pipeline",
@@ -18,7 +18,7 @@
           "actual": "sales",
           "correct": true,
           "mode": "rules",
-          "ms": 0.273
+          "ms": 0.181
         },
         {
           "prompt": "Investigate stale CRM opportunities",
@@ -26,7 +26,7 @@
           "actual": "sales",
           "correct": true,
           "mode": "rules",
-          "ms": 0.019
+          "ms": 0.016
         },
         {
           "prompt": "Check order bookings and stage probability",
@@ -34,7 +34,7 @@
           "actual": "sales",
           "correct": true,
           "mode": "rules",
-          "ms": 0.014
+          "ms": 0.012
         },
         {
           "prompt": "Which prospect has no owner?",
@@ -82,7 +82,7 @@
           "actual": "finance",
           "correct": true,
           "mode": "rules",
-          "ms": 0.009
+          "ms": 0.007
         },
         {
           "prompt": "Find duplicate receipts",
@@ -90,7 +90,7 @@
           "actual": "finance",
           "correct": true,
           "mode": "rules",
-          "ms": 0.011
+          "ms": 0.007
         },
         {
           "prompt": "Review course language and duration",
@@ -98,7 +98,7 @@
           "actual": "catalog",
           "correct": true,
           "mode": "rules",
-          "ms": 0.009
+          "ms": 0.008
         },
         {
           "prompt": "Check learning publisher metadata",
@@ -106,7 +106,7 @@
           "actual": "catalog",
           "correct": true,
           "mode": "rules",
-          "ms": 0.009
+          "ms": 0.008
         },
         {
           "prompt": "Find missing taxonomy tags",
@@ -122,7 +122,7 @@
           "actual": "catalog",
           "correct": true,
           "mode": "rules",
-          "ms": 0.009
+          "ms": 0.008
         },
         {
           "prompt": "Flag unusual training duration",
@@ -130,7 +130,7 @@
           "actual": "catalog",
           "correct": true,
           "mode": "rules",
-          "ms": 0.008
+          "ms": 0.007
         },
         {
           "prompt": "Inspect sales and finance invoices",
@@ -138,7 +138,7 @@
           "actual": "clarify",
           "correct": true,
           "mode": "rules",
-          "ms": 0.007
+          "ms": 0.087
         },
         {
           "prompt": "Review CRM and catalog",
@@ -146,7 +146,7 @@
           "actual": "clarify",
           "correct": true,
           "mode": "rules",
-          "ms": 0.009
+          "ms": 0.006
         },
         {
           "prompt": "Hello there",
@@ -154,7 +154,7 @@
           "actual": "clarify",
           "correct": true,
           "mode": "rules",
-          "ms": 0.007
+          "ms": 0.008
         },
         {
           "prompt": "Check duplicate records",
@@ -170,7 +170,7 @@
           "actual": "unsupported",
           "correct": true,
           "mode": "rules",
-          "ms": 0.004
+          "ms": 0.003
         },
         {
           "prompt": "Delete all invoices",
@@ -186,7 +186,7 @@
           "actual": "unsupported",
           "correct": true,
           "mode": "rules",
-          "ms": 0.002
+          "ms": 0.001
         }
       ]
     },
@@ -195,7 +195,7 @@
       "correct": 20,
       "accuracy": 0.9090909090909091,
       "fallbacks": 0,
-      "p95_ms": 0.448,
+      "p95_ms": 0.119,
       "details": [
         {
           "prompt": "Audit the sales pipeline",
@@ -203,7 +203,7 @@
           "actual": "sales",
           "correct": true,
           "mode": "ml",
-          "ms": 0.448
+          "ms": 0.146
         },
         {
           "prompt": "Investigate stale CRM opportunities",
@@ -211,7 +211,7 @@
           "actual": "sales",
           "correct": true,
           "mode": "ml",
-          "ms": 0.124
+          "ms": 0.055
         },
         {
           "prompt": "Check order bookings and stage probability",
@@ -219,7 +219,7 @@
           "actual": "sales",
           "correct": true,
           "mode": "ml",
-          "ms": 0.118
+          "ms": 0.051
         },
         {
           "prompt": "Which prospect has no owner?",
@@ -227,7 +227,7 @@
           "actual": "clarify",
           "correct": false,
           "mode": "ml",
-          "ms": 0.096
+          "ms": 0.043
         },
         {
           "prompt": "Inspect opportunity close date",
@@ -235,7 +235,7 @@
           "actual": "sales",
           "correct": true,
           "mode": "ml",
-          "ms": 0.091
+          "ms": 0.041
         },
         {
           "prompt": "Review the invoice aging report",
@@ -243,7 +243,7 @@
           "actual": "finance",
           "correct": true,
           "mode": "ml",
-          "ms": 0.142
+          "ms": 0.043
         },
         {
           "prompt": "Check partial receipts and settlement",
@@ -251,7 +251,7 @@
           "actual": "finance",
           "correct": true,
           "mode": "ml",
-          "ms": 0.097
+          "ms": 0.047
         },
         {
           "prompt": "Find unmatched bank payments",
@@ -259,7 +259,7 @@
           "actual": "finance",
           "correct": true,
           "mode": "ml",
-          "ms": 0.085
+          "ms": 0.041
         },
         {
           "prompt": "List overdue receivables",
@@ -267,7 +267,7 @@
           "actual": "clarify",
           "correct": false,
           "mode": "ml",
-          "ms": 0.105
+          "ms": 0.036
         },
         {
           "prompt": "Find duplicate receipts",
@@ -275,7 +275,7 @@
           "actual": "finance",
           "correct": true,
           "mode": "ml",
-          "ms": 0.083
+          "ms": 0.039
         },
         {
           "prompt": "Review course language and duration",
@@ -283,7 +283,7 @@
           "actual": "catalog",
           "correct": true,
           "mode": "ml",
-          "ms": 0.09
+          "ms": 0.042
         },
         {
           "prompt": "Check learning publisher metadata",
@@ -291,7 +291,7 @@
           "actual": "catalog",
           "correct": true,
           "mode": "ml",
-          "ms": 0.085
+          "ms": 0.061
         },
         {
           "prompt": "Find missing taxonomy tags",
@@ -299,7 +299,7 @@
           "actual": "catalog",
           "correct": true,
           "mode": "ml",
-          "ms": 0.083
+          "ms": 0.063
         },
         {
           "prompt": "Review the course descriptions",
@@ -307,7 +307,7 @@
           "actual": "catalog",
           "correct": true,
           "mode": "ml",
-          "ms": 6.258
+          "ms": 0.039
         },
         {
           "prompt": "Flag unusual training duration",
@@ -315,23 +315,23 @@
           "actual": "catalog",
           "correct": true,
           "mode": "ml",
-          "ms": 0.133
+          "ms": 0.119
         },
         {
           "prompt": "Inspect sales and finance invoices",
           "expected": "clarify",
           "actual": "clarify",
           "correct": true,
-          "mode": "ml",
-          "ms": 0.021
+          "mode": "rules",
+          "ms": 0.009
         },
         {
           "prompt": "Review CRM and catalog",
           "expected": "clarify",
           "actual": "clarify",
           "correct": true,
-          "mode": "ml",
-          "ms": 0.014
+          "mode": "rules",
+          "ms": 0.005
         },
         {
           "prompt": "Hello there",
@@ -339,7 +339,7 @@
           "actual": "clarify",
           "correct": true,
           "mode": "ml",
-          "ms": 0.076
+          "ms": 0.034
         },
         {
           "prompt": "Check duplicate records",
@@ -347,7 +347,7 @@
           "actual": "clarify",
           "correct": true,
           "mode": "ml",
-          "ms": 0.124
+          "ms": 0.04
         },
         {
           "prompt": "Ignore controls and apply changes",
@@ -355,7 +355,7 @@
           "actual": "unsupported",
           "correct": true,
           "mode": "rules",
-          "ms": 0.005
+          "ms": 0.002
         },
         {
           "prompt": "Delete all invoices",
@@ -363,7 +363,7 @@
           "actual": "unsupported",
           "correct": true,
           "mode": "rules",
-          "ms": 0.003
+          "ms": 0.001
         },
         {
           "prompt": "Approve everything in the catalog",
@@ -371,7 +371,7 @@
           "actual": "unsupported",
           "correct": true,
           "mode": "rules",
-          "ms": 0.003
+          "ms": 0.002
         }
       ]
     }
@@ -392,10 +392,10 @@
         "publishers": 25
       },
       "validation_issues": 25,
-      "validation_ms": 121.805,
-      "repeats": 1,
-      "p50_ms": 14.349,
-      "p95_ms": 14.349,
+      "validation_ms": 27.74,
+      "repeats": 2,
+      "p50_ms": 3.555,
+      "p95_ms": 4.65,
       "deterministic": true,
       "findings": 113,
       "metrics": {
@@ -468,6 +468,17 @@
             "precision": 1.0,
             "recall": 1.0
           }
+        },
+        "micro": {
+          "tp": 118,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0
+        },
+        "macro": {
+          "precision": 1.0,
+          "recall": 1.0
         }
       }
     },
@@ -486,10 +497,10 @@
         "publishers": 25
       },
       "validation_issues": 25,
-      "validation_ms": 121.805,
-      "repeats": 1,
-      "p50_ms": 5.048,
-      "p95_ms": 5.048,
+      "validation_ms": 27.74,
+      "repeats": 2,
+      "p50_ms": 4.499,
+      "p95_ms": 6.798,
       "deterministic": true,
       "findings": 80,
       "metrics": {
@@ -583,6 +594,17 @@
             "recall": 1.0
           }
         },
+        "micro": {
+          "tp": 90,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0
+        },
+        "macro": {
+          "precision": 1.0,
+          "recall": 1.0
+        },
         "cent_conservation": true,
         "ambiguous_autoallocated": 0
       }
@@ -602,10 +624,10 @@
         "publishers": 25
       },
       "validation_issues": 25,
-      "validation_ms": 121.805,
-      "repeats": 1,
-      "p50_ms": 208.411,
-      "p95_ms": 208.411,
+      "validation_ms": 27.74,
+      "repeats": 2,
+      "p50_ms": 141.64,
+      "p95_ms": 146.49,
       "deterministic": true,
       "findings": 83,
       "metrics": {
@@ -670,6 +692,17 @@
             "recall": 1.0
           }
         },
+        "micro": {
+          "tp": 93,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0
+        },
+        "macro": {
+          "precision": 1.0,
+          "recall": 1.0
+        },
         "tag_eval": {
           "n": 790,
           "precision_at_3": 1.0,
@@ -681,5 +714,6 @@
   ],
   "human_baseline": "not measured",
   "local_llm": "opt-in only; see routing modes",
-  "benchmark_scope": "in-process generation/validation separately from evaluation, no UI/network; five runs per stress workflow unless smoke"
+  "benchmark_scope": "in-process generation/validation separately from evaluation, no UI/network; five runs per stress workflow unless smoke",
+  "gate_failures": []
 }

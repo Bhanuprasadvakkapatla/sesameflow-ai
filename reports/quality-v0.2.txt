@@ -1,0 +1,86 @@
+python -m ruff check --select F,E9 app scripts tests
+All checks passed!
+python -m mypy --check-untyped-defs app
+Success: no issues found in 6 source files
+python -m coverage run --source=app -m unittest discover -s tests -v
+fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+  from starlette.testclient import TestClient as TestClient  # noqa
+test_ambiguity (test_ai.AITest.test_ambiguity) ... ok
+test_diverse_evidence_and_empty_rejection (test_ai.AITest.test_diverse_evidence_and_empty_rejection) ... ok
+test_fallback (test_ai.AITest.test_fallback) ... ok
+test_hallucination (test_ai.AITest.test_hallucination) ... ok
+test_injection (test_ai.AITest.test_injection) ... ok
+test_model_cannot_create_patch (test_ai.AITest.test_model_cannot_create_patch) ... ok
+test_routes (test_ai.AITest.test_routes) ... ok
+test_valid_model (test_ai.AITest.test_valid_model) ... ok
+test_wrong_live_route_falls_back (test_ai.AITest.test_wrong_live_route_falls_back) ... ok
+test_acknowledge_old_finance_advisory (test_api.APITest.test_acknowledge_old_finance_advisory) ... ok
+test_apply_rollback_when_audit_fails (test_api.APITest.test_apply_rollback_when_audit_fails) ... ok
+test_auth_and_ownership (test_api.APITest.test_auth_and_ownership) ... ok
+test_catalog_patch_is_canonical_and_applies (test_api.APITest.test_catalog_patch_is_canonical_and_applies) ... ok
+test_csv_roundtrip_and_bad_tags (test_api.APITest.test_csv_roundtrip_and_bad_tags) ... ok
+test_policy_rejects_disallowed_patch_even_after_approval (test_api.APITest.test_policy_rejects_disallowed_patch_even_after_approval) ... ok
+test_public_readonly_and_exports (test_api.APITest.test_public_readonly_and_exports) ... ok
+test_review_apply_idempotency_and_immutable_source (test_api.APITest.test_review_apply_idempotency_and_immutable_source) ... ok
+test_run_idempotency_and_ambiguity (test_api.APITest.test_run_idempotency_and_ambiguity) ... ok
+test_seed_provenance_and_all_workflows (test_api.APITest.test_seed_provenance_and_all_workflows) ... ok
+test_simultaneous_decisions_and_apply (test_api.APITest.test_simultaneous_decisions_and_apply) ... ok
+test_stale_concurrent_proposal (test_api.APITest.test_stale_concurrent_proposal) ... ok
+test_upload_rejects_paths_and_malformed_csv (test_api.APITest.test_upload_rejects_paths_and_malformed_csv) ... ok
+test_aging_boundaries (test_domain.DomainTest.test_aging_boundaries) ... ok
+test_catalog_pair_guard_and_tag_allowlist (test_domain.DomainTest.test_catalog_pair_guard_and_tag_allowlist) ... ok
+test_evidence_maps_to_snapshot (test_domain.DomainTest.test_evidence_maps_to_snapshot) ... ok
+test_finance_conservation (test_domain.DomainTest.test_finance_conservation) ... ok
+test_finance_split_exact_and_ambiguity (test_domain.DomainTest.test_finance_split_exact_and_ambiguity) ... ok
+test_malformed_and_duplicate_pk (test_domain.DomainTest.test_malformed_and_duplicate_pk) ... ok
+test_sales_duplicate_pairs_and_order_advisory (test_domain.DomainTest.test_sales_duplicate_pairs_and_order_advisory) ... ok
+test_sales_pipeline_arithmetic (test_domain.DomainTest.test_sales_pipeline_arithmetic) ... ok
+test_seed_reproducible_and_label_separate (test_domain.DomainTest.test_seed_reproducible_and_label_separate) ... ok
+test_structural_derivation_and_immutable_source (test_domain.DomainTest.test_structural_derivation_and_immutable_source) ... ok
+test_conflict_never_decided_by_keyword_count (test_model_contract.ModelContractTest.test_conflict_never_decided_by_keyword_count) ... ok
+test_repair_exhaustion_renders_verified_examples (test_model_contract.ModelContractTest.test_repair_exhaustion_renders_verified_examples) ... ok
+test_single_schema_repair (test_model_contract.ModelContractTest.test_single_schema_repair) ... ok
+test_timeout_never_retried (test_model_contract.ModelContractTest.test_timeout_never_retried) ... ok
+test_untrusted_provider_never_contacted (test_model_contract.ModelContractTest.test_untrusted_provider_never_contacted) ... ok
+test_access_and_empty_metrics (test_operations.OperationsTests.test_access_and_empty_metrics) ... ok
+test_latency_buckets_and_fallback (test_operations.OperationsTests.test_latency_buckets_and_fallback) ... ok
+test_metrics_idempotency_and_logs (test_operations.OperationsTests.test_metrics_idempotency_and_logs) ... ok
+test_pages_and_run_scoped_counts (test_operations.OperationsTests.test_pages_and_run_scoped_counts) ... ok
+test_readiness_offline_provider_and_cache (test_operations.OperationsTests.test_readiness_offline_provider_and_cache) ... ok
+test_confirm_reset_reseed_and_revoke_sessions (test_recovery.RecoveryTest.test_confirm_reset_reseed_and_revoke_sessions) ... ok
+test_dashboard_delivered (test_ui_contract.StaticUIContractTests.test_dashboard_delivered) ... ok
+
+----------------------------------------------------------------------
+Ran 44 tests in 12.785s
+
+OK
+python -m coverage report --precision=2 --fail-under=80
+Name                Stmts   Miss   Cover
+----------------------------------------
+app/__init__.py         0      0 100.00%
+app/ai.py             141     17  87.94%
+app/domain.py         345     13  96.23%
+app/main.py           507     44  91.32%
+app/operations.py      78      0 100.00%
+app/store.py           82      1  98.78%
+----------------------------------------
+TOTAL                1153     75  93.50%
+python -m scripts.coverage_gate
+All application modules met the 80% statement coverage floor.
+python -m scripts.benchmark --smoke
+{
+  "synthetic": true,
+  "python": "3.12.16",
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "cpu_count_visible": 9,
+  "model_api_spend_usd": 0,
+  "human_baseline": "not measured",
+  "local_llm": "opt-in only; see routing modes",
+  "benchmark_scope": "in-process generation/validation separately from evaluation, no UI/network; five runs per stress workflow unless smoke",
+  "gate_failures": []
+}
+rules: 22/22 routing correct; p95 0.087 ms
+ml: 20/22 routing correct; p95 0.119 ms
+42 sales p95 4.65 ms findings 113 repeatable True
+42 finance p95 6.798 ms findings 80 repeatable True
+42 catalog p95 146.49 ms findings 83 repeatable True

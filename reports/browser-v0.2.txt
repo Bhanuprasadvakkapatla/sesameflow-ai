@@ -1,0 +1,6 @@
+Rules only
+{"status":"ok"}Chromium 158.0.8127.0
+PASS: browser sign-in, seed, sales evidence, keyboard sorting, queue pagination, reviewer decision/apply, metrics, role isolation, audit and recomputation, finance, catalog, CSV download, mobile viewport
+Local model enabled
+{"status":"ok"}Chromium 158.0.8127.0
+PASS: browser sign-in, seed, sales evidence, keyboard sorting, queue pagination, reviewer decision/apply, metrics, role isolation, audit and recomputation, finance, catalog, CSV download, mobile viewport

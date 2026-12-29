@@ -68,7 +68,7 @@ def generate_with_truth(seed=42,scale=1):
     """Generate clean rows, inject documented anomalies, return separately held truth."""
     if not isinstance(scale,int) or scale<1 or scale>100: raise ValueError("scale must be integer 1..100")
     rng=random.Random(seed)
-    data={t:[] for t in IDS}
+    data: dict[str,list[dict[str,Any]]]={t:[] for t in IDS}
     a,o,b,i,r,c,p=[data[t] for t in IDS]
     for n in range(300*scale):
         a.append(dict(account_id=f"A-{n:05d}",name=f"Fictional Enterprise {seed}-{n:05d}",domain=f"org-{seed}-{n}.example",region=sorted(REGIONS)[n%4],owner=f"Team {n%9}",status="active"))
@@ -164,8 +164,8 @@ def validate(data):
     """Quarantine structural errors; return independent normalized rows and findings."""
     import json
     if not isinstance(data,dict) or set(data)-set(IDS): raise ValueError("Unknown dataset")
-    clean={t:[] for t in IDS}; issues=[]
-    keys={}
+    clean: dict[str,list[dict[str,Any]]]={t:[] for t in IDS}; issues=[]
+    keys: dict[str,set[str]]={}
     for table in ("accounts","publishers","opportunities","orders","invoices","receipts","courses"):
         rows=data.get(table,[])
         if not isinstance(rows,list): raise ValueError(f"{table} must be list")
@@ -190,7 +190,13 @@ def validate(data):
                     except (ValueError,TypeError): err.append(f"invalid {field}"); structural=True
                 elif field=="tags":
                     if isinstance(value,str):
-                        try: value=json.loads(value); rr[field]=value
+                        try:
+                            parsed=json.loads(value)
+                            if isinstance(parsed,list) and all(isinstance(tag,str) for tag in parsed):
+                                for tag in parsed:
+                                    tag.encode("utf-8")
+                                value=parsed
+                                rr[field]=parsed
                         except Exception: pass
                     if not isinstance(value,list) or len(value)>100 or any(not isinstance(v,str) or len(v)>256 for v in value):err.append("invalid tags");structural=True
                 elif field=="active":
@@ -251,7 +257,7 @@ def _sales(data,as_of):
             if j>=.9:pair(r1,r2,j)
     for row in a:
         if not row["owner"].strip():f.append(finding("S-02","Missing owner. Assign manually.",evidence("accounts",row,["owner"])))
-    oidx={row["opp_id"]:row for row in o}; booked=defaultdict(int); week=today-timedelta(days=today.weekday())
+    oidx={row["opp_id"]:row for row in o}; booked: defaultdict[str,int]=defaultdict(int); week=today-timedelta(days=today.weekday())
     bookings=0
     for row in b:
         opp=oidx[row["opp_id"]]
@@ -312,7 +318,7 @@ def _finance(data,as_of):
         rule, msg=("F-SUGGEST","One candidate; review suggested match") if len(candidates)==1 else ("F-AMBIGUOUS","Several candidates; no automatic allocation") if candidates else ("F-UNMATCHED","No eligible invoice; remains unapplied")
         if len(candidates)>20:msg+=f" ({len(candidates)} total; first 20 evidence rows shown)"
         f.append(finding(rule,msg,evidence("receipts",row),*(evidence("invoices",inv) for inv in candidates[:20])))
-    aging=defaultdict(int);statuses=Counter(); invoice_status=[]
+    aging: defaultdict[str,int]=defaultdict(int);statuses: Counter[str]=Counter(); invoice_status=[]
     for k,inv in invoices.items():
         balance=remain[k];days=(date.fromisoformat(as_of)-date.fromisoformat(inv["due_date"])).days
         sep="paid" if balance==0 else "unpaid" if balance==inv["amount_cents"] else "partial"
@@ -337,8 +343,8 @@ def ranked_tags(course):
     return [tag for tag,_ in sorted(results,key=lambda t:(-t[1],t[0]))[:3]]
 
 def _catalog(data,as_of):
-    courses=data["courses"];f=[];complete=0; invalid=set();tag_suggestions={}; candidates=set()
-    exact=defaultdict(list); postings=defaultdict(list); vectors={};truncated=False
+    courses=data["courses"];f=[];complete=0; invalid=set();tag_suggestions={}; candidates: set[tuple[str,...]]=set()
+    exact=defaultdict(list); postings=defaultdict(list); vectors: dict[str,dict[str,float]]={};truncated=False
     by_id={row["course_id"]:row for row in courses}
     for row in courses:
         cid=row["course_id"];ev=lambda *fields:evidence("courses",row,fields)
@@ -365,7 +371,7 @@ def _catalog(data,as_of):
         key=(row["language"],row["publisher_id"],norm(row["title"]))
         exact[key].append(cid)
         terms=Counter(norm(row["title"]+" "+row["description"]).split())
-        vectors[cid]=terms
+        vectors[cid]={term:float(n) for term,n in terms.items()}
         for term in terms:postings[row["language"],term].append(cid)
     for group in exact.values():
         for left,right in combinations(group,2):
@@ -381,9 +387,9 @@ def _catalog(data,as_of):
                 if len(candidates)>=100000:truncated=True;break
                 candidates.add(tuple(sorted((left,right))))
     norms={}
-    for cid,terms in vectors.items():
+    for cid,weights in vectors.items():
         lang=by_id[cid]["language"]
-        vectors[cid]=dict((term,count*(math.log((1+len(courses))/(1+len(postings[lang,term])))+1)) for term,count in terms.items())
+        vectors[cid]=dict((term,count*(math.log((1+len(courses))/(1+len(postings[lang,term])))+1)) for term,count in weights.items())
         norms[cid]=math.sqrt(sum(w*w for w in vectors[cid].values()))
     duplicates=0
     for left,right in sorted(candidates):

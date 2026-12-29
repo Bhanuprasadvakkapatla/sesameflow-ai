@@ -1,11 +1,10 @@
 """Independent business logic and fixture verification; standard unittest."""
 import copy
-import json
 import tempfile
 import unittest
 from collections import Counter
 from pathlib import Path
-from app.domain import (AS_OF, TAXONOMY, WORKFLOW_TABLES, aging_bucket, evaluate, generate, generate_with_truth,
+from app.domain import (TAXONOMY, WORKFLOW_TABLES, aging_bucket, evaluate, generate, generate_with_truth,
                         validate, ranked_tags)
 from scripts.generate_data import write
 

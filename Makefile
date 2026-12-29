@@ -23,3 +23,14 @@ verify-ollama:
 	python -m scripts.verify_ollama
 test-browser:
 	python tests/ui_smoke.py
+
+.PHONY: quality eval-api
+quality:
+	python -m ruff check --select F,E9 app scripts tests
+	python -m mypy --check-untyped-defs app
+	python -m coverage run --source=app -m unittest discover -s tests -v
+	python -m coverage report --precision=2 --fail-under=80
+	python -m scripts.coverage_gate
+	python -m scripts.benchmark --smoke
+eval-api:
+	python -m scripts.benchmark_api

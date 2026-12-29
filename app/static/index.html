@@ -157,6 +157,22 @@ dialog::backdrop{background:#17332e78}
 @media(max-width:1050px){.app{grid-template-columns:190px minmax(0,1fr)}.sidebar{padding:23px 13px}.content{padding:23px}.topbar{padding:0 23px}.grid3{gap:10px}.card{padding:15px}.brand{gap:8px}.brand-name{font-size:16px}.brand-icon{width:35px;height:35px}.banner{grid-template-columns:1fr 185px}.proposal{grid-template-columns:1fr}}
 @media(max-width:760px){.app{display:block}.sidebar{position:static;height:auto;padding:13px 15px;gap:10px}.brand{margin-bottom:0}.sidebar nav{flex-direction:row;overflow:auto;gap:4px}.nav-label,.sidebar-bottom,.nav-icon,.topbar-left{display:none!important}.nav-btn{white-space:nowrap;width:auto;font-size:12px;padding:9px}.topbar{height:auto;min-height:51px;padding:10px 15px;justify-content:flex-end;flex-wrap:wrap}.topbar-right{flex-wrap:wrap;justify-content:flex-end}.content{padding:22px 15px}.page-head{flex-direction:column;align-items:flex-start}.grid3,.cols{grid-template-columns:1fr}.banner{grid-template-columns:1fr;padding:23px}.banner .btn{justify-self:start}.flow-card{min-height:170px}.form-grid{grid-template-columns:1fr}.metrics-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.metric .metric-val{font-size:19px}.event{grid-template-columns:20px minmax(0,1fr)}.event time{grid-column:2}.event>div:last-child{grid-column:2}.filters select{flex:1}.card{padding:15px}footer{padding:14px 15px}}
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;animation:none!important}}
+.sort-heading{background:none;border:0;color:var(--teal-dark);padding:4px 0;font:inherit;text-transform:inherit;letter-spacing:inherit}
+.sort-heading:hover{text-decoration:underline}
+.sort-heading span{font-size:14px;margin-left:6px}
+th[aria-sort]{background:var(--teal-pale)}
+#ops-panel{margin-bottom:18px}
+#ops-panel .metrics-grid{grid-template-columns:repeat(4,minmax(0,1fr));margin:16px 0}
+#ops-panel .metric{background:#f6faf9;border-color:#e5eeec}
+#ops-panel .metric:first-child{background:var(--teal-pale);border-color:#cfebe2}
+#ops-panel .metric-detail,.metric .metric-detail{font-size:12px;color:#53676e}
+#ops-panel table{font-variant-numeric:tabular-nums}
+#ops-panel tr>:nth-child(n+3){text-align:right;white-space:nowrap}
+#ops-panel .sub{color:#53676e}
+#ops-panel h3{margin:0 0 10px}
+@media(max-width:1000px){#ops-panel .metrics-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:400px){#ops-panel .metric{padding:10px}.section-head{flex-wrap:wrap}}
+.pager:not(:empty){margin:12px 0;align-items:center;justify-content:flex-end;font-size:12px;color:#53676e}
 </style>
 </head>
 <body>
@@ -196,7 +212,7 @@ dialog::backdrop{background:#17332e78}
       </div>
       <div class="cols">
         <article class="card"><div class="section-head"><h2>Recent analyses</h2><button class="btn link" data-page="findings">View findings →</button></div><div id="recent-runs" class="empty"><strong>No runs yet</strong>Load a demo dataset and start an analysis.</div></article>
-        <article class="card"><h2>Workspace status</h2><p class="sub">The current session and data provenance.</p><div class="status-row"><label>Signed in</label><b id="overview-role">Not signed in</b></div><div class="status-row"><label>Dataset snapshot</label><b class="code" id="overview-snapshot">Not loaded</b></div><div class="status-row"><label>Data scope</label><b>Synthetic only</b></div><div class="status-row"><label>Business date</label><b>Dec 15, 2026</b></div></article>
+        <article class="card"><h2>Workspace status</h2><p class="sub">The current session and data provenance.</p><div class="status-row"><label>Signed in</label><b id="overview-role">Not signed in</b></div><div class="status-row"><label>Dataset snapshot</label><b class="code" id="overview-snapshot">Not loaded</b></div><div id="provider-row" class="status-row" data-hidden="true"><span>Local model</span><b id="provider-status"></b></div><div class="status-row"><label>Data scope</label><b>Synthetic only</b></div><div class="status-row"><label>Business date</label><b>Dec 15, 2026</b></div></article>
       </div>
     </section>
     <section class="page" id="page-run" aria-labelledby="run-title">
@@ -228,22 +244,27 @@ dialog::backdrop{background:#17332e78}
       <div id="result-summary"><div class="card empty"><strong>No selected analysis</strong>Run a workflow first, or load an existing run ID.</div></div>
       <div id="result-metrics" class="metrics-grid"></div>
       <div id="workflow-detail" data-hidden="true"></div>
-      <article class="card" style="margin-top:15px" id="findings-card" data-hidden="true"><div class="section-head"><h2>Exception register</h2><span class="muted" id="finding-count"></span></div>
+      <article class="card" style="margin-top:15px" id="findings-card" data-hidden="true"><div class="section-head"><h2>Exception register</h2><span class="muted" id="finding-count" role="status"></span></div>
         <div class="filters"><input id="finding-query" placeholder="Search rules, messages, records" aria-label="Search findings"><select id="severity-filter" aria-label="Filter by severity"><option value="">All severities</option></select><select id="rule-filter" aria-label="Filter by rule"><option value="">All rules</option></select></div>
-        <div class="table-wrap"><table><thead><tr><th>Rule</th><th>Severity</th><th>Finding</th><th>Evidence</th><th>Action</th></tr></thead><tbody id="finding-body"></tbody></table></div>
+        <div class="table-wrap"><table><thead><tr><th scope="col"><button type="button" class="sort-heading" data-sort="rule" aria-label="Sort by rule">Rule<span aria-hidden="true">↕</span></button></th><th scope="col"><button type="button" class="sort-heading" data-sort="severity" aria-label="Sort by severity">Severity<span aria-hidden="true">↕</span></button></th><th scope="col"><button type="button" class="sort-heading" data-sort="message" aria-label="Sort by finding">Finding<span aria-hidden="true">↕</span></button></th><th>Evidence</th><th>Action</th></tr></thead><tbody id="finding-body"></tbody></table></div>
         <div id="finding-pages" class="actions" style="justify-content:flex-end;margin-top:12px"></div>
       </article>
-      <div class="callout"><b>Learning moment:</b> A data quality flag indicates a discrepancy—not proof that a record should be changed. Inspect the evidence, then evaluate the proposed correction independently.</div>
+      <div class="callout"><b>Review tip</b><br> Check the source field and row version before you approve a change. For example, a probability of 2,500 basis points means 25%. Confirm that the recorded stage is correct before accepting a stage-based correction.</div>
     </section>
     <section class="page" id="page-review" aria-labelledby="review-title">
       <div class="page-head"><div><h1 id="review-title">Human review queue</h1><p>Review exact before/after values and record a reason before deciding. Applying changes is a separate action.</p></div><button class="btn secondary" id="refresh-review">Refresh queue</button></div>
       <div id="review-notice" class="callout warning">Sign in as a distinct reviewer to approve or reject a proposed change.</div>
       <div class="card" style="margin-bottom:14px"><div class="filters" style="margin:0"><label for="review-run" style="font-weight:650">Run ID</label><input id="review-run" placeholder="Run ID (optional)"><label for="review-status" class="muted">Status</label><select id="review-status"><option value="">All</option><option value="proposed">Proposed</option><option value="approved">Approved</option><option value="applied">Applied</option><option value="rejected">Rejected</option></select><button class="btn secondary" id="review-switch">Switch account</button></div></div>
-      <div id="review-list"><div class="card empty"><strong>No proposals loaded</strong>Load a run or refresh the queue after signing in.</div></div>
+      <div class="actions pager" id="review-pages"></div><div id="review-list"><div class="card empty"><strong>No proposals loaded</strong>Load a run or refresh the queue after signing in.</div></div>
     </section>
     <section class="page" id="page-audit" aria-labelledby="audit-title">
-      <div class="page-head"><div><h1 id="audit-title">Audit log</h1><p>Trace analysis, review and sandbox application events. The application records an event history, not a tamper-proof ledger.</p></div><button class="btn secondary" id="refresh-audit">Refresh events</button></div>
-      <article class="card"><div class="section-head"><h2>Recorded activity</h2><button class="btn link" id="audit-download">Export activity</button></div><div class="filters"><input id="audit-run" placeholder="Filter by run ID (optional)" aria-label="Run ID for audit filter"><button class="btn secondary" id="audit-filter">Filter</button></div><div id="audit-events" class="empty">Only authorized reviewers and administrators can view audit events.</div></article>
+      <div class="page-head"><div><h1 id="audit-title">Audit log</h1><p>Trace analysis, review and sandbox application events. The application records an event history, not a tamper-proof ledger.</p></div><button class="btn secondary" id="refresh-audit">Refresh audit</button></div>
+      <article class="card" id="ops-panel" aria-labelledby="ops-title" hidden>
+        <div class="section-head"><h2 id="ops-title">Workspace activity</h2><span class="badge indigo">All runs</span></div>
+        <p class="sub">Totals cover the entire sandbox. The run filter below applies only to recorded events.</p>
+        <div id="ops-summary" aria-live="polite"></div>
+      </article>
+      <article class="card"><div class="section-head"><h2>Recorded activity</h2><button class="btn link" id="audit-download">Export this page</button></div><div class="filters"><input id="audit-run" placeholder="Filter by run ID (optional)" aria-label="Run ID for audit filter"><button class="btn secondary" id="audit-filter">Filter</button></div><div class="actions pager" id="audit-pages"></div><div id="audit-events" class="empty">Only authorized reviewers and administrators can view audit events.</div></article>
     </section>
   </div>
   <footer><strong>Independent portfolio prototype.</strong> SesameFlow AI is not affiliated with, sponsored by, or connected to OpenSesame. All records, policies, recommendations and sandbox changes are simulated. No real CRM, accounting, catalog or employer data is used.</footer>
